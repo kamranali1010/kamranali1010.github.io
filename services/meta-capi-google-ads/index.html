@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Pixel &amp; Conversions API (CAPI) Setup Expert | Kamran Ali Khan</title>
+  <meta name="description" content="Hire Kamran Ali Khan — Meta Pixel, Server-Side Conversions API (CAPI) &amp; Google Ads Tracking Specialist. Achieve EMQ 8.5+ event match quality and accurate ROAS.">
+  <meta name="author" content="Kamran Ali Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://kamranali1010.github.io/services/meta-capi-google-ads/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Meta Pixel &amp; Conversions API (CAPI) Setup Expert | Kamran Ali Khan">
+  <meta property="og:description" content="Server-side Meta CAPI (EMQ 8.5+), deduplicated Pixel events, and high-intent Google Ads conversion tracking.">
+  <meta property="og:url" content="https://kamranali1010.github.io/services/meta-capi-google-ads/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/kamranali1010">
+
+  <!-- Service & FAQPage JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://kamranali1010.github.io/services/meta-capi-google-ads/#service",
+        "name": "Meta Pixel, Conversions API (CAPI) & Google Ads Tracking",
+        "serviceType": "Performance Marketing & Analytics",
+        "provider": {
+          "@type": "Person",
+          "@id": "https://kamranali1010.github.io/#person",
+          "name": "Kamran Ali Khan",
+          "url": "https://kamranali1010.github.io/"
+        },
+        "areaServed": "Worldwide",
+        "description": "Server-side Meta Conversions API (CAPI) setup achieving EMQ 8.5+, event deduplication, Google Tag Manager (GTM), and Google Ads conversion tracking."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do I need Meta Conversions API (CAPI) with the Meta Pixel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browser-based Pixels lose 20-35% of conversion data due to iOS privacy restrictions and ad blockers. Server-side CAPI restores lost attribution and raises Event Match Quality (EMQ) to 8.5+ for lower CPA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent duplicate events between Pixel and CAPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I configure matching event_id parameters across both browser Pixel and server-side CAPI so Meta deduplicates every Purchase, Lead, and AddToCart event accurately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you also set up Google Ads & GA4 conversion tracking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, I configure Google Tag Manager (GTM), GA4 enhanced ecommerce/lead events, and Google Ads Enhanced Conversions alongside Meta CAPI."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #182032;
+      --border: #232d42;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.75rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-secondary {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--blue); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--blue); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .faq h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+    .faq-item { margin-bottom: 1.1rem; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-item h3 { font-size: 1rem; margin-bottom: 0.3rem; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="/">Kamran Ali Khan</a> / Services / Meta CAPI &amp; Google Ads
+    </nav>
+
+    <section class="hero">
+      <span class="badge">EMQ 8.5+ Server-Side Tracking</span>
+      <h1>Meta Pixel, Conversions API (CAPI) &amp; Google Ads Tracking Expert</h1>
+      <p class="lead">
+        Stop losing 20&ndash;35% of your ad conversions to iOS privacy and ad blockers. I implement server-side Meta CAPI with <strong>EMQ 8.5+</strong>, clean deduplication, and Google Ads Enhanced Conversions.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener">Book CAPI Setup on Contra</a>
+        <a class="btn btn-secondary" href="https://www.fiverr.com/kamrank247" target="_blank" rel="noopener">Fiverr Gig</a>
+        <a class="btn btn-secondary" href="https://www.upwork.com/freelancers/~01d2222e31a3caf9c5" target="_blank" rel="noopener">Upwork Profile</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Server-Side Meta CAPI</h2>
+        <p>GTM Server Container or direct API integration with hashed user parameters for EMQ 8.5+ match quality.</p>
+      </div>
+      <div class="card">
+        <h2>Event Deduplication</h2>
+        <p>Matching <code>event_id</code> across browser Pixel and server CAPI so Meta never double-counts Purchases or Leads.</p>
+      </div>
+      <div class="card">
+        <h2>Google Ads &amp; GA4</h2>
+        <p>High-intent Google Search &amp; PMax conversion tracking, Enhanced Conversions, and clean GA4 funnel reporting.</p>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why do I need Meta Conversions API (CAPI) with the Meta Pixel?</h3>
+        <p>Browser-based Pixels lose 20&ndash;35% of conversion data due to iOS privacy restrictions and ad blockers. Server-side CAPI restores lost attribution and raises Event Match Quality (EMQ) to 8.5+ for lower CPA.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you prevent duplicate events between Pixel and CAPI?</h3>
+        <p>I configure matching <code>event_id</code> parameters across both browser Pixel and server-side CAPI so Meta deduplicates every Purchase, Lead, and AddToCart event accurately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do you also set up Google Ads &amp; GA4 conversion tracking?</h3>
+        <p>Yes, I configure Google Tag Manager (GTM), GA4 enhanced ecommerce/lead events, and Google Ads Enhanced Conversions alongside Meta CAPI.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Kamran Ali Khan &middot; <a href="/">Back to Entity Hub</a> &middot; Jaipur, India</p>
+    </footer>
+  </div>
+</body>
+</html>
