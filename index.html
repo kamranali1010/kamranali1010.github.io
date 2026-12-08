@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#030712">
   <title>Kamran Ali Khan — Full-Stack React Native Engineer &amp; Performance Marketing Specialist</title>
   <meta name="description" content="Official Entity &amp; Profile Citation Hub for Kamran Ali Khan (kamranali1010) — Full-Stack React Native &amp; TypeScript Engineer, Technical SEO, and Meta/Google Ads Specialist based in Jaipur, India.">
   <meta name="author" content="Kamran Ali Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="google-site-verification" content="j0HBuDZ6FfXFUocGJcCKTymA3AvUtBStOORCmMQhMPk" />
+  <meta name="google-site-verification" content="j0HBuDZ6FfXFUocGJcCKTymA3AvUtBStOORCmMQhMPk">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://kamranali1010.github.io/">
-
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Kamran Ali Khan — Engineer &amp; Growth Specialist">
   <meta property="og:description" content="Verified profiles, open-source contributions, and case studies for Kamran Ali Khan across GitHub, Contra, Upwork, Fiverr, and Open Collective.">
@@ -23,14 +21,15 @@
   <meta property="profile:first_name" content="Kamran">
   <meta property="profile:last_name" content="Ali Khan">
   <meta property="profile:username" content="kamranali1010">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Kamran Ali Khan — Engineer &amp; Growth Specialist">
   <meta name="twitter:description" content="Full-Stack React Native &amp; TypeScript Engineer | Technical SEO &amp; Meta/Google Ads Specialist.">
   <meta name="twitter:image" content="https://avatars.githubusercontent.com/kamranali1010">
 
-  <!-- Entity & ProfilePage JSON-LD Schema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +50,7 @@
           "@id": "https://kamranali1010.github.io/#website"
         },
         "dateCreated": "2026-12-03T15:30:00+05:30",
-        "dateModified": "2026-12-05T13:55:00+05:30",
+        "dateModified": "2026-12-08T14:15:00+05:30",
         "mainEntity": {
           "@id": "https://kamranali1010.github.io/#person"
         }
@@ -153,445 +152,1624 @@
 
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-hover: #182032;
-      --border: #232d42;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --blue: #38bdf8;
+      --bg: #030712;
+      --bg-card: rgba(10, 18, 36, 0.72);
+      --bg-card-hi: rgba(15, 28, 54, 0.88);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8ea3c0;
+      --subtle: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --gold: #facc15;
+      --violet: #a78bfa;
+      --f-serif: "Instrument Serif", Georgia, serif;
+      --f-disp: "Space Grotesk", system-ui, sans-serif;
+      --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1140px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: var(--f-sans);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .container {
-      max-width: 880px;
+    /* Scroll Progress Hairline */
+    #scrollBar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%; height: 2px;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+    }
+
+    /* Atmospheric Mesh, Architectural Grid, Grain & Constellation */
+    .canvas-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 84% 0%, rgba(56, 189, 248, 0.17), transparent 62%),
+        radial-gradient(48% 38% at 8% 14%, rgba(16, 185, 129, 0.13), transparent 60%),
+        radial-gradient(45% 32% at 52% 100%, rgba(250, 204, 21, 0.08), transparent 64%),
+        #030712;
+    }
+    .canvas-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+    }
+    .canvas-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #constellation {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Floating Studio Pill Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 20px;
+      margin-top: 14px;
+    }
+    .navbar {
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-
-    header {
+      padding: 9px 12px 9px 18px;
+      border-radius: 999px;
+      background: rgba(6, 12, 26, 0.74);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       display: flex;
-      gap: 24px;
       align-items: center;
-      padding: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 28px;
+      justify-content: space-between;
+      gap: 12px;
     }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--f-disp);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-handle {
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .live-dot {
+      width: 8px; height: 8px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
-      object-fit: cover;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: pulse 2.2s infinite;
       flex-shrink: 0;
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      letter-spacing: 0.02em;
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-
-    h1 {
-      font-size: 28px;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    section {
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      font-size: 18px;
-      margin-bottom: 14px;
-      color: var(--text);
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      display: block;
+    .nav-link {
       text-decoration: none;
-      color: inherit;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    a.card:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .platform-name {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
-    }
-
-    .handle {
-      font-size: 12px;
-      color: var(--blue);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    .card-desc {
-      font-size: 13.5px;
       color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(148, 163, 184, 0.1); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .ist-pill {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .nav-cta {
+      text-decoration: none;
+      font-family: var(--f-disp);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #030712;
+      background: linear-gradient(135deg, #fde047, #facc15 65%, #eab308);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 22px -6px rgba(250, 204, 21, 0.55);
+      transition: transform 0.18s, box-shadow 0.18s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -6px rgba(250, 204, 21, 0.75); }
+
+    /* Container & Section Layout */
+    .container { max-width: var(--max); margin: 0 auto; padding: 34px 20px 64px; }
+    section { margin-top: 76px; scroll-margin-top: 86px; }
+
+    /* Spotlight Card Behavior */
+    .card-glow {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+      transition: border-color 0.24s ease, transform 0.24s ease, background 0.24s ease;
+    }
+    .card-glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--glow, rgba(56, 189, 248, 0.12)), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .card-glow:hover::before { opacity: 1; }
+    .card-glow:hover { border-color: var(--border-hi); transform: translateY(-2px); background: var(--bg-card-hi); }
+
+    /* Editorial Split Hero — Left Unboxed, Right Telemetry Command Deck */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 44px;
+      align-items: center;
+      padding: 18px 0 12px;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-family: var(--f-mono); font-size: 11.5px; font-weight: 600; color: #6ee7b7;
+    }
+    .badge-gold {
+      display: inline-flex; align-items: center;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(250, 204, 21, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--gold);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--f-disp);
+      font-size: clamp(42px, 5.2vw, 68px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+    .serif-cyan, .serif-emerald, .serif-gold {
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.11em;
+      letter-spacing: -0.01em;
+      padding-right: 4px;
+    }
+    .serif-cyan {
+      background: linear-gradient(125deg, #bae6fd 0%, #38bdf8 55%, #0ea5e9 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.28));
+    }
+    .serif-emerald {
+      background: linear-gradient(125deg, #a7f3d0 0%, #34d399 55%, #10b981 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 24px rgba(16, 185, 129, 0.28));
+    }
+    .serif-gold {
+      background: linear-gradient(125deg, #fef08a 0%, #facc15 60%, #eab308 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.25));
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-2);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 700; }
+
+    .pillar-strip { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
+    .pillar-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(10, 18, 36, 0.78);
+      border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--text);
+    }
+    .pillar-chip.cyan { border-color: rgba(56, 189, 248, 0.34); color: #bae6fd; }
+    .pillar-chip.gold { border-color: rgba(250, 204, 21, 0.34); color: #fef08a; }
+    .pillar-chip.emerald { border-color: rgba(16, 185, 129, 0.34); color: #a7f3d0; }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-bottom: 24px; }
+    .btn-primary {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none;
+      font-family: var(--f-disp); font-size: 14px; font-weight: 700;
+      color: #030712;
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
+      padding: 12px 22px; border-radius: 12px;
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.6);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.8); }
+    .btn-glass {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 600;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-hi);
+      padding: 12px 18px; border-radius: 12px;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+    .btn-glass:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); transform: translateY(-1px); }
+    .btn-copy {
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--f-mono); font-size: 12px; font-weight: 600;
+      color: var(--muted);
+      background: rgba(10, 18, 36, 0.7);
+      border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 12px;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .btn-copy:hover { color: var(--text); border-color: var(--border-hi); }
+    .btn-copy.copied { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
+
+    .hero-ledger {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--muted);
+    }
+
+    /* Right Hero Telemetry Command Deck — Tight, Zero Dead Space */
+    .deck {
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-self: center;
+      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .deck::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 20px; right: 20px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--emerald), var(--gold), transparent);
+      opacity: 0.75;
+    }
+    .deck-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .chrome-dots { display: flex; align-items: center; gap: 6px; }
+    .c-dot { width: 8px; height: 8px; border-radius: 50%; opacity: 0.85; }
+    .c-dot.r { background: #fb7185; }
+    .c-dot.y { background: #facc15; }
+    .c-dot.g { background: #10b981; }
+    .chrome-uri { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+    .chrome-status {
+      font-family: var(--f-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .deck-identity {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .deck-id-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .avatar-wrap {
+      position: relative;
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: conic-gradient(from 0deg, var(--cyan), var(--emerald), var(--gold), var(--cyan));
+      flex-shrink: 0;
+    }
+    .avatar {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+      border: 2px solid #040812;
+    }
+    .verified-tick {
+      position: absolute; right: -2px; bottom: -2px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #030712;
+      display: grid; place-items: center;
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .id-title { font-family: var(--f-disp); font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .id-sub { font-family: var(--f-mono); font-size: 12px; color: var(--cyan); margin-top: 2px; }
+    .id-loc { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .deck-copy-mini {
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 9px;
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted); font-family: var(--f-mono); font-size: 11px;
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+    .deck-copy-mini:hover { color: var(--text); border-color: var(--cyan); }
+    .deck-copy-mini.copied { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
+
+    /* Interactive 3-Tab Telemetry Switcher */
+    .deck-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      padding: 4px; border-radius: 11px;
+      background: rgba(3, 7, 18, 0.78);
+      border: 1px solid var(--border);
+    }
+    .deck-tab {
+      cursor: pointer;
+      border: none; background: transparent;
+      color: var(--muted);
+      font-family: var(--f-mono); font-size: 11px; font-weight: 600;
+      padding: 7px 6px; border-radius: 8px;
+      transition: all 0.18s;
+    }
+    .deck-tab:hover { color: var(--text); }
+    .deck-tab.is-active {
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .deck-screen {
+      border-radius: 14px;
+      background: rgba(3, 7, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 14px;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .deck-pane { display: none; }
+    .deck-pane.is-active { display: block; animation: paneIn 0.22s ease; }
+    @keyframes paneIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pane-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--f-mono); font-size: 10.5px; color: var(--muted);
       margin-bottom: 10px;
     }
-
-    .card-url {
-      font-size: 12px;
-      color: var(--accent);
-      word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    .pill-em {
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 7px; border-radius: 999px; font-weight: 700;
     }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+    .pill-gold {
+      color: #fef08a; background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 2px 7px; border-radius: 999px; font-weight: 700;
     }
-
-    .kpi-title {
-      font-weight: 600;
-      font-size: 15px;
-      margin-bottom: 4px;
-      color: var(--text);
+    .seo-chart { width: 100%; height: 74px; display: block; }
+    .chart-axis {
+      display: flex; justify-content: space-between;
+      font-family: var(--f-mono); font-size: 10px; color: var(--subtle);
+      margin-top: 6px;
     }
+    .capi-svg { width: 100%; height: 92px; display: block; }
+    .capi-flow-line { stroke-dasharray: 5 5; animation: dashFlow 1.4s linear infinite; }
+    @keyframes dashFlow { to { stroke-dashoffset: -20; } }
 
-    .skills {
+    .oss-list { display: flex; flex-direction: column; gap: 6px; font-family: var(--f-mono); font-size: 11px; }
+    .oss-row { display: flex; justify-content: space-between; gap: 8px; color: var(--text-2); }
+    .oss-ok { color: #34d399; font-weight: 700; }
+
+    .kpi-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box {
+      border-radius: 12px;
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .kpi-val { font-family: var(--f-disp); font-size: 18px; font-weight: 700; line-height: 1.15; }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-lbl { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Infinite Hairline Proof Ticker */
+    .ticker-wrap {
+      margin-top: 30px;
+      border-top: 1px solid rgba(148, 163, 184, 0.11);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+      background: rgba(6, 12, 26, 0.45);
+      overflow: hidden;
+      padding: 11px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .ticker-track {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      width: max-content;
+      gap: 32px;
+      animation: ticker 34s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--text-2);
+      white-space: nowrap;
+    }
+    .t-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); }
+    .t-dot.em { background: var(--emerald); }
+    .t-dot.gd { background: var(--gold); }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 18px; margin-bottom: 24px;
+    }
+    .sec-kicker {
+      font-family: var(--f-mono); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--f-disp);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .sec-desc { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .sec-desc code {
+      font-family: var(--f-mono); font-size: 12px; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px;
     }
 
-    .skill-pill {
-      font-size: 13px;
-      padding: 6px 12px;
-      background: var(--surface);
+    /* Filter Bar */
+    .filter-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 5px;
+      padding: 5px; border-radius: 999px;
+      background: rgba(10, 18, 36, 0.85);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
     }
-
-    footer {
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+    .filter-btn {
+      cursor: pointer; border: none; background: transparent;
       color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      font-family: var(--f-sans); font-size: 12.5px; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px;
+      transition: all 0.18s;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.is-active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
     }
 
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-      }
-      h1 {
-        font-size: 24px;
-      }
+    /* Profile Grids (4 Flagship + 11 Citations) */
+    .flagship-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .flagship-card {
+      text-decoration: none; color: inherit;
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      --glow: color-mix(in srgb, var(--brand, #38bdf8) 16%, transparent);
+    }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .brand-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .svg-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; flex-shrink: 0;
+      color: var(--brand, var(--cyan));
+      background: rgba(3, 7, 18, 0.78);
+      border: 1px solid color-mix(in srgb, var(--brand, #38bdf8) 36%, transparent);
+      box-shadow: 0 0 22px -6px color-mix(in srgb, var(--brand, #38bdf8) 45%, transparent);
+    }
+    .platform-name { font-family: var(--f-disp); font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .platform-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .handle-pill {
+      font-family: var(--f-mono); font-size: 11.5px; font-weight: 600;
+      color: var(--brand, var(--cyan));
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid color-mix(in srgb, var(--brand, #38bdf8) 32%, transparent);
+      padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.11);
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--emerald);
+    }
+    .card-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .arrow { font-size: 15px; color: var(--muted); transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
+    .card-glow:hover .arrow { transform: translate(3px, -3px); color: var(--cyan); }
+
+    .sub-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 26px 0 16px;
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--subtle);
+    }
+    .sub-divider::after { content: ""; flex: 1; height: 1px; background: rgba(148, 163, 184, 0.13); }
+
+    .citations-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px;
+    }
+    .citation-card {
+      text-decoration: none; color: inherit;
+      border-radius: 15px; padding: 17px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      --glow: color-mix(in srgb, var(--brand, #38bdf8) 14%, transparent);
+    }
+    .cit-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cit-svg-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; flex-shrink: 0;
+      color: var(--brand, var(--cyan));
+      background: rgba(3, 7, 18, 0.8);
+      border: 1px solid color-mix(in srgb, var(--brand, #38bdf8) 34%, transparent);
+    }
+    .cit-title { font-family: var(--f-disp); font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .cit-handle { font-family: var(--f-mono); font-size: 11px; color: var(--brand, var(--cyan)); margin-top: 2px; }
+    .cit-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .is-hidden { display: none !important; }
+
+    /* Services Asymmetric 2 + 3 Bento */
+    .services-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .services-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card {
+      text-decoration: none; color: inherit;
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      --glow: color-mix(in srgb, var(--pillar, #38bdf8) 15%, transparent);
+    }
+    .service-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--f-mono); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--pillar, var(--cyan));
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid color-mix(in srgb, var(--pillar, #38bdf8) 32%, transparent);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 11px;
+    }
+    .service-title { font-family: var(--f-disp); font-size: 18.5px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+    .micro-vis {
+      border-radius: 12px;
+      background: rgba(3, 7, 18, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .micro-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--f-mono); font-size: 10.5px; color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .fps-bars {
+      display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; align-items: end;
+      height: 30px;
+    }
+    .fps-bar {
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--cyan), rgba(56, 189, 248, 0.25));
+      height: var(--h, 85%);
+    }
+    .maps-pack-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .rank-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--f-disp); font-size: 13px; font-weight: 700; color: #f8fafc;
+    }
+    .rank-num {
+      padding: 2px 7px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; font-family: var(--f-mono); font-size: 11px;
+    }
+    .stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
+    .service-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.11);
+      font-family: var(--f-mono); font-size: 12px; font-weight: 600;
+      color: var(--pillar, var(--cyan));
+    }
+
+    /* Proof Section */
+    .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .proof-card {
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .proof-stage {
+      border-radius: 13px;
+      background: rgba(3, 7, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 15px;
+      min-height: 118px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .proof-kpi { font-family: var(--f-disp); font-size: 24px; font-weight: 700; line-height: 1.15; }
+    .proof-kpi.em { color: var(--emerald); }
+    .proof-sub { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+    .gauge-row { display: flex; align-items: center; gap: 14px; }
+    .gauge-svg { width: 68px; height: 68px; flex-shrink: 0; }
+    .term-dots { display: flex; gap: 5px; margin-bottom: 9px; }
+    .t-row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11.5px; padding: 3px 0; color: var(--text-2); }
+    .t-ok { color: var(--emerald); font-weight: 700; }
+    .proof-title { font-family: var(--f-disp); font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .proof-card code {
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1); padding: 1px 6px; border-radius: 4px;
+    }
+
+    /* Capabilities Matrix & Closing CTA */
+    .cap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .cap-panel { border-radius: 18px; padding: 22px; }
+    .cap-head {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--f-disp); font-size: 16px; font-weight: 700; margin-bottom: 14px;
+    }
+    .cap-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cap-dot.cyan { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .cap-dot.emerald { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 10px;
+      background: rgba(3, 7, 18, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 13px; font-weight: 600; color: var(--text);
+    }
+
+    .cta-banner {
+      margin-top: 64px;
+      border-radius: 22px;
+      padding: 34px 30px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+      --glow: rgba(16, 185, 129, 0.14);
+      background:
+        radial-gradient(60% 100% at 100% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(50% 90% at 0% 100%, rgba(16, 185, 129, 0.12), transparent 60%),
+        rgba(8, 15, 30, 0.85);
+    }
+    .cta-banner h3 {
+      font-family: var(--f-disp); font-size: clamp(22px, 2.8vw, 30px); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2; margin-top: 6px;
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(6, 12, 26, 0.78);
+      border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .schema-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7; font-family: var(--f-mono); font-size: 11px; font-weight: 600;
+    }
+    .top-link {
+      text-decoration: none; color: var(--text-2);
+      font-family: var(--f-mono); font-size: 12px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .top-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .services-top, .services-bottom, .proof-grid, .cap-grid { grid-template-columns: 1fr; }
+      .citations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-handle, .ist-pill { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-wrap { top: 8px; padding: 0 12px; }
+      .navbar { padding: 8px 10px 8px 14px; }
+      .nav-links { display: none; }
+      .container { padding: 20px 14px 52px; }
+      section { margin-top: 54px; }
+      .flagship-grid, .citations-grid { grid-template-columns: 1fr; }
+      .filter-bar { width: 100%; border-radius: 14px; }
+      .filter-btn { flex: 1 1 auto; text-align: center; padding: 7px 8px; font-size: 12px; }
+      .cta-banner { padding: 24px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot, .ticker-track, .capi-flow-line { animation: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6JHFXY58P"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Z6JHFXY58P');
-  </script>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <img
-        src="https://avatars.githubusercontent.com/kamranali1010"
-        alt="Kamran Ali Khan"
-        class="avatar"
-        width="96"
-        height="96"
-      >
+  <div id="scrollBar" aria-hidden="true"></div>
+  <div class="canvas-bg" aria-hidden="true"></div>
+  <div class="canvas-grid" aria-hidden="true"></div>
+  <canvas id="constellation" aria-hidden="true"></canvas>
+  <div class="canvas-grain" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Kamran Ali Khan</span>
+        <span class="nav-handle">/ kamranali1010</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#profiles">Profiles</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#proof">Proof</a>
+        <a class="nav-link" href="#capabilities">Capabilities</a>
+      </div>
+      <div class="nav-right">
+        <span class="ist-pill" id="istClock">Jaipur · IST</span>
+        <a class="nav-cta" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Hire on Contra ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <header class="hero">
       <div>
-        <span class="badge">Verified Entity &amp; Profile Citation Hub</span>
-        <h1>Kamran Ali Khan</h1>
-        <p class="subtitle">
-          Full-Stack React Native &amp; TypeScript Engineer &bull; Technical &amp; Local SEO Strategist &bull; Meta &amp; Google Ads Specialist
+        <div class="hero-badges">
+          <span class="badge-live"><span class="live-dot" aria-hidden="true"></span>Available for Contracts</span>
+          <span class="badge-gold">Full-Stack · Paid Social · Local SEO</span>
+        </div>
+        <h1>
+          Code that <em class="serif-cyan">Scales.</em><br>
+          Growth that <em class="serif-emerald">Converts.</em>
+        </h1>
+        <p class="hero-sub">
+          <strong>Kamran Ali Khan</strong> — Full-Stack React Native &amp; TypeScript Engineer, Technical &amp; Local SEO Strategist, and Meta &amp; Google Ads CAPI Specialist engineering 60 FPS products and verified acquisition pipelines.
         </p>
-        <div class="meta-row">
-          <span>Location: Jaipur, Rajasthan, India</span>
-          <span>&bull;</span>
-          <span>Education: B.Tech CSE (RTU)</span>
-          <span>&bull;</span>
-          <span>Status: Available for Engineering &amp; Growth Contracts</span>
+        <div class="pillar-strip">
+          <span class="pillar-chip cyan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            React Native &amp; TypeScript
+          </span>
+          <span class="pillar-chip gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="21" y1="12" x2="16" y2="12"/></svg>
+            Meta Ads + Server CAPI
+          </span>
+          <span class="pillar-chip emerald">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Local SEO (400K+ Views)
+          </span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#services">Explore Services ↓</a>
+          <a class="btn-glass" href="https://github.com/kamranali1010" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub @kamranali1010 ↗
+          </a>
+          <button type="button" class="btn-copy" data-copy="@kamranali1010">Copy @</button>
+        </div>
+        <div class="hero-ledger">
+          <span>Jaipur, Rajasthan, India</span>
+          <span>•</span>
+          <span>B.Tech CSE (RTU)</span>
+          <span>•</span>
+          <span>Official Entity Citation Hub</span>
         </div>
       </div>
+
+      <!-- Right Telemetry Command Deck -->
+      <aside class="deck card-glow" aria-label="Verified identity and live telemetry deck">
+        <div class="deck-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="c-dot r"></span><span class="c-dot y"></span><span class="c-dot g"></span>
+          </div>
+          <span class="chrome-uri">entity://kamranali1010</span>
+          <span class="chrome-status">VERIFIED</span>
+        </div>
+
+        <div class="deck-identity">
+          <div class="deck-id-left">
+            <div class="avatar-wrap">
+              <img src="https://avatars.githubusercontent.com/kamranali1010" alt="Kamran Ali Khan" class="avatar" width="68" height="68">
+              <span class="verified-tick" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+            </div>
+            <div>
+              <div class="id-title">Kamran Ali Khan</div>
+              <div class="id-sub">@kamranali1010</div>
+              <div class="id-loc">15 Canonical Profiles Linked</div>
+            </div>
+          </div>
+          <button type="button" class="deck-copy-mini" data-copy="@kamranali1010" aria-label="Copy handle">Copy @</button>
+        </div>
+
+        <div class="deck-tabs" role="tablist" aria-label="Telemetry modes">
+          <button type="button" class="deck-tab is-active" role="tab" aria-selected="true" data-deck-tab="seo">SEO Lift</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck-tab="capi">CAPI Flow</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck-tab="oss">OSS / CI</button>
+        </div>
+
+        <div class="deck-screen">
+          <div class="deck-pane is-active" data-deck-pane="seo">
+            <div class="pane-head">
+              <span>Decorum Birmingham · +$0 Ad Spend</span>
+              <span class="pill-em">+27K Clicks</span>
+            </div>
+            <svg class="seo-chart" viewBox="0 0 300 74" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="18" x2="300" y2="18" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 4"/>
+              <line x1="0" y1="42" x2="300" y2="42" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 4"/>
+              <line x1="0" y1="64" x2="300" y2="64" stroke="rgba(148,163,184,0.12)"/>
+              <path d="M6 62 C 48 59, 76 52, 114 44 C 154 35, 188 26, 224 17 C 254 10, 278 7, 294 6 L 294 68 L 6 68 Z" fill="url(#areaGrad)"/>
+              <path d="M6 62 C 48 59, 76 52, 114 44 C 154 35, 188 26, 224 17 C 254 10, 278 7, 294 6" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="114" cy="44" r="3" fill="#38bdf8"/>
+              <circle cx="224" cy="17" r="3" fill="#2dd4bf"/>
+              <circle cx="294" cy="6" r="4.5" fill="#10b981" stroke="#030712" stroke-width="1.5"/>
+            </svg>
+            <div class="chart-axis">
+              <span>Day 1</span><span>Day 45 · Top-3 Maps</span><span>Day 90 · 400K Views</span>
+            </div>
+          </div>
+
+          <div class="deck-pane" data-deck-pane="capi">
+            <div class="pane-head">
+              <span>Server-Side Attribution Pipeline</span>
+              <span class="pill-gold">DEDUP OK</span>
+            </div>
+            <svg class="capi-svg" viewBox="0 0 320 92" fill="none" aria-hidden="true">
+              <rect x="4" y="14" width="84" height="28" rx="7" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)"/>
+              <text x="46" y="32" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono" font-size="10" font-weight="600">Web Pixel</text>
+              <rect x="4" y="52" width="84" height="28" rx="7" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.45)"/>
+              <text x="46" y="70" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono" font-size="10" font-weight="600">Server GTM</text>
+              <path d="M88 28 H118 M88 66 H118 M118 28 V66 M118 47 H144" class="capi-flow-line" stroke="#facc15" stroke-width="1.8"/>
+              <rect x="144" y="31" width="76" height="32" rx="8" fill="rgba(250,204,21,0.12)" stroke="rgba(250,204,21,0.5)"/>
+              <text x="182" y="51" text-anchor="middle" fill="#fef08a" font-family="JetBrains Mono" font-size="10" font-weight="700">UUID Dedup</text>
+              <path d="M220 47 H242" class="capi-flow-line" stroke="#38bdf8" stroke-width="1.8"/>
+              <rect x="242" y="25" width="74" height="44" rx="9" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+              <text x="279" y="44" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk" font-size="10.5" font-weight="700">Meta CAPI</text>
+              <text x="279" y="59" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono" font-size="9.5" font-weight="700">EMQ 8.5+</text>
+            </svg>
+          </div>
+
+          <div class="deck-pane" data-deck-pane="oss">
+            <div class="pane-head">
+              <span>Open-Source TypeScript CI</span>
+              <span class="pill-em">ALL GREEN</span>
+            </div>
+            <div class="oss-list">
+              <div class="oss-row"><span>tscircuit/format-si-unit</span><span class="oss-ok">✔ CI Passed</span></div>
+              <div class="oss-row"><span>bun test (regression)</span><span class="oss-ok">✔ 14/14 passing</span></div>
+              <div class="oss-row"><span>tsc --noEmit</span><span class="oss-ok">✔ 0 type errors</span></div>
+              <div class="oss-row"><span>surgical PR diff</span><span class="oss-ok">✔ 0 lockfile noise</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-trio">
+          <div class="kpi-box">
+            <div class="kpi-val gold">27K+</div>
+            <div class="kpi-lbl">Organic Clicks</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val emerald">400K+</div>
+            <div class="kpi-lbl">Search Views</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val cyan">8.5+</div>
+            <div class="kpi-lbl">Server CAPI EMQ</div>
+          </div>
+        </div>
+      </aside>
     </header>
 
-    <section aria-labelledby="profiles-heading">
-      <h2 id="profiles-heading">Official Verified Profiles (Citations)</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">GitHub</span>
-            <span class="handle">@kamranali1010</span>
+    <!-- Proof Ticker -->
+    <div class="ticker-wrap" aria-label="Verified credentials">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="t-dot em"></span>27,000+ Organic Clicks · 90 Days (Decorum Birmingham)</span>
+        <span class="ticker-item"><span class="t-dot"></span>60 FPS React Native + Strict TypeScript</span>
+        <span class="ticker-item"><span class="t-dot gd"></span>Meta CAPI EMQ 8.5+ · UUID Event Deduplication</span>
+        <span class="ticker-item"><span class="t-dot"></span>Active PRs in tscircuit/core &amp; format-si-unit</span>
+        <span class="ticker-item"><span class="t-dot em"></span>400,000+ Google Search Impressions (+$0 Ad Spend)</span>
+        <span class="ticker-item"><span class="t-dot gd"></span>15 rel="me" Profiles + Schema.org Person Verified</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot em"></span>27,000+ Organic Clicks · 90 Days (Decorum Birmingham)</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot"></span>60 FPS React Native + Strict TypeScript</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot gd"></span>Meta CAPI EMQ 8.5+ · UUID Event Deduplication</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot"></span>Active PRs in tscircuit/core &amp; format-si-unit</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot em"></span>400,000+ Google Search Impressions (+$0 Ad Spend)</span>
+        <span class="ticker-item" aria-hidden="true"><span class="t-dot gd"></span>15 rel="me" Profiles + Schema.org Person Verified</span>
+      </div>
+    </div>
+
+    <!-- Section 01: Official Verified Profiles (15 Citations, Zero 2-letter text monograms) -->
+    <section id="profiles" aria-labelledby="profiles-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / Canonical Identity Graph</div>
+          <h2 id="profiles-heading">Official Verified <em class="serif-cyan">Profiles</em></h2>
+          <p class="sec-desc">15 verified cross-platform profiles linked via <code>rel="me"</code> and Schema.org <code>sameAs</code></p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter verified profiles">
+          <button type="button" class="filter-btn is-active" data-filter="all">All (15)</button>
+          <button type="button" class="filter-btn" data-filter="hire">Hire &amp; Code (5)</button>
+          <button type="button" class="filter-btn" data-filter="eng">Engineering (4)</button>
+          <button type="button" class="filter-btn" data-filter="growth">Growth &amp; Bio (6)</button>
+        </div>
+      </div>
+
+      <div class="flagship-grid" id="flagshipGrid">
+        <!-- 1. GitHub -->
+        <a class="flagship-card card-glow" data-cat="hire" style="--brand: #38bdf8;" href="https://github.com/kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div>
+            <div class="card-top">
+              <div class="brand-left">
+                <span class="svg-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </span>
+                <div>
+                  <div class="platform-name">GitHub</div>
+                  <div class="platform-sub">Open-Source Engineering</div>
+                </div>
+              </div>
+              <span class="handle-pill">@kamranali1010</span>
+            </div>
+            <p class="card-desc">Open-source TypeScript, React Native &amp; circuit engineering contributions.</p>
           </div>
-          <p class="card-desc">Open-source TypeScript, React Native &amp; circuit engineering contributions.</p>
-          <span class="card-url">github.com/kamranali1010</span>
+          <div class="card-foot"><span class="card-url">github.com/kamranali1010</span><span class="arrow">↗</span></div>
         </a>
 
-        <a class="card" href="https://contra.com/kamranalikhan" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Contra</span>
-            <span class="handle">@kamranalikhan</span>
+        <!-- 2. Contra -->
+        <a class="flagship-card card-glow" data-cat="hire" style="--brand: #facc15;" href="https://contra.com/kamranalikhan" rel="me noopener noreferrer" target="_blank">
+          <div>
+            <div class="card-top">
+              <div class="brand-left">
+                <span class="svg-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2 14.7 9.3 21.8 12l-7.1 2.7L12 21.8l-2.7-7.1L2.2 12l7.1-2.7L12 2.2Z"/></svg>
+                </span>
+                <div>
+                  <div class="platform-name">Contra</div>
+                  <div class="platform-sub">0% Fee Independent Portfolio</div>
+                </div>
+              </div>
+              <span class="handle-pill">@kamranalikhan</span>
+            </div>
+            <p class="card-desc">0%-commission independent portfolio, case studies &amp; fixed-scope services.</p>
           </div>
-          <p class="card-desc">0%-commission independent portfolio, case studies &amp; fixed-scope services.</p>
-          <span class="card-url">contra.com/kamranalikhan</span>
+          <div class="card-foot"><span class="card-url">contra.com/kamranalikhan</span><span class="arrow">↗</span></div>
         </a>
 
-        <a class="card" href="https://www.upwork.com/freelancers/~01d2222e31a3caf9c5" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Upwork</span>
-            <span class="handle">Kamran A.</span>
+        <!-- 3. Upwork -->
+        <a class="flagship-card card-glow" data-cat="hire" style="--brand: #10b981;" href="https://www.upwork.com/freelancers/~01d2222e31a3caf9c5" rel="me noopener noreferrer" target="_blank">
+          <div>
+            <div class="card-top">
+              <div class="brand-left">
+                <span class="svg-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v5.5a4 4 0 0 0 8 0V6"/><path d="M12 10.5c1.2 2.4 2.8 3.5 4.8 3.5a3.7 3.7 0 1 0-3.7-3.7c0 3.3-1.4 6.2-3.1 8.7"/></svg>
+                </span>
+                <div>
+                  <div class="platform-name">Upwork</div>
+                  <div class="platform-sub">Enterprise Contracts</div>
+                </div>
+              </div>
+              <span class="handle-pill">Kamran A.</span>
+            </div>
+            <p class="card-desc">Enterprise React Native engineering, Technical SEO &amp; CAPI tracking contracts.</p>
           </div>
-          <p class="card-desc">Enterprise React Native engineering, Technical SEO &amp; CAPI tracking contracts.</p>
-          <span class="card-url">upwork.com/freelancers/~01d2222e31a3caf9c5</span>
+          <div class="card-foot"><span class="card-url">upwork.com/freelancers/~01d2222e31a3caf9c5</span><span class="arrow">↗</span></div>
         </a>
 
-        <a class="card" href="https://www.fiverr.com/kamrank247" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Fiverr</span>
-            <span class="handle">@kamrank247</span>
+        <!-- 4. Fiverr -->
+        <a class="flagship-card card-glow" data-cat="hire" style="--brand: #34d399;" href="https://www.fiverr.com/kamrank247" rel="me noopener noreferrer" target="_blank">
+          <div>
+            <div class="card-top">
+              <div class="brand-left">
+                <span class="svg-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h-2.5A2.5 2.5 0 0 0 9 7.5V19"/><path d="M6.5 11.5H13"/><path d="M16.5 11.5V19"/><circle cx="16.5" cy="7.2" r="1.4" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <div>
+                  <div class="platform-name">Fiverr</div>
+                  <div class="platform-sub">Productized Sprints</div>
+                </div>
+              </div>
+              <span class="handle-pill">@kamrank247</span>
+            </div>
+            <p class="card-desc">Dedicated gigs for Local SEO / Google Maps Top-3, Meta Ads CAPI &amp; React Native fixes.</p>
           </div>
-          <p class="card-desc">Dedicated gigs for Local SEO / Google Maps Top-3, Meta Ads CAPI &amp; React Native fixes.</p>
-          <span class="card-url">fiverr.com/kamrank247</span>
+          <div class="card-foot"><span class="card-url">fiverr.com/kamrank247</span><span class="arrow">↗</span></div>
+        </a>
+      </div>
+
+      <div class="sub-divider" id="subDivider">Verified Network, Publications &amp; Directories</div>
+
+      <div class="citations-grid" id="citationGrid">
+        <!-- 5. Open Collective -->
+        <a class="citation-card card-glow" data-cat="hire" style="--brand: #38bdf8;" href="https://opencollective.com/kamran-ali-khan" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18.36 5.64a9 9 0 1 0 0 12.72"/><path d="M19.8 8.2a9 9 0 0 1 0 7.6" opacity="0.55"/></svg>
+              </span>
+              <div><div class="cit-title">Open Collective</div><div class="cit-handle">kamran-ali-khan</div></div>
+            </div>
+            <span class="arrow">↗</span>
+          </div>
+          <p class="cit-desc">Verified open-source contributor sponsorship &amp; settlement profile.</p>
         </a>
 
-        <a class="card" href="https://opencollective.com/kamran-ali-khan" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Open Collective</span>
-            <span class="handle">kamran-ali-khan</span>
+        <!-- 6. Stack Overflow -->
+        <a class="citation-card card-glow" data-cat="eng" style="--brand: #fb923c;" href="https://stackoverflow.com/users/33358289/kamran-ali-khan" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15v5h13v-5"/><path d="M8 17h7"/><path d="m8.3 13.7 6.8 1.5"/><path d="m9.6 10.2 6.3 3"/><path d="m12.2 6.8 5.4 4.5"/><path d="m16 4 3.5 6"/></svg>
+              </span>
+              <div><div class="cit-title">Stack Overflow</div><div class="cit-handle">kamran-ali-khan</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Verified open-source contributor sponsorship &amp; settlement profile.</p>
-          <span class="card-url">opencollective.com/kamran-ali-khan</span>
+          <p class="cit-desc">Developer profile, React Native / TypeScript &amp; Technical SEO engineering.</p>
         </a>
 
-        <a class="card" href="https://www.linkedin.com/in/kamran-ali-khan-683832265/" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">LinkedIn</span>
-            <span class="handle">kamran-ali-khan</span>
+        <!-- 7. CodePen -->
+        <a class="citation-card card-glow" data-cat="eng" style="--brand: #cbd5e1;" href="https://codepen.io/kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 21 8.5 21 15.5 12 22 3 15.5 3 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="21 8.5 12 15.5 3 8.5"/><polyline points="3 15.5 12 8.5 21 15.5"/><line x1="12" y1="2" x2="12" y2="8.5"/></svg>
+              </span>
+              <div><div class="cit-title">CodePen</div><div class="cit-handle">@kamranali1010</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Full-Stack React Native &amp; Performance Marketing Specialist at Beetle Dynamics PVT LTD.</p>
-          <span class="card-url">linkedin.com/in/kamran-ali-khan-683832265</span>
+          <p class="cit-desc">Interactive frontend engineering &amp; SEO telemetry showcase.</p>
         </a>
 
-        <a class="card" href="https://gravatar.com/kamrank247" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Gravatar</span>
-            <span class="handle">kamrank247</span>
+        <!-- 8. Hashnode -->
+        <a class="citation-card card-glow" data-cat="eng" style="--brand: #60a5fa;" href="https://hashnode.com/@kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M20.3 9.7 14.3 3.7a3.2 3.2 0 0 0-4.6 0l-6 6a3.2 3.2 0 0 0 0 4.6l6 6a3.2 3.2 0 0 0 4.6 0l6-6a3.2 3.2 0 0 0 0-4.6Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <div><div class="cit-title">Hashnode</div><div class="cit-handle">@kamranali1010</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Universal verified identity profile &amp; cross-platform citation links.</p>
-          <span class="card-url">gravatar.com/kamrank247</span>
+          <p class="cit-desc">Engineering &amp; Growth blog covering TypeScript, React Native &amp; Technical SEO.</p>
         </a>
 
-        <a class="card" href="https://hashnode.com/@kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Hashnode</span>
-            <span class="handle">@kamranali1010</span>
+        <!-- 9. Product Hunt -->
+        <a class="citation-card card-glow" data-cat="eng" style="--brand: #f97316;" href="https://www.producthunt.com/@kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 16V8h3.3a2.5 2.5 0 0 1 0 5H9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div><div class="cit-title">Product Hunt</div><div class="cit-handle">@kamranali1010</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Engineering &amp; Growth blog covering TypeScript, React Native &amp; Technical SEO.</p>
-          <span class="card-url">hashnode.com/@kamranali1010</span>
+          <p class="cit-desc">Maker &amp; developer profile for React Native, TypeScript &amp; Growth tools.</p>
         </a>
 
-        <a class="card" href="https://medium.com/@kamrank_ali_khn" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Medium</span>
-            <span class="handle">@kamrank_ali_khn</span>
+        <!-- 10. LinkedIn -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #38bdf8;" href="https://www.linkedin.com/in/kamran-ali-khan-683832265/" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="8" y1="11" x2="8" y2="16"/><circle cx="8" cy="7.8" r="0.8" fill="currentColor"/><path d="M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></svg>
+              </span>
+              <div><div class="cit-title">LinkedIn</div><div class="cit-handle">kamran-ali-khan</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Case studies &amp; guides on Local SEO, Entity Schema, AI Overviews &amp; Paid Growth.</p>
-          <span class="card-url">medium.com/@kamrank_ali_khn</span>
+          <p class="cit-desc">Full-Stack React Native &amp; Performance Marketing Specialist career record.</p>
         </a>
 
-        <a class="card" href="https://about.me/kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">About.me</span>
-            <span class="handle">kamranali1010</span>
+        <!-- 11. Medium -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #e2e8f0;" href="https://medium.com/@kamrank_ali_khn" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="12" r="4.5"/><ellipse cx="14.5" cy="12" rx="2.6" ry="4.2"/><ellipse cx="20" cy="12" rx="1.2" ry="3.8"/></svg>
+              </span>
+              <div><div class="cit-title">Medium</div><div class="cit-handle">@kamrank_ali_khn</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Personal bio card, portfolio spotlight &amp; cross-platform citation links.</p>
-          <span class="card-url">about.me/kamranali1010</span>
+          <p class="cit-desc">Case studies &amp; guides on Local SEO, Entity Schema, AI Overviews &amp; Paid Growth.</p>
         </a>
 
-        <a class="card" href="https://stackoverflow.com/users/33358289/kamran-ali-khan" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Stack Overflow</span>
-            <span class="handle">kamran-ali-khan</span>
+        <!-- 12. Behance -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #38bdf8;" href="https://www.behance.net/kamrankhan264" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V7h4.2a2.4 2.4 0 0 1 0 4.8H4m4.5.2a2.6 2.6 0 0 1 0 5H4"/><line x1="14.5" y1="8" x2="19.5" y2="8"/><path d="M14 14.2a3 3 0 1 1 5.6 1.5h-5.4a3 3 0 0 0 4.8 1.5"/></svg>
+              </span>
+              <div><div class="cit-title">Behance</div><div class="cit-handle">kamrankhan264</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Developer profile, React Native / TypeScript &amp; Technical SEO engineering.</p>
-          <span class="card-url">stackoverflow.com/users/33358289</span>
+          <p class="cit-desc">Visual case studies on Local SEO (400K+ views) &amp; Entity Architecture.</p>
         </a>
 
-        <a class="card" href="https://linktr.ee/kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Linktree</span>
-            <span class="handle">@kamranali1010</span>
+        <!-- 13. Gravatar -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #60a5fa;" href="https://gravatar.com/kamrank247" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v6"/><path d="M18.36 5.64a9 9 0 1 1-9.9-1.95"/></svg>
+              </span>
+              <div><div class="cit-title">Gravatar</div><div class="cit-handle">kamrank247</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Central directory of verified engineering, SEO &amp; freelance profiles.</p>
-          <span class="card-url">linktr.ee/kamranali1010</span>
+          <p class="cit-desc">Universal verified identity profile &amp; cross-platform citation links.</p>
         </a>
 
-        <a class="card" href="https://www.producthunt.com/@kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Product Hunt</span>
-            <span class="handle">@kamranali1010</span>
+        <!-- 14. About.me -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #10b981;" href="https://about.me/kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg>
+              </span>
+              <div><div class="cit-title">About.me</div><div class="cit-handle">kamranali1010</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Maker &amp; developer profile for React Native, TypeScript &amp; Growth tools.</p>
-          <span class="card-url">producthunt.com/@kamranali1010</span>
+          <p class="cit-desc">Personal bio card, portfolio spotlight &amp; cross-platform citation links.</p>
         </a>
 
-        <a class="card" href="https://www.behance.net/kamrankhan264" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">Behance</span>
-            <span class="handle">kamrankhan264</span>
+        <!-- 15. Linktree -->
+        <a class="citation-card card-glow" data-cat="growth" style="--brand: #22c55e;" href="https://linktr.ee/kamranali1010" rel="me noopener noreferrer" target="_blank">
+          <div class="cit-top">
+            <div class="brand-left">
+              <span class="cit-svg-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="6" y1="9" x2="18" y2="9"/><path d="m7.8 4.8 8.4 8.4m0-8.4-8.4 8.4"/></svg>
+              </span>
+              <div><div class="cit-title">Linktree</div><div class="cit-handle">@kamranali1010</div></div>
+            </div>
+            <span class="arrow">↗</span>
           </div>
-          <p class="card-desc">Visual case studies on Local SEO (400K+ views) &amp; Entity Architecture.</p>
-          <span class="card-url">behance.net/kamrankhan264</span>
-        </a>
-
-        <a class="card" href="https://codepen.io/kamranali1010" rel="me noopener noreferrer" target="_blank">
-          <div class="card-top">
-            <span class="platform-name">CodePen</span>
-            <span class="handle">@kamranali1010</span>
-          </div>
-          <p class="card-desc">Interactive frontend engineering &amp; SEO telemetry showcase.</p>
-          <span class="card-url">codepen.io/kamranali1010</span>
+          <p class="cit-desc">Central directory of verified engineering, SEO &amp; freelance profiles.</p>
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="services-heading">
-      <h2 id="services-heading">Dedicated Services</h2>
-      <div class="kpi-grid">
-        <a class="card" href="/services/react-native-typescript/">
-          <div class="kpi-title">React Native &amp; TypeScript &rarr;</div>
-          <p class="card-desc">60 FPS mobile performance tuning, upstream bug fixes, and Jest-verified cross-platform engineering.</p>
+    <!-- Section 02: Specialized Services (Exact 5 /services/ links) -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / Flagship Offerings</div>
+          <h2 id="services-heading">Engineering &amp; Growth <em class="serif-emerald">Services</em></h2>
+          <p class="sec-desc">Focused blueprints engineered for 60 FPS reliability, clean server attribution, and local ranking velocity</p>
+        </div>
+      </div>
+
+      <div class="services-top">
+        <a class="service-card card-glow" style="--pillar: #38bdf8;" href="/services/react-native-typescript/">
+          <div>
+            <span class="service-pill">Flagship Engineering</span>
+            <div class="service-title">React Native &amp; TypeScript</div>
+            <p class="card-desc">60 FPS mobile performance tuning, upstream bug fixes, and Jest-verified cross-platform engineering.</p>
+            <div class="micro-vis" aria-hidden="true">
+              <div class="micro-head"><span>UI RENDER FRAME BUDGET</span><span style="color:#7dd3fc;font-weight:700;">16.6ms · 0 JANK</span></div>
+              <div class="fps-bars">
+                <span class="fps-bar" style="--h:76%"></span><span class="fps-bar" style="--h:88%"></span>
+                <span class="fps-bar" style="--h:82%"></span><span class="fps-bar" style="--h:94%"></span>
+                <span class="fps-bar" style="--h:90%"></span><span class="fps-bar" style="--h:79%"></span>
+                <span class="fps-bar" style="--h:96%"></span><span class="fps-bar" style="--h:88%"></span>
+                <span class="fps-bar" style="--h:84%"></span><span class="fps-bar" style="--h:95%"></span>
+                <span class="fps-bar" style="--h:91%"></span><span class="fps-bar" style="--h:86%"></span>
+                <span class="fps-bar" style="--h:98%"></span><span class="fps-bar" style="--h:92%"></span>
+                <span class="fps-bar" style="--h:89%"></span><span class="fps-bar" style="--h:97%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="service-foot"><span>View Service Blueprint</span><span class="arrow">→</span></div>
         </a>
-        <a class="card" href="/services/local-seo-uk/">
-          <div class="kpi-title">UK Local SEO &amp; Website SEO &rarr;</div>
-          <p class="card-desc">UK Google Maps Top 3, GBP optimisation, and Technical SEO (27,000+ clicks proven in Birmingham).</p>
+
+        <a class="service-card card-glow" style="--pillar: #10b981;" href="/services/local-seo-uk/">
+          <div>
+            <span class="service-pill">UK Flagship SEO</span>
+            <div class="service-title">UK Local SEO &amp; Website SEO</div>
+            <p class="card-desc">UK Google Maps Top 3, GBP optimisation, and Technical SEO (27,000+ clicks proven in Birmingham).</p>
+            <div class="micro-vis" aria-hidden="true">
+              <div class="micro-head"><span>GOOGLE MAPS LOCAL PACK</span><span style="color:#6ee7b7;font-weight:700;">+27K CLICKS</span></div>
+              <div class="maps-pack-row">
+                <div class="rank-chip">
+                  <span class="rank-num">#1</span>
+                  <span>Decorum Birmingham</span>
+                </div>
+                <span class="stars">5.0 ★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-foot"><span>View Service Blueprint</span><span class="arrow">→</span></div>
         </a>
-        <a class="card" href="/services/local-seo-gbp/">
-          <div class="kpi-title">Local SEO &amp; GBP Ranking &rarr;</div>
-          <p class="card-desc">Google Maps Top 3 Local Pack, LocalBusiness JSON-LD schema, and Search Console growth.</p>
+      </div>
+
+      <div class="services-bottom">
+        <a class="service-card card-glow" style="--pillar: #10b981;" href="/services/local-seo-gbp/">
+          <div>
+            <span class="service-pill">Maps &amp; Schema</span>
+            <div class="service-title">Local SEO &amp; GBP Ranking</div>
+            <p class="card-desc">Google Maps Top 3 Local Pack, LocalBusiness JSON-LD schema, and Search Console growth.</p>
+          </div>
+          <div class="service-foot"><span>View Service Blueprint</span><span class="arrow">→</span></div>
         </a>
-        <a class="card" href="/services/meta-ads-management/">
-          <div class="kpi-title">Meta Ads (FB, IG &amp; WhatsApp) &rarr;</div>
-          <p class="card-desc">Full-funnel Facebook, Instagram Reels &amp; Click-to-WhatsApp (CTWA) lead gen &amp; ROAS scaling.</p>
+
+        <a class="service-card card-glow" style="--pillar: #facc15;" href="/services/meta-ads-management/">
+          <div>
+            <span class="service-pill">Paid Social</span>
+            <div class="service-title">Meta Ads (FB, IG &amp; WhatsApp)</div>
+            <p class="card-desc">Full-funnel Facebook, Instagram Reels &amp; Click-to-WhatsApp (CTWA) lead gen &amp; ROAS scaling.</p>
+          </div>
+          <div class="service-foot"><span>View Service Blueprint</span><span class="arrow">→</span></div>
         </a>
-        <a class="card" href="/services/meta-capi-google-ads/">
-          <div class="kpi-title">Meta CAPI &amp; Google Ads Tracking &rarr;</div>
-          <p class="card-desc">Server-side Conversions API (EMQ 8.5+), event deduplication, and Google Ads tracking.</p>
+
+        <a class="service-card card-glow" style="--pillar: #38bdf8;" href="/services/meta-capi-google-ads/">
+          <div>
+            <span class="service-pill">Tracking &amp; PPC</span>
+            <div class="service-title">Meta CAPI &amp; Google Ads Tracking</div>
+            <p class="card-desc">Server-side Conversions API (EMQ 8.5+), event deduplication, and Google Ads conversion tracking.</p>
+          </div>
+          <div class="service-foot"><span>View Service Blueprint</span><span class="arrow">→</span></div>
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="proof-heading">
-      <h2 id="proof-heading">Verified Engineering &amp; Growth Proof</h2>
-      <div class="kpi-grid">
-        <div class="card">
-          <div class="kpi-title">Local SEO &amp; Entity Architecture</div>
-          <p class="card-desc">27,000+ organic clicks and 400,000+ Google Search impressions in 90 days (Decorum Birmingham case study).</p>
+    <!-- Section 03: Verified Proof & Telemetry -->
+    <section id="proof" aria-labelledby="proof-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 / Audited Track Record</div>
+          <h2 id="proof-heading">Verified Proof &amp; <em class="serif-gold">Telemetry</em></h2>
+          <p class="sec-desc">Production metrics audited across Google Search Console, open-source CI, and server-side CAPI</p>
         </div>
-        <div class="card">
-          <div class="kpi-title">Open-Source TypeScript &amp; React Native</div>
-          <p class="card-desc">Active upstream PRs in <code>tscircuit/core</code> and <code>tscircuit/format-si-unit</code> with strict unit &amp; typecheck verification.</p>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-card card-glow" style="--glow: rgba(16,185,129,0.16);">
+          <div class="proof-stage">
+            <div class="proof-kpi em">27K+ / 400K+</div>
+            <div class="proof-sub">ORGANIC CLICKS • SEARCH VIEWS (90D)</div>
+            <svg width="100%" height="36" viewBox="0 0 240 36" fill="none" style="margin-top:8px;" aria-hidden="true">
+              <path d="M4 32 C 50 29, 95 22, 145 14 C 185 8, 212 5, 236 4" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="236" cy="4" r="3" fill="#10b981"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proof-title">Local SEO &amp; Entity Architecture</div>
+            <p class="card-desc">27,000+ organic clicks and 400,000+ Google Search impressions in 90 days (Decorum Birmingham case study).</p>
+          </div>
         </div>
-        <div class="card">
-          <div class="kpi-title">Paid Acquisition &amp; Server-Side CAPI</div>
-          <p class="card-desc">Meta Pixel + Conversions API (CAPI) EMQ 8.5+ setups, Google Search &amp; PMax conversion architecture.</p>
+
+        <div class="proof-card card-glow" style="--glow: rgba(56,189,248,0.16);">
+          <div class="proof-stage">
+            <div class="term-dots" aria-hidden="true"><span class="c-dot r"></span><span class="c-dot y"></span><span class="c-dot g"></span></div>
+            <div class="t-row"><span>tscircuit/core</span><span class="t-ok">✔ CI PASS</span></div>
+            <div class="t-row"><span>format-si-unit</span><span class="t-ok">✔ 14/14 TESTS</span></div>
+            <div class="t-row"><span>tsc --noEmit</span><span class="t-ok">✔ 0 ERRORS</span></div>
+          </div>
+          <div>
+            <div class="proof-title">Open-Source TypeScript &amp; React Native</div>
+            <p class="card-desc">Active upstream PRs in <code>tscircuit/core</code> and <code>tscircuit/format-si-unit</code> with strict unit &amp; typecheck verification.</p>
+          </div>
+        </div>
+
+        <div class="proof-card card-glow" style="--glow: rgba(250,204,21,0.15);">
+          <div class="proof-stage">
+            <div class="gauge-row">
+              <svg class="gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="emqGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#facc15"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="6"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="url(#emqGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="30" transform="rotate(-90 40 40)"/>
+                <text x="40" y="44" text-anchor="middle" fill="#facc15" font-family="Space Grotesk" font-size="14" font-weight="700">85%</text>
+              </svg>
+              <div>
+                <div class="proof-kpi" style="color:var(--gold);font-size:20px;">EMQ 8.5+</div>
+                <div class="proof-sub">Pixel + Server GTM → UUID Dedup</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="proof-title">Paid Acquisition &amp; Server-Side CAPI</div>
+            <p class="card-desc">Meta Pixel + Conversions API (CAPI) EMQ 8.5+ setups, Google Search &amp; PMax conversion architecture.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Core Capabilities</h2>
-      <div class="skills">
-        <span class="skill-pill">React Native</span>
-        <span class="skill-pill">TypeScript</span>
-        <span class="skill-pill">Technical SEO</span>
-        <span class="skill-pill">Local SEO &amp; GBP</span>
-        <span class="skill-pill">JSON-LD Entity Schema</span>
-        <span class="skill-pill">Meta Ads &amp; CAPI</span>
-        <span class="skill-pill">Google Ads (PPC / PMax)</span>
-        <span class="skill-pill">Open-Source Engineering</span>
+    <!-- Section 04: Core Capabilities (Exact 8 Stack Labels) -->
+    <section id="capabilities" aria-labelledby="skills-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 / Technical Stack</div>
+          <h2 id="skills-heading">Core <em class="serif-cyan">Capabilities</em></h2>
+          <p class="sec-desc">End-to-end execution uniting production software architecture with full-funnel growth systems</p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-panel card-glow" style="--glow: rgba(56,189,248,0.14);">
+          <div class="cap-head"><span class="cap-dot cyan"></span>Engineering &amp; Systems Architecture</div>
+          <div class="skills">
+            <span class="skill-pill">React Native</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">Open-Source Engineering</span>
+            <span class="skill-pill">JSON-LD Entity Schema</span>
+          </div>
+        </div>
+
+        <div class="cap-panel card-glow" style="--glow: rgba(16,185,129,0.14);">
+          <div class="cap-head"><span class="cap-dot emerald"></span>Search &amp; Paid Acquisition</div>
+          <div class="skills">
+            <span class="skill-pill">Technical SEO</span>
+            <span class="skill-pill">Local SEO &amp; GBP</span>
+            <span class="skill-pill">Meta Ads &amp; CAPI</span>
+            <span class="skill-pill">Google Ads (PPC / PMax)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Studio CTA Banner -->
+    <section class="cta-banner card-glow" aria-label="Direct contract engagement">
+      <div>
+        <div class="sec-kicker" style="color:var(--emerald);">Direct Contract Engagement</div>
+        <h3>Need <em class="serif-cyan">60 FPS</em> Engineering or Measurable <em class="serif-emerald">Growth</em>?</h3>
+      </div>
+      <div class="cta-actions">
+        <a class="nav-cta" style="padding:12px 20px;font-size:13.5px;" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Contra (0% Fee) ↗</a>
+        <a class="btn-glass" href="https://www.fiverr.com/kamrank247" target="_blank" rel="noopener noreferrer">Fiverr Gigs ↗</a>
+        <a class="btn-glass" href="https://www.upwork.com/freelancers/~01d2222e31a3caf9c5" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
+        <a class="btn-glass" href="https://github.com/kamranali1010" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </section>
 
     <footer>
-      <span>Canonical Entity: Kamran Ali Khan (kamranali1010)</span>
-      <span>Jaipur, Rajasthan, India &bull; Schema.org Person + ProfilePage Verified</span>
+      <span>© 2026 Kamran Ali Khan (kamranali1010) · Jaipur, Rajasthan, India</span>
+      <div class="footer-right">
+        <span class="schema-pill">Schema.org Person + ProfilePage Verified</span>
+        <a href="#top" class="top-link">Top ↑</a>
+      </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll progress hairline
+      var bar = document.getElementById('scrollBar');
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!bar || ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+          ticking = false;
+        });
+      }, { passive: true });
+
+      // Live Jaipur IST clock
+      var clockEl = document.getElementById('istClock');
+      function updateClock() {
+        if (!clockEl || typeof Intl === 'undefined') return;
+        try {
+          var t = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date());
+          clockEl.textContent = 'Jaipur · ' + t + ' IST';
+        } catch (e) {}
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // Hero 3-tab Telemetry Deck switcher
+      var deckTabs = document.querySelectorAll('[data-deck-tab]');
+      var deckPanes = document.querySelectorAll('[data-deck-pane]');
+      deckTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-deck-tab');
+          deckTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          deckPanes.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-deck-pane') === target);
+          });
+        });
+      });
+
+      // Copy handle interactions
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        var orig = btn.textContent;
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(function () {});
+          }
+          btn.classList.add('copied');
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.textContent = orig;
+          }, 1500);
+        });
+      });
+
+      // Profile category filter (preserves all 15 rel="me" links in DOM)
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('[data-cat]');
+      var flagshipGrid = document.getElementById('flagshipGrid');
+      var citationGrid = document.getElementById('citationGrid');
+      var subDivider = document.getElementById('subDivider');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          var fCount = 0, cCount = 0;
+          cards.forEach(function (card) {
+            var show = (f === 'all' || card.getAttribute('data-cat') === f);
+            card.classList.toggle('is-hidden', !show);
+            if (show) {
+              if (card.closest('#flagshipGrid')) fCount++;
+              else cCount++;
+            }
+          });
+          if (flagshipGrid) flagshipGrid.classList.toggle('is-hidden', fCount === 0);
+          if (citationGrid) citationGrid.classList.toggle('is-hidden', cCount === 0);
+          if (subDivider) subDivider.classList.toggle('is-hidden', fCount === 0 || cCount === 0);
+        });
+      });
+
+      // Cursor radial spotlight & subtle constellation background
+      if (!reduced) {
+        document.querySelectorAll('.card-glow').forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+
+        var canvas = document.getElementById('constellation');
+        if (canvas && canvas.getContext) {
+          var ctx = canvas.getContext('2d');
+          var pts = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+          function resize() {
+            w = window.innerWidth; h = window.innerHeight;
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (pts.length === 0) {
+              for (var i = 0; i < 32; i++) {
+                pts.push({
+                  x: Math.random() * w, y: Math.random() * h,
+                  vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25
+                });
+              }
+            }
+          }
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          function tick() {
+            if (document.hidden) return;
+            ctx.clearRect(0, 0, w, h);
+            for (var i = 0; i < pts.length; i++) {
+              var p = pts[i];
+              p.x += p.vx; p.y += p.vy;
+              if (p.x < 0 || p.x > w) p.vx *= -1;
+              if (p.y < 0 || p.y > h) p.vy *= -1;
+              ctx.fillStyle = 'rgba(56,189,248,0.28)';
+              ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, 6.283); ctx.fill();
+              for (var j = i + 1; j < pts.length; j++) {
+                var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, dist = dx * dx + dy * dy;
+                if (dist < 14400) {
+                  ctx.strokeStyle = 'rgba(56,189,248,' + (0.09 * (1 - dist / 14400)).toFixed(3) + ')';
+                  ctx.lineWidth = 0.8;
+                  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                }
+              }
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) requestAnimationFrame(tick);
+          });
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
