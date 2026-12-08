@@ -887,6 +887,28 @@
       font-size: 13px; font-weight: 600; color: var(--text);
     }
 
+    /* Blog & Guides Grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .blog-card {
+      text-decoration: none; color: inherit;
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      --glow: color-mix(in srgb, var(--pillar, #38bdf8) 15%, transparent);
+    }
+    .blog-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--f-mono); font-size: 11px; color: var(--muted);
+    }
+    .blog-tag {
+      font-family: var(--f-mono); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--pillar, var(--cyan));
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid color-mix(in srgb, var(--pillar, #38bdf8) 32%, transparent);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .blog-title { font-family: var(--f-disp); font-size: 18px; font-weight: 700; line-height: 1.3; margin-top: 10px; margin-bottom: 6px; }
+
     .cta-banner {
       margin-top: 64px;
       border-radius: 22px;
@@ -932,7 +954,7 @@
 
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; gap: 28px; }
-      .services-top, .services-bottom, .proof-grid, .cap-grid { grid-template-columns: 1fr; }
+      .services-top, .services-bottom, .proof-grid, .cap-grid, .blog-grid { grid-template-columns: 1fr; }
       .citations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-handle, .ist-pill { display: none; }
     }
@@ -945,7 +967,29 @@
       .flagship-grid, .citations-grid { grid-template-columns: 1fr; }
       .filter-bar { width: 100%; border-radius: 14px; }
       .filter-btn { flex: 1 1 auto; text-align: center; padding: 7px 8px; font-size: 12px; }
-      .cta-banner { padding: 24px 18px; }
+      /* Blog & Guides Grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .blog-card {
+      text-decoration: none; color: inherit;
+      border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      --glow: color-mix(in srgb, var(--pillar, #38bdf8) 15%, transparent);
+    }
+    .blog-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--f-mono); font-size: 11px; color: var(--muted);
+    }
+    .blog-tag {
+      font-family: var(--f-mono); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--pillar, var(--cyan));
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid color-mix(in srgb, var(--pillar, #38bdf8) 32%, transparent);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .blog-title { font-family: var(--f-disp); font-size: 18px; font-weight: 700; line-height: 1.3; margin-top: 10px; margin-bottom: 6px; }
+
+    .cta-banner { padding: 24px 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .live-dot, .ticker-track, .capi-flow-line { animation: none; }
@@ -972,6 +1016,7 @@
         <a class="nav-link" href="#services">Services</a>
         <a class="nav-link" href="#proof">Proof</a>
         <a class="nav-link" href="#capabilities">Capabilities</a>
+        <a class="nav-link" href="#blog">Blog</a>
       </div>
       <div class="nav-right">
         <span class="ist-pill" id="istClock">Jaipur · IST</span>
@@ -1596,6 +1641,67 @@
             <span class="skill-pill">Google Ads (PPC / PMax)</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Blog, Guides & Case Studies -->
+    <section id="blog" aria-labelledby="blog-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 / Writing &amp; Field Notes</div>
+          <h2 id="blog-heading">Blog, Guides &amp; <em class="serif-emerald">Case Studies</em></h2>
+          <p class="sec-desc">Technical breakdowns, audited Local SEO case studies, and engineering notes across guides &amp; publications</p>
+        </div>
+      </div>
+
+      <div class="blog-grid">
+        <a class="blog-card card-glow" style="--pillar: #10b981;" href="/guides/decorum-birmingham-local-seo-case-study/">
+          <div>
+            <div class="blog-meta">
+              <span class="blog-tag">Case Study · UK SEO</span>
+              <span>Internal Guide</span>
+            </div>
+            <div class="blog-title">Decorum Birmingham: 27,000+ Organic Clicks &amp; 400K+ Search Views</div>
+            <p class="card-desc">Full 90-day breakdown of Google Maps Top-3 Local Pack ranking, entity schema, and +$0 ad spend acquisition.</p>
+          </div>
+          <div class="service-foot"><span>Read Case Study</span><span class="arrow">→</span></div>
+        </a>
+
+        <a class="blog-card card-glow" style="--pillar: #38bdf8;" href="/guides/uk-gbp-compliance-checklist/">
+          <div>
+            <div class="blog-meta">
+              <span class="blog-tag">Checklist · GBP</span>
+              <span>Internal Guide</span>
+            </div>
+            <div class="blog-title">UK Google Business Profile Compliance &amp; Ranking Checklist</div>
+            <p class="card-desc">Practical verification, NAP citation hygiene, suspension-safe optimization, and LocalBusiness schema guide.</p>
+          </div>
+          <div class="service-foot"><span>Open Checklist</span><span class="arrow">→</span></div>
+        </a>
+
+        <a class="blog-card card-glow" style="--pillar: #60a5fa;" href="https://kamranblog.hashnode.dev/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="blog-meta">
+              <span class="blog-tag">Engineering · Hashnode</span>
+              <span>kamranblog.hashnode.dev</span>
+            </div>
+            <div class="blog-title">React Native 60 FPS, TypeScript &amp; Open-Source Engineering Blog</div>
+            <p class="card-desc">Deep dives on UI thread performance, Jest regression testing, upstream TypeScript PRs, and Technical SEO architecture.</p>
+          </div>
+          <div class="service-foot"><span>Visit Hashnode Blog</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="blog-card card-glow" style="--pillar: #facc15;" href="https://medium.com/@kamrank_ali_khn" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="blog-meta">
+              <span class="blog-tag">Growth · Medium</span>
+              <span>@kamrank_ali_khn</span>
+            </div>
+            <div class="blog-title">Entity Schema, AI Overviews &amp; Server-Side Meta CAPI Notes</div>
+            <p class="card-desc">Actionable playbooks on EMQ 8.5+ CAPI deduplication, Google Search/PMax tracking, and zero-click entity authority.</p>
+          </div>
+          <div class="service-foot"><span>Read on Medium</span><span class="arrow">↗</span></div>
+        </a>
       </div>
     </section>
 
