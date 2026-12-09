@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f17">
+  <title>Shopify CAPI, Web Pixels &amp; Consent Mode v2 Guide | Kamran Ali</title>
+  <meta name="description" content="Fix Shopify Purchase tracking after Additional Scripts deprecation. Step-by-step guide to Shopify Customer Events Web Pixels, Stape sGTM CAPI, event_id dedup &amp; UK Consent Mode v2.">
+  <meta name="author" content="Kamran Ali Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kamran Ali Khan">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Shopify CAPI, Web Pixels &amp; Consent Mode v2 Guide | Kamran Ali">
+  <meta property="og:description" content="Migrate Shopify Purchase tracking to Customer Events Web Pixels, Stape sGTM first-party CNAME, event_id deduplication, and UK GDPR Consent Mode v2.">
+  <meta property="og:url" content="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/kamranali1010">
+  <meta property="og:image:alt" content="Shopify CAPI, Web Pixels and Consent Mode v2 Guide">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify CAPI, Web Pixels &amp; Consent Mode v2 Guide | Kamran Ali">
+  <meta name="twitter:description" content="Step-by-step technical guide to Shopify Customer Events Web Pixels, Stape sGTM Meta CAPI (EMQ 8.5+), and UK Consent Mode v2.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/kamranali1010">
+  <meta name="twitter:image:alt" content="Shopify CAPI, Web Pixels and Consent Mode v2 Guide">
+
+  <!-- WebSite, Article, BreadcrumbList, Person & FAQPage JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kamranali1010.github.io/#website",
+        "url": "https://kamranali1010.github.io/",
+        "name": "Kamran Ali Khan",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/#article",
+        "headline": "How to Fix Shopify Purchase Tracking & UK Consent Mode v2 with Stape sGTM",
+        "description": "Fix Shopify Purchase tracking after Additional Scripts deprecation using Shopify Customer Events Web Pixels, Stape sGTM first-party CNAME, event_id deduplication, and UK GDPR Consent Mode v2.",
+        "isPartOf": { "@id": "https://kamranali1010.github.io/#website" },
+        "mainEntityOfPage": "https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/",
+        "author": { "@id": "https://kamranali1010.github.io/#person" },
+        "publisher": { "@id": "https://kamranali1010.github.io/#person" },
+        "datePublished": "2026-12-09T15:00:00+05:30",
+        "dateModified": "2026-12-09T15:00:00+05:30",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://kamranali1010.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Meta CAPI & GA4 Service",
+            "item": "https://kamranali1010.github.io/services/meta-capi-google-ads/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Shopify CAPI & Consent Mode v2 Guide",
+            "item": "https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kamranali1010.github.io/#person",
+        "name": "Kamran Ali Khan",
+        "url": "https://kamranali1010.github.io/",
+        "image": "https://avatars.githubusercontent.com/kamranali1010"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did Shopify Purchase tracking stop working after Additional Scripts deprecation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify retired legacy Additional Scripts on checkout thank-you pages in favour of Checkout Extensibility. Custom GTM and Meta Pixel scripts must now run inside sandboxed Shopify Customer Events (Custom Web Pixels) subscribed to checkout_completed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you deduplicate Shopify Web Pixel events with Stape sGTM CAPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generate a deterministic event_id (such as checkout.token or order_id paired with event name) inside the Custom Web Pixel and pass it identically to both the browser Meta Pixel and the Stape sGTM server container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Stape sGTM respect UK GDPR and Google Consent Mode v2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. By reading Shopify Customer Privacy API or Cookiebot/OneTrust consent states before firing, sGTM honours ad_storage, ad_user_data, ad_personalization, and analytics_storage signals for UK and EU visitors."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #182032;
+      --border: #232d42;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 15px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
+    .top-nav a { color: var(--muted); text-decoration: none; }
+    .top-nav a:hover { color: var(--text); }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    .breadcrumb { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .breadcrumb li + li::before { content: "/"; color: var(--border); margin-right: 8px; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 29px; line-height: 1.24; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+    section.block { margin-bottom: 28px; }
+    h2.section-title { font-size: 21px; margin-bottom: 10px; color: var(--text); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+    .card h3 { font-size: 16.5px; margin-bottom: 6px; color: var(--blue); }
+    .card p { color: var(--muted); font-size: 14.5px; margin-bottom: 8px; }
+    .card p:last-child { margin-bottom: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    a.card { display: block; text-decoration: none; color: inherit; }
+    a.card:hover { border-color: var(--accent); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #052e16;
+    }
+    .btn-secondary { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); }
+    .inline-link { color: var(--blue); text-decoration: none; }
+    .inline-link:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--blue);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 15.5px; list-style: none; display: flex; justify-content: space-between; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-size: 20px; }
+    details.faq-item[open] summary::after { content: "\2212"; }
+    details.faq-item p { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+    footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6JHFXY58P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z6JHFXY58P');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Kamran Ali Khan<span>.</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/">Entity Hub</a>
+        <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a>
+        <a href="/services/local-seo-uk/">UK SEO</a>
+        <a href="/services/meta-ads-management/">Meta Ads</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a></li>
+        <li aria-current="page">Shopify CAPI &amp; Consent Mode v2 Guide</li>
+      </ol>
+    </nav>
+
+    <section class="hero">
+      <span class="badge">Technical Attribution Guide &middot; Shopify &amp; UK GDPR</span>
+      <h1>How to Fix Shopify Purchase Tracking &amp; UK Consent Mode v2 with Stape sGTM</h1>
+      <p class="lead">
+        Shopify&rsquo;s retirement of legacy checkout Additional Scripts broke thousands of browser-only Meta Pixels and GA4 tags. Here is the exact engineering blueprint to migrate to <strong>Shopify Customer Events (Custom Web Pixels)</strong>, <strong>Stape sGTM</strong>, deterministic <code>event_id</code> deduplication, and <strong>UK PECR / Consent Mode v2</strong> compliance.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/services/meta-capi-google-ads/">View Fixed-Scope CAPI &amp; GA4 Packages</a>
+        <a class="btn btn-secondary" href="https://www.fiverr.com/kamrank247/fix-meta-pixel-set-up-conversion-api-server-side-tracking-and-ga4?utm_source=portfolio&amp;utm_medium=guide&amp;utm_campaign=shopify_capi_guide" target="_blank" rel="noopener noreferrer">Order Setup on Fiverr ($15&ndash;$95)</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">1. Why Legacy Shopify Checkout Tracking Breaks</h2>
+      <div class="card">
+        <h3>Additional Scripts Shutdown &amp; Sandboxed Web Pixels</h3>
+        <p>Shopify Checkout Extensibility blocks inline scripts on order status pages. Any Meta Pixel or GA4 tag left inside legacy Additional Scripts stops firing <code>Purchase</code> and <code>purchase</code> events silently.</p>
+        <p>The clean fix is subscribing to <code>checkout_completed</code>, <code>checkout_started</code>, and <code>product_added_to_cart</code> inside a sandboxed <strong>Shopify Customer Events Custom Web Pixel</strong> and forwarding structured payloads to your GTM container.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">2. First-Party Stape sGTM &amp; Deduplication Architecture</h2>
+      <div class="card">
+        <h3>Custom CNAME Subdomain + Stape Custom Loader</h3>
+        <p>Safari ITP and iOS ad blockers cap third-party cookies to 1&ndash;7 days. Mapping a first-party subdomain (e.g., <code>metrics.yourdomain.co.uk</code>) to your Stape sGTM container with Stape Custom Loader keeps GTM and Meta <code>_fbp</code> / <code>_fbc</code> cookies resilient.</p>
+      </div>
+      <div class="card">
+        <h3>Deterministic <code>event_id</code> Deduplication &amp; EMQ 8.5+</h3>
+        <p>Every <code>checkout_completed</code> event generates a shared <code>event_id</code> (such as <code>order_id</code> + event suffix) passed identically through both the browser Pixel and server CAPI tag. Sending SHA-256 hashed <code>email</code>, <code>phone</code>, <code>external_id</code>, <code>fbp</code>, and <code>fbc</code> lifts Event Match Quality to <strong>8.5+</strong> without duplicate conversions.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">3. UK GDPR, PECR &amp; Google Consent Mode v2 Gating</h2>
+      <div class="card">
+        <h3>Honouring Consent Signals Before Firing Server Tags</h3>
+        <p>For UK and EU stores, server-side tracking must respect visitor privacy choices. Wire Shopify Customer Privacy API, <strong>Cookiebot</strong>, or <strong>OneTrust</strong> directly into Google Consent Mode v2 so <code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code> gate both GA4 and Meta CAPI tags cleanly.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why did Shopify Purchase tracking stop working after Additional Scripts deprecation?</summary>
+          <p>Shopify retired legacy Additional Scripts on checkout thank-you pages in favour of Checkout Extensibility. Custom GTM and Meta Pixel scripts must now run inside sandboxed Shopify Customer Events (Custom Web Pixels) subscribed to <code>checkout_completed</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do you deduplicate Shopify Web Pixel events with Stape sGTM CAPI?</summary>
+          <p>Generate a deterministic <code>event_id</code> (such as <code>checkout.token</code> or <code>order_id</code> paired with event name) inside the Custom Web Pixel and pass it identically to both the browser Meta Pixel and the Stape sGTM server container.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Stape sGTM respect UK GDPR and Google Consent Mode v2?</summary>
+          <p>Yes. By reading Shopify Customer Privacy API or Cookiebot/OneTrust consent states before firing, sGTM honours <code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code> signals for UK and EU visitors.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">Need Hands-On Implementation?</h2>
+      <div class="grid-2">
+        <a class="card" href="/services/meta-capi-google-ads/">
+          <h3>Meta Pixel, CAPI, sGTM &amp; GA4 Service &rarr;</h3>
+          <p>Compare Standard CMS setups on Fiverr ($15&ndash;$95) and Custom Engineering / CRM sprints on Contra ($350&ndash;$550).</p>
+        </a>
+        <a class="card" href="/services/meta-ads-management/">
+          <h3>Meta Ads Management (FB, IG &amp; WhatsApp) &rarr;</h3>
+          <p>Pair clean EMQ 8.5+ conversion signals with Advantage+ Shopping and UK lead generation campaigns.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Kamran Ali Khan &middot; Shopify CAPI &amp; Consent Mode v2</span>
+      <span><a href="/">Entity Hub</a> &middot; <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> &middot; <a href="/services/local-seo-uk/">UK Local SEO</a></span>
+    </footer>
+  </main>
+</body>
+</html>
