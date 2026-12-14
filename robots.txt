@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kamranali1010.github.io/sitemap.xml
-Sitemap: https://kamranali1010.github.io/main.sitemap.xml
