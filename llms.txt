@@ -30,6 +30,7 @@
 - [Decorum Birmingham Local SEO Case Study](https://kamranali1010.github.io/guides/decorum-birmingham-local-seo-case-study/): Full 90-day breakdown of 27,000+ organic clicks and 400,000+ Google Search views with $0 ad spend.
 - [UK Google Business Profile Compliance & Ranking Checklist](https://kamranali1010.github.io/guides/uk-gbp-compliance-checklist/): Verification, NAP citation hygiene, suspension-safe optimization, and LocalBusiness schema checklist.
 - [Shopify CAPI, Web Pixels & UK Consent Mode v2 Guide](https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/): Migration from legacy checkout scripts to Shopify Customer Events, Stape sGTM, UUID deduplication, and EMQ 8.5+.
+- [React Native 60 FPS Performance & Strict TypeScript Debugging Guide (2026)](https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/): Modern New Architecture (Fabric, JSI, Hermes), FlashList cell recycling, Reanimated worklets, and fails-on-main Jest regression testing.
 
 ## Hiring & Verified Canonical Profiles
 
