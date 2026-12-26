@@ -8,4 +8,5 @@ https://kamranali1010.github.io/guides/decorum-birmingham-local-seo-case-study/
 https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/
 https://kamranali1010.github.io/guides/uk-gbp-compliance-checklist/
 https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/
+https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/
 https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/

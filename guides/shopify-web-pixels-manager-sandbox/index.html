@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <title>Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix</title>
+  <meta name="description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <meta name="author" content="Kamran Ali Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan Engineering &amp; SEO Feed" href="https://kamranali1010.github.io/feed.xml">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kamran Ali Khan">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix">
+  <meta property="og:description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <meta property="og:url" content="https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/">
+  <meta property="og:image" content="https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Shopify Web Pixels Manager Sandbox architecture diagram showing Search Console, GA4, and Meta CAPI with Stape sGTM">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix">
+  <meta name="twitter:description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Shopify Web Pixels Manager Sandbox architecture diagram showing Search Console, GA4, and Meta CAPI with Stape sGTM">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6JHFXY58P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z6JHFXY58P');
+  </script>
+
+  <!-- Connected @graph JSON-LD: WebSite, Article, BreadcrumbList, Person & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kamranali1010.github.io/#website",
+        "url": "https://kamranali1010.github.io/",
+        "name": "Kamran Ali Khan",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/#article",
+        "headline": "Shopify Web Pixels Manager Sandbox: Fix Search Console, GA4 and Meta CAPI Issues",
+        "description": "Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.",
+        "image": [
+          "https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg"
+        ],
+        "isPartOf": { "@id": "https://kamranali1010.github.io/#website" },
+        "mainEntityOfPage": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/",
+        "author": { "@id": "https://kamranali1010.github.io/#person" },
+        "publisher": { "@id": "https://kamranali1010.github.io/#person" },
+        "datePublished": "2026-12-26T12:30:00+05:30",
+        "dateModified": "2026-12-26T12:30:00+05:30",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kamranali1010.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Meta CAPI & GA4 Tracking", "item": "https://kamranali1010.github.io/services/meta-capi-google-ads/" },
+          { "@type": "ListItem", "position": 3, "name": "Shopify Web Pixels Manager Sandbox", "item": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/" }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kamranali1010.github.io/#person",
+        "name": "Kamran Ali Khan",
+        "alternateName": ["Kamran A.", "kamranali1010", "kamranalikhan", "kamrank247"],
+        "url": "https://kamranali1010.github.io/",
+        "email": "mailto:kamrank247@gmail.com",
+        "image": "https://avatars.githubusercontent.com/kamranali1010",
+        "jobTitle": "Independent Server-Side Tracking, Technical SEO & React Native Engineer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rajasthan Technical University (RTU)" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Web Pixels Manager Sandbox in Shopify?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Web Pixels Manager Sandbox is Shopify's isolated browser environment for running marketing and analytics scripts via Customer Events. App Pixels execute inside a Strict sandbox (Web Worker) with zero DOM access, while Custom Pixels run inside a Lax sandbox (restricted iframe) that blocks top-frame access to protect checkout security and store speed." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Web Pixels Manager Sandbox URLs hurt Google Search Console rankings?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Shopify blocks Googlebot from executing /wpm/*.js on its CDN and serves X-Robots-Tag: noindex, nofollow headers on /wpm@* paths. Residual /wpm@ entries appearing under Excluded by 'noindex' tag or Not found (404) in Search Console are normal cleanup noise and do not lower your organic rankings." }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I block /wpm@ or /web-pixels-manager@ in Shopify robots.txt?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Adding Disallow: /wpm@ to robots.txt.liquid prevents Googlebot from fetching those URLs to read Shopify's noindex HTTP header. Any previously crawled sandbox URL then stays trapped in Google search results as Indexed, though blocked by robots.txt instead of dropping out of the index." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do /wpm@.../sandbox/ URLs appear as landing pages in GA4 and Meta Pixel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Inside a Custom Web Pixel lax iframe, window.location.href returns the internal sandbox frame URL rather than the storefront URL. Fix this by setting send_page_view: false on your GA4 config tag and reading event.context.document.location.href inside analytics.subscribe('page_viewed') for both GA4 page_location and Meta event_source_url." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Shopify Custom Web Pixels affected by January 2026 App Pixel throttling?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Shopify's January 2026 switch to Optimized data sharing throttles official App Pixels when platform attribution signals drop over days or weeks. Custom Web Pixels running in Settings > Customer events and forwarding consented payloads to a first-party Server-Side GTM endpoint are not throttled." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #030712;
+      --bg-card: rgba(10, 18, 36, 0.74);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8ea3c0;
+      --subtle: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --gold: #facc15;
+      --f-serif: "Instrument Serif", Georgia, serif;
+      --f-disp: "Space Grotesk", system-ui, sans-serif;
+      --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1020px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+    body {
+      font-family: var(--f-sans); background: var(--bg); color: var(--text);
+      line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    #scrollBar {
+      position: fixed; top: 0; left: 0; width: 0%; height: 2px; z-index: 100;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold)); pointer-events: none;
+    }
+    .canvas-bg {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(58% 42% at 86% 0%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(48% 36% at 8% 14%, rgba(16, 185, 129, 0.12), transparent 60%),
+        #030712;
+    }
+    .canvas-grid {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+    }
+    .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 20px; margin-top: 14px; }
+    .navbar {
+      max-width: var(--max); margin: 0 auto; padding: 9px 12px 9px 18px; border-radius: 999px;
+      background: rgba(6, 12, 26, 0.80); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+      font-family: var(--f-disp); font-weight: 700; font-size: 14.5px; white-space: nowrap;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
+    .nav-link:hover { color: var(--text); background: rgba(148, 163, 184, 0.12); }
+    .nav-cta {
+      text-decoration: none; font-family: var(--f-disp); font-size: 12.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #fde047, #facc15 65%, #eab308);
+      padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .container { max-width: var(--max); margin: 0 auto; padding: 26px 20px 64px; }
+    .breadcrumb { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .breadcrumb li + li::before { content: "/"; color: var(--subtle); margin-right: 8px; }
+    .breadcrumb a { color: var(--cyan); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .card-glow {
+      background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+    }
+    .hero { padding: 32px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.32);
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    h1 { font-family: var(--f-disp); font-size: clamp(27px, 3.6vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .serif-cyan { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--cyan); }
+    .lead { font-size: 15.5px; color: var(--text-2); max-width: 78ch; margin-bottom: 16px; }
+    .triage-list { margin: 0 0 18px 20px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 8px; }
+    .direct-answer {
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 3px solid var(--cyan); font-size: 14.5px; color: var(--text-2);
+    }
+    .direct-answer strong { color: var(--text); }
+    .meta-row { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img-wrap {
+      margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi);
+      background: #030712;
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    section { margin-top: 46px; scroll-margin-top: 86px; }
+    .sec-kicker { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+    h2 { font-family: var(--f-disp); font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h3 { font-family: var(--f-disp); font-size: 18px; font-weight: 700; color: var(--text); margin: 24px 0 10px; }
+    .prose p { font-size: 15px; color: var(--text-2); margin-bottom: 14px; max-width: 78ch; }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 8px; max-width: 76ch; }
+    .prose li strong { color: var(--text); }
+    code { font-family: var(--f-mono); font-size: 12.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px; }
+    .inline-link { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .inline-link:hover { text-decoration: underline; }
+
+    .table-wrap { padding: 18px 20px; overflow-x: auto; margin: 16px 0 22px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; text-align: left; }
+    th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
+    td { padding: 12px; color: var(--text-2); border-bottom: 1px solid rgba(148, 163, 184, 0.1); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    .code-block {
+      border-radius: 16px; background: rgba(3, 7, 18, 0.94); border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 16px 18px; overflow-x: auto; margin: 14px 0 20px;
+      font-family: var(--f-mono); font-size: 12px; line-height: 1.62; color: #bae6fd;
+    }
+    .code-block code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    .diagram-card { padding: 20px; margin: 18px 0 22px; overflow-x: auto; }
+    .diagram-card svg { width: 100%; min-width: 640px; height: auto; display: block; }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 14px; }
+    .faq-item summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 20px; font-family: var(--f-disp); font-size: 15.5px; font-weight: 700; color: var(--text);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+    .faq-plus { font-family: var(--f-mono); font-size: 18px; color: var(--cyan); transition: transform 0.2s; flex-shrink: 0; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--emerald); }
+    .faq-answer { padding: 14px 20px 18px; font-size: 14px; color: var(--text-2); border-top: 1px solid rgba(148, 163, 184, 0.1); }
+
+    .cta-box {
+      padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      border-left: 3px solid var(--emerald);
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #34d399, #10b981 60%, #059669);
+      padding: 12px 20px; border-radius: 12px;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 600; color: var(--text);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-hi);
+      padding: 12px 18px; border-radius: 12px;
+    }
+    footer {
+      margin-top: 48px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(6, 12, 26, 0.78); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollBar" aria-hidden="true"></div>
+  <div class="canvas-bg" aria-hidden="true"></div>
+  <div class="canvas-grid" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="/" class="nav-brand"><span class="live-dot" aria-hidden="true"></span><span>Kamran Ali Khan</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="#gsc-seo-fix">Search Console</a>
+        <a class="nav-link" href="#sandbox-types">Strict vs Lax</a>
+        <a class="nav-link" href="#capi-sgtm-code">CAPI Code</a>
+        <a class="nav-link" href="/services/meta-capi-google-ads/">CAPI &amp; GA4 Service</a>
+      </div>
+      <a class="nav-cta" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Hire on Contra ↗</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4 Tracking</a></li>
+        <li aria-current="page">Shopify Web Pixels Manager Sandbox</li>
+      </ol>
+    </nav>
+
+    <header class="hero card-glow">
+      <span class="badge">Shopify Customer Events &amp; Technical SEO</span>
+      <h1>Shopify <em class="serif-cyan">Web Pixels Manager Sandbox</em>: Fix Search Console, GA4 and Meta CAPI Issues</h1>
+      <p class="lead">
+        If you searched for <strong>web pixels manager sandbox</strong>, you are almost certainly dealing with one of three production headaches on a Shopify store:
+      </p>
+      <ol class="triage-list">
+        <li><strong>Google Search Console</strong> shows URLs containing <code>/wpm@</code> or <code>/web-pixels-manager@</code> with the page title <code>Web Pixels Manager Sandbox</code> under <code>Excluded by 'noindex' tag</code>, <code>Not found (404)</code>, or <code>Indexed, though blocked by robots.txt</code>.</li>
+        <li><strong>GA4 or Meta Events Manager</strong> reports landing pages and <code>event_source_url</code> values like <code>/wpm@.../custom/web-pixel-.../sandbox/modern/checkouts/...</code> instead of real storefront or checkout URLs.</li>
+        <li><strong>Conversion tracking silently breaks at checkout</strong> after Shopify retired legacy <code>Additional Scripts</code>, or ROAS drops because Shopify throttled an official App Pixel.</li>
+      </ol>
+      <div class="direct-answer">
+        <strong>Direct Answer:</strong> The Shopify Web Pixels Manager Sandbox (sometimes seen in logs as <code>web-pixels-manager-sandbox</code>) is an isolated browser runtime for analytics and ad tags. It runs separately from your storefront theme and Checkout Extensibility DOM. App Pixels execute inside a <strong>Strict sandbox</strong> (Web Worker), while Custom Pixels execute inside a <strong>Lax sandbox</strong> (restricted iframe). Search Console warnings on <code>/wpm@</code> paths do not hurt organic rankings if left unblocked in <code>robots.txt</code>. To fix GA4 and Meta tracking errors, read <code>event.context.document.location.href</code> inside <code>analytics.subscribe</code> and route checkout conversions through a first-party Server-Side GTM (sGTM) endpoint.
+      </div>
+      <div class="meta-row">
+        <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
+        <span>•</span>
+        <span>Updated Dec 26, 2026</span>
+        <span>•</span>
+        <span><a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI, Stape sGTM &amp; GA4 Service →</a></span>
+        <span>•</span>
+        <span><a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify CAPI Migration Guide →</a></span>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="/assets/og-shopify-web-pixels-sandbox-1200x630.jpg" width="1200" height="630" alt="Shopify Web Pixels Manager Sandbox architecture showing Search Console cleanup, GA4 clean URLs, and Meta CAPI via Stape sGTM">
+      </div>
+    </header>
+
+    <section id="gsc-seo-fix" class="prose" aria-labelledby="gsc-heading">
+      <div class="sec-kicker">01 / Search Console Diagnostics</div>
+      <h2 id="gsc-heading">Why Web Pixels Manager Sandbox URLs Appear in Google Search Console</h2>
+      <p>
+        When Shopify launched its Web Pixels API and Customer Events framework, the browser loaded tracking scripts inside dynamically generated iframe documents. Each iframe document contained standard HTML boilerplate and a literal <code>&lt;title&gt;Web Pixels Manager Sandbox&lt;/title&gt;</code> tag.
+      </p>
+      <p>Older builds used paths shaped like:</p>
+      <pre class="code-block"><code>https://yourstore.com/web-pixels-manager@0.0.186/sandbox/products/product-slug</code></pre>
+      <p>Newer builds switched to versioned hash paths shaped like:</p>
+      <pre class="code-block"><code>https://yourstore.com/wpm@f69b9fb6w3396cff1pe45e79a7m2cbe3366/sandbox/modern/checkouts/cn/...</code></pre>
+      <p>
+        Because early versions allowed Googlebot to execute the script that mounted those iframes, crawlers discovered and indexed thin HTML frames across thousands of Shopify stores. Every pixel version bump created a new hash, multiplying the number of discovered URLs inside Google Search Console.
+      </p>
+      <p>Shopify fixed ongoing crawl discovery using two active controls:</p>
+      <ul>
+        <li><strong>Script-level crawl block on Shopify's CDN:</strong> Shopify serves the iframe loader from <code>cdn.shopify.com/wpm/*.js</code> and blocks <code>/wpm/*.js</code> in <code>cdn.shopify.com/robots.txt</code>. Googlebot cannot execute the script that spawns new sandbox iframes during normal page rendering.</li>
+        <li><strong>HTTP header de-indexing:</strong> Direct requests to <code>/wpm@*</code> and legacy <code>/web-pixels-manager@*</code> endpoints return an <code>X-Robots-Tag: noindex, nofollow</code> HTTP response header (or a <code>404</code> / <code>410</code> status on retired versions).</li>
+      </ul>
+
+      <h3>Why You Must Not Block or Redirect /wpm@ URLs in robots.txt</h3>
+      <p>Do not add <code>Disallow: /wpm@</code> or <code>Disallow: /web-pixels-manager@</code> to your store's <code>robots.txt.liquid</code> file.</p>
+      <p>
+        Blocking a URL in <code>robots.txt</code> stops Googlebot from fetching it. If Googlebot cannot fetch the URL, it can never read Shopify's <code>X-Robots-Tag: noindex, nofollow</code> header. Any previously indexed sandbox URL stays trapped in search results under <code>Indexed, though blocked by robots.txt</code>, showing the snippet <em>"No information is available for this page."</em>
+      </p>
+      <p>
+        Avoid <code>301</code> redirects on <code>/wpm@</code> paths for the same reason. Version hashes change continuously, and redirecting internal tracking frames to your homepage creates soft-404 noise and wastes crawl budget without removing legacy hashes cleanly.
+      </p>
+      <p>
+        If you see <code>/wpm@</code> URLs listed under <code>Excluded by 'noindex' tag</code> or <code>Not found (404)</code> inside Google Search Console, the cleanup is already working as intended. Those excluded counts do not penalize your product, collection, or blog rankings.
+      </p>
+
+      <h3>When to Use the Google Search Console Prefix Removal Tool</h3>
+      <p>Small and mid-sized stores with fewer than 500 excluded <code>/wpm@</code> rows in Search Console need zero manual intervention. Let Google drop those URLs naturally.</p>
+      <p>Take manual action only if a <code>site:yourstore.com "Web Pixels Manager Sandbox"</code> search still returns hundreds or thousands of live indexed sandbox URLs:</p>
+      <ol>
+        <li>Open <code>https://yourstore.com/robots.txt</code> and verify you have <strong>not</strong> added custom <code>Disallow</code> rules targeting <code>/wpm@</code> or <code>/web-pixels-manager@</code>. Keep Shopify's default <code>Disallow: /cdn/wpm/*.js</code> rule untouched.</li>
+        <li>Open <strong>Google Search Console</strong>, navigate to <strong>Indexing</strong>, and select <strong>Removals</strong>.</li>
+        <li>Click <strong>New Request</strong>, choose <strong>Remove all URLs with this prefix</strong>, enter <code>https://yourstore.com/wpm@</code>, and submit.</li>
+        <li>Repeat the prefix request for <code>https://yourstore.com/web-pixels-manager@</code> if legacy paths still appear in live search results.</li>
+      </ol>
+      <p>
+        This hides the junk frames from search results for roughly six months while Googlebot recrawls them, reads the <code>noindex</code> HTTP header, and removes them permanently. If your Shopify store has broader index bloat or schema issues, review our <a class="inline-link" href="/services/local-seo-uk/">Technical SEO and Local SEO service</a> for a raw-HTML audit.
+      </p>
+    </section>
+
+    <section id="sandbox-types" class="prose" aria-labelledby="runtime-heading">
+      <div class="sec-kicker">02 / Runtime Architecture</div>
+      <h2 id="runtime-heading">How the Shopify Web Pixels Manager Sandbox Works After August 2026</h2>
+      <p>Three platform changes made the Web Pixels Manager Sandbox impossible to ignore:</p>
+      <ol>
+        <li><strong>Complete shutdown of legacy checkout scripts:</strong> Shopify deprecated <code>checkout.liquid</code> for Plus stores in August 2025 and shut down legacy <code>Additional Scripts</code> for non-Plus stores on August 26, 2026. Every tag firing on checkout, Thank You, and Order Status pages now runs exclusively through <code>Settings &gt; Customer events</code>.</li>
+        <li><strong>January 2026 App Pixel throttling:</strong> Shopify changed default App Pixel data sharing from <code>Always on</code> to <code>Optimized</code>. When Shopify detects no recent attribution signal from an official ad channel app (such as Meta, Google, or TikTok), it throttles event delivery from that App Pixel. <strong>Custom Web Pixels are not subject to this throttling.</strong></li>
+        <li><strong>Narrow scope of Google's July 2026 native integration:</strong> Google's server-to-server Data Manager sync through the Google &amp; YouTube app recovers <code>Purchase</code> conversions for Google Ads, but it omits upper-funnel events (<code>add_to_cart</code>, <code>begin_checkout</code>, <code>add_payment_info</code>) and sends zero data to Meta CAPI or custom GA4 setups.</li>
+      </ol>
+      <p>
+        Instead of letting third-party scripts scrape your checkout HTML, Shopify publishes structured customer events (<code>page_viewed</code>, <code>product_viewed</code>, <code>product_added_to_cart</code>, <code>checkout_started</code>, <code>checkout_contact_info_submitted</code>, <code>checkout_shipping_info_submitted</code>, <code>payment_info_submitted</code>, and <code>checkout_completed</code>) onto a central event bus. Your pixels subscribe via <code>analytics.subscribe()</code> inside one of two isolated sandboxes.
+      </p>
+
+      <div class="diagram-card card-glow" aria-label="Shopify Web Pixels Manager Sandbox data flow diagram">
+        <svg viewBox="0 0 920 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-title">
+          <title id="diag-title">Shopify Customer Events to Stape sGTM, GA4 and Meta CAPI Data Flow</title>
+          <rect x="8" y="26" width="185" height="148" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+          <text x="24" y="56" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 / SHOPIFY</text>
+          <text x="24" y="82" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Customer Events</text>
+          <text x="24" y="106" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">page_viewed</text>
+          <text x="24" y="124" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">checkout_started</text>
+          <text x="24" y="142" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">checkout_completed</text>
+
+          <line x1="193" y1="70" x2="245" y2="54" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="193" y1="125" x2="245" y2="142" stroke="#38bdf8" stroke-width="2"/>
+
+          <rect x="247" y="14" width="215" height="74" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+          <text x="263" y="39" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STRICT SANDBOX (APP)</text>
+          <text x="263" y="61" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Web Worker · Throttled if idle</text>
+
+          <rect x="247" y="108" width="215" height="78" rx="12" fill="#0a192f" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="263" y="133" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">LAX SANDBOX (CUSTOM)</text>
+          <text x="263" y="155" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">Iframe · Reads clean document URL</text>
+          <text x="263" y="173" fill="#34d399" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Zero Jan 2026 throttling</text>
+
+          <line x1="462" y1="147" x2="518" y2="147" stroke="#10b981" stroke-width="2"/>
+          <polygon points="516,141 528,147 516,153" fill="#10b981"/>
+
+          <rect x="528" y="42" width="185" height="118" rx="14" fill="#071e1b" stroke="#10b981" stroke-width="1.5"/>
+          <text x="544" y="69" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 / STAPE sGTM</text>
+          <text x="544" y="95" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">1st-Party CNAME</text>
+          <text x="544" y="118" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">SHA-256 PII Hashing</text>
+          <text x="544" y="137" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Consent Mode v2 Gate</text>
+
+          <line x1="713" y1="74" x2="758" y2="56" stroke="#facc15" stroke-width="2"/>
+          <line x1="713" y1="126" x2="758" y2="144" stroke="#38bdf8" stroke-width="2"/>
+
+          <rect x="760" y="20" width="152" height="68" rx="12" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+          <text x="774" y="46" fill="#fde047" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">Meta CAPI</text>
+          <text x="774" y="67" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">EMQ 8.5+ · Deduped</text>
+
+          <rect x="760" y="112" width="152" height="68" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="774" y="138" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">Clean GA4</text>
+          <text x="774" y="159" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Zero /wpm@ URLs</text>
+        </svg>
+      </div>
+
+      <h3>Strict Web Worker Sandbox vs. Lax Iframe Sandbox</h3>
+      <p>Shopify runs pixels in two distinct environments depending on how you install them. Knowing the exact boundary between them prevents hours of blind debugging.</p>
+      <div class="table-wrap card-glow">
+        <table aria-label="Comparison between Shopify Strict Web Worker Sandbox and Lax Iframe Sandbox">
+          <thead>
+            <tr>
+              <th>Sandbox Attribute</th>
+              <th>Strict Sandbox (App Pixels)</th>
+              <th>Lax Sandbox (Custom Pixels)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Execution Environment</strong></td>
+              <td>Background Web Worker thread</td>
+              <td>Isolated HTML <code>&lt;iframe&gt;</code> with <code>allow-scripts allow-forms</code></td>
+            </tr>
+            <tr>
+              <td><strong>DOM &amp; Top-Frame Access</strong></td>
+              <td>Zero access to <code>window</code> or <code>document</code></td>
+              <td>Zero access to <code>window.top</code> or parent store DOM</td>
+            </tr>
+            <tr>
+              <td><strong>Guaranteed JS Globals</strong></td>
+              <td><code>self</code>, <code>console</code>, <code>setTimeout</code>, <code>setInterval</code>, <code>fetch</code>, <code>Headers</code>, <code>Request</code>, <code>Response</code></td>
+              <td>Standard iframe JS plus async <code>browser</code> and <code>analytics</code> APIs</td>
+            </tr>
+            <tr>
+              <td><strong><code>window.location.href</code></strong></td>
+              <td>Not available (Web Worker)</td>
+              <td>Returns internal <code>/wpm@.../sandbox/...</code> URL (note: Shopify's docs contain a typo calling this <code>window.href</code>, which is <code>undefined</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Cookie &amp; Storage Access</strong></td>
+              <td>Async <code>browser.cookie</code>, <code>browser.localStorage</code>, <code>browser.sessionStorage</code></td>
+              <td>Async <code>browser.cookie.get()</code> required for reliable top-frame cookies</td>
+            </tr>
+            <tr>
+              <td><strong>Jan 2026 Throttling</strong></td>
+              <td>Subject to <code>Optimized</code> throttling when attribution pauses</td>
+              <td>Exempt from App Pixel throttling; fires on every consented event</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ga4-meta-url-fix" class="prose" aria-labelledby="ga4-heading">
+      <div class="sec-kicker">03 / Clean Attribution URLs</div>
+      <h2 id="ga4-heading">Fix /wpm@ Sandbox URLs Polluting GA4 Landing Pages and Meta Events</h2>
+      <p>
+        If your GA4 <code>Landing page</code> report or Meta Events Manager shows paths like <code>/wpm@.../custom/web-pixel-41812133@131/sandbox/modern/checkouts/cn/...</code>, your tracking tag is reading the iframe's own <code>window.location.href</code>.
+      </p>
+      <p>This breaks two systems at once:</p>
+      <ul>
+        <li><strong>GA4 attribution breaks:</strong> Checkout steps appear as <code>/wpm@</code> landing pages, splitting user sessions and inflating <code>Direct</code> or <code>(not set)</code> traffic.</li>
+        <li><strong>Meta Pixel Event Match Quality drops:</strong> When <code>fbq()</code> sends <code>/wpm@.../sandbox/...</code> as <code>event_source_url</code>, Meta flags domain mismatch warnings and matches fewer checkout events against your server-side Conversions API payload.</li>
+      </ul>
+      <p>Fix both GA4 and Meta inside your Custom Web Pixel and GTM container in four steps:</p>
+      <ol>
+        <li><strong>Disable automatic GA4 pageviews:</strong> Open your Web GTM container, edit your <strong>Google Tag (GA4 Config)</strong>, and set <code>send_page_view</code> to <code>false</code>.</li>
+        <li><strong>Read the real storefront URL from Shopify's event context:</strong> Subscribe to <code>page_viewed</code> inside your Custom Web Pixel and extract <code>event.context.document.location.href</code>, <code>event.context.document.referrer</code>, and <code>event.context.document.title</code>.</li>
+        <li><strong>Create a Custom Event trigger in GTM:</strong> Set the trigger type to <strong>Custom Event</strong> with event name <code>shopify_page_viewed</code>.</li>
+        <li><strong>Fire manual GA4 and Meta pageviews using the clean URL:</strong> Create Data Layer Variables for <code>page_location</code>, <code>page_referrer</code>, and <code>page_title</code>, then pass <code>page_location</code> into your GA4 <code>page_view</code> event tag and as <code>event_source_url</code> for Meta.</li>
+      </ol>
+
+      <pre class="code-block" aria-label="Custom Web Pixel clean storefront URL Data Layer push"><code>analytics.subscribe("page_viewed", (event) =&gt; {
+  const doc = event.context.document;
+  const cleanUrl = doc.location.href;
+  const cleanTitle = doc.title;
+  const cleanReferrer = doc.referrer;
+
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push({
+    event: "shopify_page_viewed",
+    page_location: cleanUrl,
+    page_title: cleanTitle,
+    page_referrer: cleanReferrer,
+  });
+});</code></pre>
+
+      <p>
+        Never rely on legacy URL string checks such as <code>href.includes("/information")</code> or <code>href.includes("/payment")</code>. Shopify's modern One-Page Checkout Extensibility runs multiple steps on a single URL, so URL-based step triggers miss checkout funnel events completely. Subscribe to native Shopify checkout events instead.
+      </p>
+    </section>
+
+    <section id="capi-sgtm-code" class="prose" aria-labelledby="capi-heading">
+      <div class="sec-kicker">04 / Production Custom Pixel Blueprint</div>
+      <h2 id="capi-heading">Custom Web Pixel Code for One-Page Checkout, Meta CAPI and Stape sGTM</h2>
+      <p>
+        Many agency docs either push $945/year apps or publish broken snippets that pass raw customer emails directly into GA4 <code>user_id</code> (a direct violation of Google Analytics Terms of Service). The production pattern below fixes all three issues at once:
+      </p>
+      <ul>
+        <li>Subscribes to native One-Page Checkout events (<code>checkout_started</code>, <code>payment_info_submitted</code>, and <code>checkout_completed</code>).</li>
+        <li>Reads top-frame <code>_fbp</code> and <code>_fbc</code> cookies asynchronously with <code>await browser.cookie.get()</code> so promises never stringify into broken parameters.</li>
+        <li>Generates a deterministic <code>event_id</code> (<code>eventName + "_" + orderId</code>) so your browser Meta Pixel and Server-Side GTM CAPI tag deduplicate at 100% accuracy.</li>
+        <li>Sends clean payloads to your <strong>first-party sGTM CNAME subdomain</strong> using <code>fetch()</code> with <code>keepalive: true</code>, avoiding the <code>RestrictedUrlError</code> triggered by same-origin checkout XHR calls.</li>
+      </ul>
+
+      <pre class="code-block" aria-label="Production Shopify Custom Web Pixel script for Stape sGTM and Meta CAPI"><code>const SGTM_ENDPOINT = "https://metrics.yourstore.com/shopify-events";
+
+function buildDeterministicEventId(prefix, checkout) {
+  const orderId = checkout.order?.id
+    ? checkout.order.id.split("/").pop()
+    : checkout.token;
+  return `${prefix}_${orderId}`;
+}
+
+function mapLineItems(lineItems) {
+  return (lineItems ?? []).map((item) =&gt; ({
+    item_id: item.variant?.sku ?? item.variant?.id ?? item.variant?.product?.id,
+    item_name: item.variant?.product?.title ?? item.title,
+    item_variant: item.variant?.title ?? "Default",
+    item_brand: item.variant?.product?.vendor ?? "",
+    item_category: item.variant?.product?.type ?? "",
+    price: Number(item.variant?.price?.amount ?? 0),
+    quantity: Number(item.quantity ?? 1),
+  }));
+}
+
+async function forwardToServerGtm(eventName, event, checkout) {
+  const fbp = await browser.cookie.get("_fbp");
+  const fbc = await browser.cookie.get("_fbc");
+  const eventId = buildDeterministicEventId(eventName, checkout);
+  const cleanUrl = event.context.document.location.href;
+
+  // Send raw customer_data only to your first-party sGTM server container for SHA-256 hashing
+  // before forwarding to Meta CAPI or Google Ads Enhanced Conversions. Never map raw email to GA4.
+  const payload = {
+    event_name: eventName,
+    event_id: eventId,
+    event_time: Math.floor(Date.now() / 1000),
+    event_source_url: cleanUrl,
+    page_title: event.context.document.title,
+    currency: checkout.currencyCode,
+    value: Number(checkout.totalPrice?.amount ?? 0),
+    tax: Number(checkout.totalTax?.amount ?? 0),
+    shipping: Number(checkout.shippingLine?.price?.amount ?? 0),
+    transaction_id: checkout.order?.id ? checkout.order.id.split("/").pop() : undefined,
+    items: mapLineItems(checkout.lineItems),
+    fbp: fbp ?? undefined,
+    fbc: fbc ?? undefined,
+    customer_data: {
+      email: checkout.email ?? undefined,
+      phone: checkout.phone ?? checkout.shippingAddress?.phone ?? undefined,
+      first_name: checkout.shippingAddress?.firstName ?? undefined,
+      last_name: checkout.shippingAddress?.lastName ?? undefined,
+      city: checkout.shippingAddress?.city ?? undefined,
+      region: checkout.shippingAddress?.provinceCode ?? undefined,
+      postal_code: checkout.shippingAddress?.zip ?? undefined,
+      country: checkout.shippingAddress?.countryCode ?? undefined,
+    },
+  };
+
+  fetch(SGTM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true,
+    mode: "cors",
+  }).catch(() =&gt; {});
+}
+
+analytics.subscribe("checkout_started", (event) =&gt; {
+  forwardToServerGtm("begin_checkout", event, event.data.checkout);
+});
+
+analytics.subscribe("payment_info_submitted", (event) =&gt; {
+  forwardToServerGtm("add_payment_info", event, event.data.checkout);
+});
+
+analytics.subscribe("checkout_completed", (event) =&gt; {
+  forwardToServerGtm("purchase", event, event.data.checkout);
+});</code></pre>
+
+      <p>
+        On your Stape sGTM server container, configure CORS to allow your store origin and <code>null</code> sandbox iframe origin (or use Stape's Data Client), hash <code>customer_data</code> fields with SHA-256 for Meta CAPI, strip <code>customer_data</code> before forwarding to GA4, and verify that the exact same <code>event_id</code> fires from your browser pixel tag. For the full DNS CNAME and Stape container walkthrough, follow our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify CAPI and Consent Mode v2 blueprint</a> or book a done-for-you sprint via our <a class="inline-link" href="/services/meta-capi-google-ads/">Meta Pixel, Server-Side CAPI and GA4 Tracking service</a>.
+      </p>
+
+      <h3>Preserving Consent Mode v2 Signals Across the Checkout Sandbox Hop</h3>
+      <p>
+        One silent failure breaks tracking on UK and EU Shopify stores: the storefront cookie banner grants consent (<code>G111</code>), yet checkout events arrive at Server GTM stuck at <code>x-ga-gcs=G100</code> (denied).
+      </p>
+      <p>This happens because the checkout sandbox does not automatically inherit arbitrary third-party banner cookies. Fix it at the API level:</p>
+      <ol>
+        <li>In Shopify Admin under <code>Settings &gt; Customer events</code>, set your Custom Pixel's <strong>Permission</strong> setting to <strong>Required</strong> and select <strong>Marketing</strong> and <strong>Analytics</strong> so Shopify holds execution until the Shopify Customer Privacy API records consent.</li>
+        <li>Connect your CMP (Cookiebot, OneTrust, Pandectes, or Shopify's native banner) directly to Shopify's Customer Privacy API so storefront consent writes to <code>_shopify_essential</code> and <code>_tracking_consent</code>.</li>
+        <li>Inside your Custom Pixel, inspect <code>init.customerPrivacy</code> and subscribe to <code>visitorConsentCollected</code> if you run <strong>Advanced Consent Mode v2</strong>:</li>
+      </ol>
+
+      <pre class="code-block" aria-label="Custom Web Pixel Consent Mode v2 listener"><code>function mapConsentState(privacy) {
+  return {
+    analytics_storage: privacy.analyticsProcessingAllowed ? "granted" : "denied",
+    ad_storage: privacy.marketingAllowed ? "granted" : "denied",
+    ad_user_data: privacy.marketingAllowed ? "granted" : "denied",
+    ad_personalization: privacy.marketingAllowed ? "granted" : "denied",
+  };
+}
+
+let currentConsent = mapConsentState(init.customerPrivacy);
+
+customerPrivacy.subscribe("visitorConsentCollected", (event) =&gt; {
+  currentConsent = mapConsentState(event.customerPrivacy);
+});</code></pre>
+
+      <p>Passing <code>currentConsent</code> alongside your sGTM event payload guarantees that UK GDPR, EU EEA, and US state opt-out signals survive the storefront-to-checkout hop cleanly.</p>
+    </section>
+
+    <section id="qa-checklist" class="prose" aria-labelledby="qa-heading">
+      <div class="sec-kicker">05 / Production Verification</div>
+      <h2 id="qa-heading">Three-Step QA Checklist to Debug Live Sandbox Events</h2>
+      <p>
+        Standard Web GTM Preview Mode lies on Shopify. Because GTM preview injects your container outside the Custom Pixel iframe on storefront pages, tags often fire cleanly in preview and fail silently on live checkout. Run all three checks before calling any setup finished:
+      </p>
+      <ol>
+        <li><strong>Verify Shopify's native event bus first:</strong> Open <code>Shopify Admin &gt; Settings &gt; Customer events</code>, click your Custom Pixel, confirm status is <strong>Connected</strong>, and launch the built-in <strong>Test</strong> helper on your storefront. Trigger <code>page_viewed</code>, <code>product_added_to_cart</code>, and <code>checkout_started</code>, and verify every event shows a green <strong>Subscribed</strong> badge.</li>
+        <li><strong>Inspect sandboxed Data Layer URLs and items:</strong> Run a checkout flow with the <strong>Stape GTM Helper</strong> Chrome extension (enable the <strong>Shopify Sandbox dataLayer</strong> toggle, which defaults to off) or inspect network calls in Chrome DevTools filtered by your sGTM subdomain. Confirm <code>page_location</code> and <code>event_source_url</code> contain zero <code>/wpm@</code> paths and that the <code>items</code> array is populated on <code>purchase</code>.</li>
+        <li><strong>Audit production Server GTM and Meta deduplication:</strong> Complete one real test order in a clean Incognito window (outside Web GTM preview) with <strong>sGTM Preview Header</strong> active. Verify that <code>x-ga-gcs</code> changes dynamically from <code>G100</code> to <code>G111</code> when cookies are accepted, <code>x-ga-cid</code> (GA4 Client ID) stays identical between storefront and checkout, and Meta Events Manager <strong>Test Events</strong> shows <code>Browser</code> + <code>Server</code> paired as <strong>Deduplicated</strong> on the exact same <code>event_id</code> with Event Match Quality at <strong>8.5+</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="sec-kicker">06 / Direct Answers</div>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item card-glow" open>
+          <summary><h3>What is Web Pixels Manager Sandbox in Shopify?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Web Pixels Manager Sandbox is Shopify's isolated browser environment for running marketing and analytics scripts via Customer Events. App Pixels execute inside a Strict sandbox (Web Worker) with zero DOM access, while Custom Pixels run inside a Lax sandbox (restricted iframe) that blocks top-frame access to protect checkout security and store speed.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Do Web Pixels Manager Sandbox URLs hurt Google Search Console rankings?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">No. Shopify blocks Googlebot from executing <code>/wpm/*.js</code> on its CDN and serves <code>X-Robots-Tag: noindex, nofollow</code> headers on <code>/wpm@*</code> paths. Residual <code>/wpm@</code> entries appearing under <code>Excluded by 'noindex' tag</code> or <code>Not found (404)</code> in Search Console are normal cleanup noise and do not lower your organic rankings.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Should I block /wpm@ or /web-pixels-manager@ in Shopify robots.txt?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">No. Adding <code>Disallow: /wpm@</code> to <code>robots.txt.liquid</code> prevents Googlebot from fetching those URLs to read Shopify's <code>noindex</code> HTTP header. Any previously crawled sandbox URL then stays trapped in Google search results as <code>Indexed, though blocked by robots.txt</code> instead of dropping out of the index.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Why do /wpm@.../sandbox/ URLs appear as landing pages in GA4 and Meta Pixel?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Inside a Custom Web Pixel lax iframe, <code>window.location.href</code> returns the internal sandbox frame URL rather than the storefront URL. Fix this by setting <code>send_page_view: false</code> on your GA4 config tag and reading <code>event.context.document.location.href</code> inside <code>analytics.subscribe("page_viewed")</code> for both GA4 <code>page_location</code> and Meta <code>event_source_url</code>.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Are Shopify Custom Web Pixels affected by January 2026 App Pixel throttling?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">No. Shopify's January 2026 switch to <code>Optimized</code> data sharing throttles official App Pixels when platform attribution signals drop over days or weeks. Custom Web Pixels running in <code>Settings &gt; Customer events</code> and forwarding consented payloads to a first-party Server-Side GTM endpoint are not throttled.</div>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="cta-heading">
+      <div class="cta-box card-glow">
+        <div>
+          <h2 id="cta-heading" style="margin-bottom:4px;">Need Clean Shopify Sandbox Tracking &amp; EMQ 8.5+ CAPI?</h2>
+          <p style="color:var(--text-2);font-size:14px;">Book a fixed-scope Shopify Custom Web Pixel, Stape sGTM, GA4 and Consent Mode v2 sprint with zero annual app lock-in.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4 Service →</a>
+          <a class="btn-secondary" href="/services/meta-ads-management/">Meta Ads Management →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kamran Ali Khan · Shopify Web Pixels &amp; Server-Side Tracking</span>
+      <span><a href="/">Home</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/feed.xml">feed.xml</a> · <a href="/llms.txt">llms.txt</a> · <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> · <a href="mailto:kamrank247@gmail.com">kamrank247@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('scrollBar');
+      window.addEventListener('scroll', function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
