@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <title>Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication</title>
+  <meta name="description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <meta name="author" content="Kamran Ali Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan Engineering and SEO Feed" href="https://kamranali1010.github.io/feed.xml">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kamran Ali Khan">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication">
+  <meta property="og:description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <meta property="og:url" content="https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/">
+  <meta property="og:image" content="https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Meta CAPI Event Match Quality 8.5+ and Shopify event_id deduplication pipeline showing browser pixel, Customer Events, SHA-256 guard, and Meta 48-hour dedup engine">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication">
+  <meta name="twitter:description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Meta CAPI Event Match Quality 8.5+ and Shopify event_id deduplication pipeline showing browser pixel, Customer Events, SHA-256 guard, and Meta 48-hour dedup engine">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6JHFXY58P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z6JHFXY58P');
+  </script>
+
+  <!-- Connected @graph JSON-LD: WebSite, Article, BreadcrumbList, Person & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kamranali1010.github.io/#website",
+        "url": "https://kamranali1010.github.io/",
+        "name": "Kamran Ali Khan",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/#article",
+        "headline": "Meta CAPI Event Match Quality: Reach EMQ 8.5+ With Clean event_id Deduplication",
+        "description": "Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.",
+        "image": [
+          "https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg"
+        ],
+        "isPartOf": { "@id": "https://kamranali1010.github.io/#website" },
+        "mainEntityOfPage": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/",
+        "author": { "@id": "https://kamranali1010.github.io/#person" },
+        "publisher": { "@id": "https://kamranali1010.github.io/#person" },
+        "datePublished": "2026-12-26T15:50:00+05:30",
+        "dateModified": "2026-12-26T15:50:00+05:30",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kamranali1010.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Meta CAPI & GA4 Tracking", "item": "https://kamranali1010.github.io/services/meta-capi-google-ads/" },
+          { "@type": "ListItem", "position": 3, "name": "Meta CAPI Event Match Quality & Deduplication", "item": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/" }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kamranali1010.github.io/#person",
+        "name": "Kamran Ali Khan",
+        "alternateName": ["Kamran A.", "kamranali1010", "kamranalikhan", "kamrank247"],
+        "url": "https://kamranali1010.github.io/",
+        "email": "mailto:kamrank247@gmail.com",
+        "image": "https://avatars.githubusercontent.com/kamranali1010",
+        "jobTitle": "Independent Server-Side Tracking, Technical SEO & React Native Engineer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rajasthan Technical University (RTU)" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a realistic Meta CAPI Event Match Quality score for Shopify Purchase events?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Meta recommends 6.0 or higher across eligible web events and defines 8 to 10 as high in its Omni optimal technical setup guide. On a healthy Shopify checkout with email, phone, click ID, browser ID, real client IP, and user agent, Purchase should clear 8.5 to 9.3, while anonymous PageView events naturally sit between 4.0 and 7.2 depending on your paid Meta traffic share." }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I SHA-256 hash fbp, fbc, client_ip_address, or client_user_agent?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Meta requires fbp, fbc, client_ip_address, and client_user_agent in plaintext without hashing. Hash only personal identifiers such as em, ph, fn, ln, ct, st, zp, country, db, ge, and (recommended) external_id after normalizing whitespace, casing, and phone digits." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Shopify Custom Web Pixel event_id deduplication stop duplicate Purchase counts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Inside Shopify Customer Events, subscribe to checkout_completed and derive a deterministic event_id from checkout.order.id, then attach that exact string as eventID in fbq() and event_id in your server CAPI payload. When both events share the same event_name and event_id inside a 48-hour window, Meta merges them into one conversion and keeps the browser event if it arrives within 5 minutes of the server copy." }
+          },
+          {
+            "@type": "Question",
+            "name": "What changed in Shopify's Facebook and Instagram channel on November 11, 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Starting November 11, 2026, Shopify removed the selectable Standard, Enhanced, and Maximum data-sharing tiers inside the Facebook and Instagram sales channel. New installations automatically enable both the Meta Pixel and Conversions API when a dataset is connected, while older stores saved on Standard or off stay stuck until you remove and reinstall the channel." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fix relay IP and empty IP warnings in the Dataset Quality API?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Read the real shopper IP address from your edge proxy header such as CF-Connecting-IP or the leftmost public address inside X-Forwarded-For, and never send your server container's own IP address. Pass IPv6 whenever the client connects over IPv6, because Meta's September 2026 diagnostics flag empty IP, relay IP, and IPv4-downgraded traffic separately." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a higher EMQ score guarantee lower CPA or higher ROAS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Event Match Quality measures how reliably Meta can tie server events to real accounts, and Meta states only matched events count toward attribution and delivery optimization. A higher score improves signal visibility and fixes reporting gaps, but proving lower CPA or incremental revenue lift requires a controlled holdout or Conversion Lift test alongside strong creative and offers." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #030712;
+      --bg-card: rgba(10, 18, 36, 0.74);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8ea3c0;
+      --subtle: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --gold: #facc15;
+      --f-serif: "Instrument Serif", Georgia, serif;
+      --f-disp: "Space Grotesk", system-ui, sans-serif;
+      --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1020px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+    body {
+      font-family: var(--f-sans); background: var(--bg); color: var(--text);
+      line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    #scrollBar {
+      position: fixed; top: 0; left: 0; width: 0%; height: 2px; z-index: 100;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold)); pointer-events: none;
+    }
+    .canvas-bg {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(58% 42% at 86% 0%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(48% 36% at 8% 14%, rgba(16, 185, 129, 0.12), transparent 60%),
+        #030712;
+    }
+    .canvas-grid {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+    }
+    .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 20px; margin-top: 14px; }
+    .navbar {
+      max-width: var(--max); margin: 0 auto; padding: 9px 12px 9px 18px; border-radius: 999px;
+      background: rgba(6, 12, 26, 0.80); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+      font-family: var(--f-disp); font-weight: 700; font-size: 14.5px; white-space: nowrap;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
+    .nav-link:hover { color: var(--text); background: rgba(148, 163, 184, 0.12); }
+    .nav-cta {
+      text-decoration: none; font-family: var(--f-disp); font-size: 12.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #fde047, #facc15 65%, #eab308);
+      padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .container { max-width: var(--max); margin: 0 auto; padding: 26px 20px 64px; }
+    .breadcrumb { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .breadcrumb li + li::before { content: "/"; color: var(--subtle); margin-right: 8px; }
+    .breadcrumb a { color: var(--cyan); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .card-glow {
+      background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+    }
+    .hero { padding: 32px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.32);
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    h1 { font-family: var(--f-disp); font-size: clamp(27px, 3.6vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .serif-cyan { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--cyan); }
+    .lead { font-size: 15.5px; color: var(--text-2); max-width: 78ch; margin-bottom: 16px; }
+    .direct-answer {
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 3px solid var(--cyan); font-size: 14.5px; color: var(--text-2);
+    }
+    .direct-answer strong { color: var(--text); }
+    .warning-box {
+      padding: 15px 18px; border-radius: 14px; margin: 16px 0 20px;
+      background: rgba(250, 204, 21, 0.07); border: 1px solid rgba(250, 204, 21, 0.28);
+      border-left: 3px solid var(--gold); font-size: 14px; color: var(--text-2);
+    }
+    .warning-box strong { color: #fde047; }
+    .meta-row { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img-wrap {
+      margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi);
+      background: #030712;
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    section { margin-top: 46px; scroll-margin-top: 86px; }
+    .sec-kicker { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+    h2 { font-family: var(--f-disp); font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h3 { font-family: var(--f-disp); font-size: 18px; font-weight: 700; color: var(--text); margin: 24px 0 10px; }
+    .prose p { font-size: 15px; color: var(--text-2); margin-bottom: 14px; max-width: 78ch; }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 8px; max-width: 76ch; }
+    .prose li strong { color: var(--text); }
+    code { font-family: var(--f-mono); font-size: 12.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px; }
+    .inline-link { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .inline-link:hover { text-decoration: underline; }
+
+    .table-wrap { padding: 18px 20px; overflow-x: auto; margin: 16px 0 22px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; text-align: left; }
+    th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
+    td { padding: 12px; color: var(--text-2); border-bottom: 1px solid rgba(148, 163, 184, 0.1); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    .code-block {
+      border-radius: 16px; background: rgba(3, 7, 18, 0.94); border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 16px 18px; overflow-x: auto; margin: 14px 0 20px;
+      font-family: var(--f-mono); font-size: 12px; line-height: 1.62; color: #bae6fd;
+    }
+    .code-block code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    .diagram-card { padding: 20px; margin: 18px 0 22px; overflow-x: auto; }
+    .diagram-card svg { width: 100%; min-width: 640px; height: auto; display: block; }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 14px; }
+    .faq-item summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 20px; font-family: var(--f-disp); font-size: 15.5px; font-weight: 700; color: var(--text);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+    .faq-plus { font-family: var(--f-mono); font-size: 18px; color: var(--cyan); transition: transform 0.2s; flex-shrink: 0; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--emerald); }
+    .faq-answer { padding: 14px 20px 18px; font-size: 14px; color: var(--text-2); border-top: 1px solid rgba(148, 163, 184, 0.1); }
+
+    .cta-box {
+      padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      border-left: 3px solid var(--emerald);
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #34d399, #10b981 60%, #059669);
+      padding: 12px 20px; border-radius: 12px;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 600; color: var(--text);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-hi);
+      padding: 12px 18px; border-radius: 12px;
+    }
+    footer {
+      margin-top: 48px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(6, 12, 26, 0.78); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollBar" aria-hidden="true"></div>
+  <div class="canvas-bg" aria-hidden="true"></div>
+  <div class="canvas-grid" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="/" class="nav-brand"><span class="live-dot" aria-hidden="true"></span><span>Kamran Ali Khan</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="#emq-targets">EMQ Targets</a>
+        <a class="nav-link" href="#parameters-hashing">SHA-256 Rules</a>
+        <a class="nav-link" href="#deduplication-code">event_id Code</a>
+        <a class="nav-link" href="/services/meta-capi-google-ads/">CAPI Service</a>
+      </div>
+      <a class="nav-cta" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Hire on Contra ↗</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4 Tracking</a></li>
+        <li aria-current="page">Meta CAPI Event Match Quality &amp; Deduplication</li>
+      </ol>
+    </nav>
+
+    <header class="hero card-glow">
+      <span class="badge">Meta Conversions API &amp; Shopify Attribution</span>
+      <h1>Meta CAPI <em class="serif-cyan">Event Match Quality</em>: Reach EMQ 8.5+ With Clean event_id Deduplication</h1>
+      <p class="lead">
+        Meta CAPI Event Match Quality scores how reliably your server events match real Facebook and Instagram accounts. Meta states that only matched events feed ads attribution and delivery optimization, so unmatched purchases leave your campaigns blind.
+      </p>
+      <div class="direct-answer">
+        <strong>Direct Answer:</strong> Aim for <strong>EMQ 8.5 to 9.3 on Shopify Purchase</strong> events while keeping your browser Meta Pixel and server Conversions API deduplicated on the exact same <code>event_name</code> and deterministic <code>event_id</code> inside a 48-hour window. Normalize emails and global phone numbers (country code, digits only, no leading trunk zero) before SHA-256 hashing, run a double-hash guard, and keep <code>fbp</code>, <code>fbc</code>, <code>client_ip_address</code>, and <code>client_user_agent</code> unhashed. Audit all six September 2026 Dataset Quality API diagnostic flags after any Shopify or consent banner change.
+      </div>
+      <div class="meta-row">
+        <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
+        <span>Updated Dec 26, 2026</span>
+        <span><a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI, Stape sGTM &amp; GA4 Service →</a></span>
+        <span><a class="inline-link" href="/guides/shopify-web-pixels-manager-sandbox/">Web Pixels Sandbox Guide →</a></span>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="/assets/og-meta-capi-emq-dedup-1200x630.jpg" width="1200" height="630" alt="Meta CAPI Event Match Quality 8.5+ and Shopify event_id deduplication pipeline showing browser pixel, Customer Events, SHA-256 guard, and Meta 48-hour dedup engine">
+      </div>
+    </header>
+
+    <section id="emq-targets" class="prose" aria-labelledby="emq-targets-heading">
+      <div class="sec-kicker">01 / Scoring Benchmarks</div>
+      <h2 id="emq-targets-heading">What Meta CAPI Event Match Quality Measures (and Realistic Targets Per Event)</h2>
+      <p>
+        Event Match Quality (EMQ) evaluates the completeness, formatting accuracy, and actual match rate of customer information parameters attached to web events sent through Meta Conversions API. Meta calculates it separately per event name over a rolling <strong>48-hour window</strong> inside Events Manager and the Dataset Quality API.
+      </p>
+      <p>
+        Browser-only Meta Pixel setups do not receive an EMQ score. You only see EMQ once server events arrive for that dataset. Two official Meta scales exist across docs: Help Center pages list <code>0 to 10</code>, while developer verification guides list <code>1 to 10</code>. Both share a baseline target of <strong>6.0 or higher</strong> where possible. Meta's Omni optimal technical setup guide adds three bands: <strong>8 to 10 (high)</strong>, <strong>4 to 7 (medium)</strong>, and <strong>0 to 3 (low)</strong>.
+      </p>
+      <p>
+        Chasing <code>9.0</code> on every funnel step wastes engineering time because shopper data changes by stage. A guest landing on a product page rarely has an email address yet. A completed checkout exposes email, phone, name, postal address, and cookies. Set targets based on what each event can legitimately know.
+      </p>
+
+      <div class="table-wrap card-glow">
+        <table aria-label="Realistic Meta CAPI Event Match Quality targets per Shopify funnel event">
+          <thead>
+            <tr>
+              <th>Funnel Event</th>
+              <th>Realistic Healthy EMQ</th>
+              <th>Low Signal Warning</th>
+              <th>Identifiers Available on Event</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Purchase</strong></td>
+              <td>8.5 to 9.3</td>
+              <td>Below 8.0</td>
+              <td><code>em</code>, <code>ph</code>, <code>fn</code>, <code>ln</code>, address, <code>external_id</code>, <code>fbc</code>, <code>fbp</code>, IP, UA</td>
+            </tr>
+            <tr>
+              <td><strong>InitiateCheckout</strong></td>
+              <td>7.8 to 8.5</td>
+              <td>Below 7.0</td>
+              <td><code>fbc</code>, <code>fbp</code>, IP, UA, plus <code>em</code>/<code>ph</code> when checkout step is filled</td>
+            </tr>
+            <tr>
+              <td><strong>AddToCart</strong></td>
+              <td>6.5 to 7.5</td>
+              <td>Below 6.0</td>
+              <td><code>fbc</code>, <code>fbp</code>, IP, UA, logged-in <code>external_id</code>, known email from prior session</td>
+            </tr>
+            <tr>
+              <td><strong>ViewContent</strong></td>
+              <td>6.0 to 7.2</td>
+              <td>Below 5.5</td>
+              <td><code>fbc</code>, <code>fbp</code>, IP, UA, returning customer <code>external_id</code></td>
+            </tr>
+            <tr>
+              <td><strong>PageView</strong></td>
+              <td>4.0 to 7.2</td>
+              <td>Missing <code>fbp</code>/IP/UA</td>
+              <td>Anonymous visits carry only <code>fbp</code>, IP, UA, and <code>fbc</code> on ad clicks</td>
+            </tr>
+            <tr>
+              <td><strong>Lead</strong></td>
+              <td>8.0 to 9.0</td>
+              <td>Below 7.5</td>
+              <td>Form <code>em</code>, optional <code>ph</code>, <code>fbc</code>, <code>fbp</code>, IP, UA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        For organic-heavy stores, upper-funnel <code>PageView</code> scores drop naturally because non-ad visitors carry no <code>fbclid</code>. Sanity check your <code>fbc</code> coverage against the share of traffic arriving from Meta ads instead of treating a <code>5.5</code> PageView score as broken tracking. Pair this scoring view with our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">consent-gated Meta CAPI architecture</a> guide before making changes.
+      </p>
+    </section>
+
+    <section id="parameters-hashing" class="prose" aria-labelledby="params-heading">
+      <div class="sec-kicker">02 / Payload Formatting</div>
+      <h2 id="params-heading">Customer Information Parameters: Hash vs Plaintext Rules</h2>
+      <p>
+        Sending more fields does nothing if formatting breaks the SHA-256 hash. Meta compares your hex digest against normalized digests derived from user accounts. A single uppercase letter, trailing space, or plus sign produces a completely different hash that fails silently while Events Manager still displays the parameter as present.
+      </p>
+
+      <div class="warning-box">
+        <strong>Critical Industry Bug to Avoid:</strong> Several Shopify CAPI blog guides mistakenly list <code>fbp</code>, <code>fbc</code>, <code>client_ip_address</code>, and <code>client_user_agent</code> under SHA-256 hashed fields. Hashing those four fields breaks Meta matching immediately. Per Meta's <a class="inline-link" href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters/" target="_blank" rel="noopener noreferrer">Customer Information Parameters reference</a>, send all four in plaintext.
+      </div>
+
+      <div class="table-wrap card-glow">
+        <table aria-label="Meta Conversions API user_data parameter formatting and SHA-256 hashing reference">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Hash (SHA-256)</th>
+              <th>Exact Normalization Rule</th>
+              <th>Priority &amp; Common Bug</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>em</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Trim spaces, lowercase full email string</td>
+              <td>High. Hashing before lowercasing breaks match.</td>
+            </tr>
+            <tr>
+              <td><code>fbc</code></td>
+              <td><strong>No (Plaintext)</strong></td>
+              <td><code>fb.1.&lt;ts_ms&gt;.&lt;fbclid&gt;</code>; keep <code>fbclid</code> exact case</td>
+              <td>High. Redirects or link shorteners drop <code>fbclid</code>.</td>
+            </tr>
+            <tr>
+              <td><code>ph</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Digits only, country code included, strip <code>+</code>, spaces, and trunk <code>0</code></td>
+              <td>Medium. Missing country code or keeping <code>+</code>.</td>
+            </tr>
+            <tr>
+              <td><code>external_id</code></td>
+              <td>Recommended</td>
+              <td>Stable database ID such as Shopify <code>customer.id</code></td>
+              <td>Medium. Sending <code>_ga</code> cookie ID breaks cross-device match.</td>
+            </tr>
+            <tr>
+              <td><code>fbp</code></td>
+              <td><strong>No (Plaintext)</strong></td>
+              <td>Exact <code>_fbp</code> cookie value (<code>fb.1.&lt;ts_ms&gt;.&lt;rand&gt;</code>)</td>
+              <td>Medium. Sending a Promise object from sandbox APIs.</td>
+            </tr>
+            <tr>
+              <td><code>client_user_agent</code></td>
+              <td><strong>No (Plaintext)</strong></td>
+              <td>Full browser User-Agent string (required for web events)</td>
+              <td>Required. Sending server HTTP client UA like <code>node-fetch</code>.</td>
+            </tr>
+            <tr>
+              <td><code>client_ip_address</code></td>
+              <td><strong>No (Plaintext)</strong></td>
+              <td>Shopper's real public IPv6 or IPv4 address</td>
+              <td>Supporting. Passing proxy or server container IP.</td>
+            </tr>
+            <tr>
+              <td><code>fn</code> / <code>ln</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Lowercase letters, remove punctuation</td>
+              <td>Low. Keeping honorifics or trailing spaces.</td>
+            </tr>
+            <tr>
+              <td><code>ct</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Lowercase, remove spaces and punctuation (<code>newdelhi</code>)</td>
+              <td>Low. Leaving spaces in multi-word city names.</td>
+            </tr>
+            <tr>
+              <td><code>st</code></td>
+              <td><strong>Yes</strong></td>
+              <td>2-letter state or region code in lowercase (<code>ca</code>)</td>
+              <td>Low. Sending full state name instead of code.</td>
+            </tr>
+            <tr>
+              <td><code>zp</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Lowercase, no spaces/dashes; first 5 digits for US ZIP</td>
+              <td>Low. Passing full 9-digit US ZIP+4.</td>
+            </tr>
+            <tr>
+              <td><code>country</code></td>
+              <td><strong>Yes</strong></td>
+              <td>ISO 3166-1 alpha-2 lowercase code (<code>us</code>, <code>gb</code>, <code>in</code>)</td>
+              <td>Medium. Sending <code>uk</code> instead of ISO <code>gb</code>.</td>
+            </tr>
+            <tr>
+              <td><code>fb_login_id</code></td>
+              <td><strong>No (Plaintext)</strong></td>
+              <td>Meta app-scoped login ID when using Facebook Login</td>
+              <td>Medium. Hashing this numeric ID breaks matching.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Use a persistent store ID such as Shopify's numeric <code>customer.id</code> for <code>external_id</code>, stripped of the <code>gid://shopify/Customer/</code> prefix. Send that exact format on both browser and server events. Passing a hashed GA4 <code>_ga</code> client ID breaks cross-device matching because mobile and desktop generate different browser cookies.
+      </p>
+
+      <h3>Normalizing Global Phone Numbers and Guarding Against Double Hashing</h3>
+      <p>
+        Two silent bugs wreck <code>ph</code> and <code>em</code> match rates across multi-region Shopify stores. First, UK and India checkouts often keep a domestic trunk zero after the country code. Second, overlapping apps or GTM variables double-hash values that are already 64-character SHA-256 hex digests.
+      </p>
+      <ul>
+        <li><strong>US example:</strong> <code>+1 (650) 555-1212</code> becomes <code>16505551212</code></li>
+        <li><strong>UK example:</strong> <code>+44 07700 900123</code> or <code>07700 900123</code> becomes <code>447700900123</code></li>
+        <li><strong>India example:</strong> <code>+91 098450 12345</code> or <code>9845012345</code> becomes <code>919845012345</code></li>
+      </ul>
+      <p>
+        The helper below normalizes inputs, skips already-hashed values with <code>/^[a-f0-9]{64}$/i</code>, and blocks placeholder strings. It hashes with Web Crypto <code>SHA-256</code>, which runs natively in Node 20+, Cloudflare Workers, and modern browsers.
+      </p>
+
+      <pre class="code-block" aria-label="Idempotent SHA-256 normalization and double-hash guard in JavaScript"><code>const SHA256_HEX = /^[a-f0-9]{64}$/i;
+const PLACEHOLDER_EMAILS = new Set([
+  "test@test.com",
+  "example@example.com",
+  "noemail@example.com",
+  "none@none.com",
+  "na@na.com",
+]);
+
+async function sha256Hex(normalized) {
+  const bytes = new TextEncoder().encode(normalized);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) =&gt; b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export async function normalizeAndHashEmail(raw) {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed) return undefined;
+  if (SHA256_HEX.test(trimmed)) return trimmed;
+  if (!trimmed.includes("@") || PLACEHOLDER_EMAILS.has(trimmed)) return undefined;
+  return sha256Hex(trimmed);
+}
+
+const COUNTRY_RULES = {
+  US: { cc: "1", localLen: 10 },
+  CA: { cc: "1", localLen: 10 },
+  GB: { cc: "44", localLen: 10 },
+  IN: { cc: "91", localLen: 10 },
+};
+
+export async function normalizeAndHashPhone(raw, isoCountry) {
+  if (typeof raw !== "string") return undefined;
+  const cleaned = raw.trim().toLowerCase();
+  if (!cleaned) return undefined;
+  if (SHA256_HEX.test(cleaned)) return cleaned;
+
+  let digits = cleaned.replace(/[^0-9]/g, "");
+  if (!digits || /^(\d)\1{6,}$/.test(digits)) return undefined;
+
+  const rule = COUNTRY_RULES[String(isoCountry ?? "").toUpperCase()];
+  if (rule) {
+    // Strip trunk 0 when placed immediately after country code (e.g. 4407700 -> 447700)
+    if (digits.startsWith(rule.cc + "0")) {
+      digits = rule.cc + digits.slice(rule.cc.length + 1);
+    } else if (digits.startsWith("0")) {
+      digits = digits.replace(/^0+/, "");
+      if (digits.length === rule.localLen) digits = rule.cc + digits;
+    } else if (digits.length === rule.localLen && !digits.startsWith(rule.cc)) {
+      digits = rule.cc + digits;
+    }
+  } else {
+    digits = digits.replace(/^0+/, "");
+  }
+
+  if (digits.length &lt; 8 || digits.length &gt; 15) return undefined;
+  return sha256Hex(digits);
+}</code></pre>
+
+      <p>
+        Also avoid invalid minimal identifier pairs that Meta rejects when sent alone (for example, <code>fn</code> plus <code>ge</code>, or <code>db</code> plus <code>client_user_agent</code>). Meta also maintains its open-source Parameter Builder library (JavaScript, PHP, and Node.js) if you prefer vendor-maintained formatting for <code>fbc</code>, <code>fbp</code>, IP, and hashed fields.
+      </p>
+    </section>
+
+    <section id="shopify-nov-2026" class="prose" aria-labelledby="shopify-heading">
+      <div class="sec-kicker">03 / Platform Update</div>
+      <h2 id="shopify-heading">Shopify Setup After the November 11, 2026 Channel Update</h2>
+      <p>
+        Starting <strong>November 11, 2026</strong>, Shopify removed the selectable <code>Standard</code>, <code>Enhanced</code>, and <code>Maximum</code> customer data-sharing tiers inside the official <a class="inline-link" href="https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/facebook-data-sharing" target="_blank" rel="noopener noreferrer">Facebook and Instagram by Meta sales channel</a>.
+      </p>
+      <p>Your migration path depends on how your store was configured before that date:</p>
+      <ul>
+        <li><strong>New channel installations:</strong> Connecting a Meta dataset automatically turns on both browser Meta Pixel and server-to-server Conversions API with customer name, location, email, and phone sharing when permitted by shopper consent.</li>
+        <li><strong>Legacy Enhanced or Maximum installs:</strong> Saved settings remain active. Confirm in Events Manager that server events arrive cleanly and test deduplication before editing channel settings.</li>
+        <li><strong>Legacy Standard or Data Sharing Off installs:</strong> These stores stay pinned to browser-only or disabled sharing. You must remove the channel, reinstall it, and reconnect your dataset (verify catalog and shop sync impact first).</li>
+        <li><strong>Custom Web Pixel plus Server GTM stores:</strong> Avoid running two competing CAPI emitters. If your first-party sGTM container sends <code>Purchase</code>, verify Shopify's native channel is not emitting a second server copy with a mismatched <code>event_id</code>.</li>
+      </ul>
+      <p>
+        If your store also sees <code>/wpm@</code> errors or iframe URL leaks inside GA4 and Meta Events Manager, pair this setup with our <a class="inline-link" href="/guides/shopify-web-pixels-manager-sandbox/">Shopify Web Pixels Manager Sandbox</a> troubleshooting guide.
+      </p>
+    </section>
+
+    <section id="deduplication-code" class="prose" aria-labelledby="dedup-heading">
+      <div class="sec-kicker">04 / Deduplication Architecture</div>
+      <h2 id="dedup-heading">Exact event_id Deduplication Architecture (Browser Pixel and Server CAPI)</h2>
+      <p>
+        High EMQ fixes who Meta matches. Clean deduplication fixes how many conversions Meta counts. Sending both browser and server copies recovers ad-blocker and Safari ITP losses, yet missing parity causes double-counted revenue that corrupts Advantage+ bidding and breaks GA4 reconciliation.
+      </p>
+      <p>
+        Per Meta's <a class="inline-link" href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/" target="_blank" rel="noopener noreferrer">deduplication specification</a>, Meta collapses redundant browser and server copies when all three rules match inside the same dataset:
+      </p>
+      <ol>
+        <li><strong>Identical event name:</strong> Browser <code>event</code> equals server <code>event_name</code> (case-sensitive: <code>Purchase</code>, <code>AddToCart</code>, <code>InitiateCheckout</code>).</li>
+        <li><strong>Identical event ID:</strong> Browser 4th-argument <code>eventID</code> equals server <code>event_id</code> (or fallback matching via <code>fbp</code>/<code>external_id</code>, which only works reliably when the browser arrives first).</li>
+        <li><strong>48-hour timing window:</strong> Copies arriving within 48 hours of the first event are deduplicated. If a browser copy arrives within <strong>5 minutes</strong> of an earlier server copy, Meta keeps the browser copy; server retries carrying identical <code>event_id</code> plus <code>event_name</code> inside 48 hours are safely dropped without creating duplicates.</li>
+      </ol>
+      <p>
+        Keep delivery real-time. Meta hard-rejects batch uploads whose <code>event_time</code> timestamp is older than <strong>7 days</strong>.
+      </p>
+
+      <div class="diagram-card card-glow" aria-label="Meta Pixel and Conversions API event_id deduplication flow diagram">
+        <svg viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dedup-diag-title">
+          <title id="dedup-diag-title">Browser Pixel eventID and Server CAPI event_id converging into Meta 48-hour deduplication engine</title>
+          <rect x="10" y="22" width="248" height="74" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="26" y="48" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">BROWSER PIXEL (fbq)</text>
+          <text x="26" y="70" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">event: "Purchase"</text>
+          <text x="26" y="87" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">eventID: "purchase_5891234"</text>
+
+          <rect x="10" y="124" width="248" height="74" rx="14" fill="#071e1b" stroke="#10b981" stroke-width="1.5"/>
+          <text x="26" y="150" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SERVER CAPI (sGTM / API)</text>
+          <text x="26" y="172" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">event_name: "Purchase"</text>
+          <text x="26" y="189" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">event_id: "purchase_5891234"</text>
+
+          <line x1="258" y1="59" x2="342" y2="96" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="258" y1="161" x2="342" y2="124" stroke="#10b981" stroke-width="2"/>
+          <polygon points="338,91 349,99 336,102" fill="#38bdf8"/>
+          <polygon points="336,118 349,121 338,129" fill="#10b981"/>
+
+          <rect x="350" y="42" width="290" height="136" rx="16" fill="#0a192f" stroke="#facc15" stroke-width="1.5"/>
+          <text x="370" y="70" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">META 48H DEDUP ENGINE</text>
+          <text x="370" y="96" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700">Exact Key Match Check</text>
+          <text x="370" y="120" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">1. Same event_name + event_id</text>
+          <text x="370" y="140" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">2. Keeps browser within 5 min window</text>
+          <text x="370" y="160" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">3. Drops server retries for 48 hours</text>
+
+          <line x1="640" y1="110" x2="692" y2="110" stroke="#facc15" stroke-width="2"/>
+          <polygon points="690,104 702,110 690,116" fill="#facc15"/>
+
+          <rect x="704" y="54" width="206" height="112" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+          <text x="720" y="82" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CLEAN DATASET</text>
+          <text x="720" y="108" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">1 Purchase Logged</text>
+          <text x="720" y="131" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">EMQ 8.5+ user_data</text>
+          <text x="720" y="149" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rejects event_time &gt; 7d</text>
+        </svg>
+      </div>
+
+      <h3>Shopify Customer Events Pixel Code for Parity With Server Events</h3>
+      <p>
+        Inside Shopify <code>Settings &gt; Customer events</code>, a Custom Web Pixel executes inside an isolated iframe where <code>window.location.href</code> returns an internal <code>/wpm@</code> path and cookie reads are asynchronous. Use <code>event.context.document.location.href</code> for <code>event_source_url</code>, derive <code>event_id</code> from <code>checkout.order.id</code> on <code>checkout_completed</code>, and await <code>browser.cookie.get()</code> for <code>_fbp</code> and <code>_fbc</code>.
+      </p>
+
+      <pre class="code-block" aria-label="Shopify Custom Web Pixel script for Meta CAPI event_id parity and consent checks"><code>const CAPI_RELAY_URL = "https://metrics.yourstore.com/meta-capi";
+
+function getOrderId(checkout) {
+  const gid = checkout?.order?.id ?? "";
+  return gid ? gid.split("/").pop() : checkout?.token ?? crypto.randomUUID();
+}
+
+function getCustomerId(checkout, initData) {
+  const raw = initData?.data?.customer?.id ?? checkout?.customer?.id ?? "";
+  return raw ? String(raw).split("/").pop() : undefined;
+}
+
+function buildFbcFromUrl(urlString) {
+  try {
+    const fbclid = new URL(urlString).searchParams.get("fbclid");
+    if (!fbclid) return undefined;
+    return `fb.1.${Date.now()}.${fbclid}`;
+  } catch {
+    return undefined;
+  }
+}
+
+analytics.subscribe("checkout_completed", async (event) =&gt; {
+  // Check marketing permission before dispatching personal identifiers
+  const privacy = event?.context?.customerPrivacy ?? init?.customerPrivacy;
+  if (!privacy?.marketingAllowed) return;
+
+  const checkout = event.data.checkout;
+  const orderId = getOrderId(checkout);
+  const eventId = `purchase_${orderId}`;
+  const cleanUrl = event.context.document.location.href;
+
+  const fbp = await browser.cookie.get("_fbp");
+  const fbcCookie = await browser.cookie.get("_fbc");
+  const fbc = fbcCookie ?? buildFbcFromUrl(cleanUrl);
+
+  // Send unhashed user_data ONLY to your first-party server endpoint over HTTPS
+  const payload = {
+    event_name: "Purchase",
+    event_id: eventId,
+    event_time: Math.floor(Date.now() / 1000),
+    event_source_url: cleanUrl,
+    action_source: "website",
+    external_id: getCustomerId(checkout, init),
+    fbp: fbp ?? undefined,
+    fbc: fbc ?? undefined,
+    custom_data: {
+      currency: checkout.currencyCode,
+      value: Number(checkout.totalPrice?.amount ?? 0),
+      order_id: orderId,
+      content_type: "product",
+      contents: (checkout.lineItems ?? []).map((item) =&gt; ({
+        id: String(item.variant?.sku ?? item.variant?.id ?? ""),
+        quantity: Number(item.quantity ?? 1),
+        item_price: Number(item.variant?.price?.amount ?? 0),
+      })),
+    },
+    user_data_raw: {
+      em: checkout.email ?? undefined,
+      ph: checkout.phone ?? checkout.shippingAddress?.phone ?? undefined,
+      fn: checkout.shippingAddress?.firstName ?? undefined,
+      ln: checkout.shippingAddress?.lastName ?? undefined,
+      ct: checkout.shippingAddress?.city ?? undefined,
+      st: checkout.shippingAddress?.provinceCode ?? undefined,
+      zp: checkout.shippingAddress?.zip ?? undefined,
+      country: checkout.shippingAddress?.countryCode ?? undefined,
+    },
+  };
+
+  fetch(CAPI_RELAY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true,
+    mode: "cors",
+  }).catch(() =&gt; {});
+
+  // Match the exact same event_id on the browser Meta Pixel call
+  if (typeof window.fbq === "function") {
+    window.fbq(
+      "track",
+      "Purchase",
+      {
+        currency: payload.custom_data.currency,
+        value: payload.custom_data.value,
+      },
+      { eventID: eventId }
+    );
+  }
+});</code></pre>
+
+      <p>
+        Using the order ID keeps duplicate sales out if a buyer refreshes the Thank You page. It also blocks retries from backend webhooks inside 48 hours. Never generate separate <code>Math.random()</code> IDs on browser and server.
+      </p>
+    </section>
+
+    <section id="dataset-quality-api" class="prose" aria-labelledby="dqa-heading">
+      <div class="sec-kicker">05 / September 2026 Diagnostics</div>
+      <h2 id="dqa-heading">Fixing All Six September 2026 Dataset Quality API Diagnostic Flags</h2>
+      <p>
+        In September 2026, Meta expanded the <strong>Dataset Quality API</strong> with six new EMQ diagnostic flags alongside <code>composite_score</code>, 7-day event coverage, and event freshness reporting. Pull these flags programmatically so silent theme edits or proxy updates do not erode match quality for weeks.
+      </p>
+
+      <pre class="code-block" aria-label="Meta Dataset Quality API Graph query for composite_score and 2026 EMQ diagnostics"><code>curl -G "https://graph.facebook.com/v23.0/dataset_quality" \
+  --data-urlencode "dataset_id=YOUR_DATASET_ID" \
+  --data-urlencode "fields=web{event_match_quality{composite_score,match_key_feedback,diagnostics},event_coverage}" \
+  --data-urlencode "access_token=YOUR_SYSTEM_USER_TOKEN"</code></pre>
+
+      <p>Here is the exact fix for each of the six September 2026 diagnostic flags:</p>
+      <ol>
+        <li><strong>Empty IP:</strong> Server requests omit <code>client_ip_address</code> completely. Read the connecting client IP inside your edge middleware or server GTM header mapping and attach it to every web event.</li>
+        <li><strong>Relay IP:</strong> Your server forwards a Cloudflare, Fastly, AWS Load Balancer, or server-container IP address instead of the shopper's IP, making hundreds of orders look like one device. Fix header priority as shown in the helper below.</li>
+        <li><strong>IPv4 downgrade:</strong> Sending IPv4 when the shopper connected over IPv6 weakens match precision. Pass the full IPv6 address verbatim whenever present in proxy headers.</li>
+        <li><strong>Low <code>fbc</code> coverage:</strong> Redirects, UTM link shorteners, or cross-domain landing pages drop <code>fbclid</code> before checkout. Preserve query strings on all 301/302 redirects and persist <code>_fbc</code> server-side for returning sessions.</li>
+        <li><strong>Email placeholder:</strong> Checkout apps or guest flows insert dummy strings like <code>test@test.com</code> or <code>noemail@example.com</code>. Filter them against a denylist (as in Code Block 1) before hashing.</li>
+        <li><strong>Phone placeholder:</strong> Fake inputs like <code>0000000000</code>, <code>9999999999</code>, or <code>1234567890</code> poison <code>ph</code> coverage. Reject repeating-digit strings and numbers shorter than 8 digits or longer than 15 digits before SHA-256 hashing.</li>
+      </ol>
+
+      <pre class="code-block" aria-label="Extracting real shopper IPv6 or IPv4 client address behind reverse proxies"><code>function isPrivateOrLoopback(ip) {
+  return (
+    ip.startsWith("10.") ||
+    ip.startsWith("192.168.") ||
+    ip.startsWith("127.") ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(ip) ||
+    ip === "::1" ||
+    ip.startsWith("fc") ||
+    ip.startsWith("fd")
+  );
+}
+
+export function extractClientIp(headers) {
+  const cfIp = headers.get("cf-connecting-ip")?.trim();
+  if (cfIp && !isPrivateOrLoopback(cfIp)) return cfIp;
+
+  const trueClientIp = headers.get("true-client-ip")?.trim();
+  if (trueClientIp && !isPrivateOrLoopback(trueClientIp)) return trueClientIp;
+
+  const xff = headers.get("x-forwarded-for") ?? "";
+  for (const raw of xff.split(",")) {
+    const candidate = raw.trim();
+    if (candidate && !isPrivateOrLoopback(candidate)) return candidate;
+  }
+
+  return undefined;
+}</code></pre>
+    </section>
+
+    <section id="consent-boundaries" class="prose" aria-labelledby="consent-heading">
+      <div class="sec-kicker">06 / Privacy &amp; Compliance</div>
+      <h2 id="consent-heading">Consent Boundaries: Why Hashing Does Not Replace Legal Permission</h2>
+      <p>
+        SHA-256 hashing obfuscates email addresses and phone numbers in transit. It does <strong>not</strong> make personal data anonymous under GDPR, UK GDPR, or India's DPDP Act (notified November 2025, with notice and consent duties taking effect May 12, 2027).
+      </p>
+      <p>
+        Meta's Business Tools Terms require lawful rights before collecting and transmitting customer identifiers. Gate both hashing and server dispatch behind explicit consent checks using Shopify's Customer Privacy API or your CMP (Cookiebot, OneTrust, Pandectes). When a shopper declines marketing consent, strip <code>em</code>, <code>ph</code>, <code>fn</code>, <code>ln</code>, address fields, and <code>fbc</code> before sending anything downstream. For the full UK/EU implementation pattern, read our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify CAPI and Consent Mode v2 guide</a>.
+      </p>
+    </section>
+
+    <section id="verification-checklist" class="prose" aria-labelledby="verify-heading">
+      <div class="sec-kicker">07 / Pre-Launch QA</div>
+      <h2 id="verify-heading">Pre-Launch Verification Checklist (Test Events to Backend Reconciliation)</h2>
+      <p>Run these seven binary pass/fail checks before pushing changes live or scaling paid social spend:</p>
+      <ol>
+        <li><strong>Confirm dual sources:</strong> Events Manager shows both <code>Browser</code> and <code>Server</code> active on <code>Purchase</code>, <code>InitiateCheckout</code>, and <code>AddToCart</code>.</li>
+        <li><strong>Validate exact deduplication key:</strong> Trigger one real test order in a clean Incognito session. In Events Manager <strong>Test Events</strong>, confirm both copies display identical <code>event_id</code> and <code>event_name</code> with a <strong>Deduplicated</strong> badge.</li>
+        <li><strong>Verify plaintext vs hashed fields:</strong> Inspect server payload previews and confirm <code>em</code>, <code>ph</code>, <code>fn</code>, <code>ln</code>, and address fields are 64-char hex strings while <code>fbp</code>, <code>fbc</code>, <code>client_ip_address</code>, and <code>client_user_agent</code> remain unhashed.</li>
+        <li><strong>Check phone country codes:</strong> Test a non-US checkout (UK <code>+44 07...</code> or India <code>+91 09...</code>) and verify the normalized pre-hash string removes <code>+</code>, spaces, and trunk <code>0</code>.</li>
+        <li><strong>Audit Event Deduplication tab:</strong> Wait 48 hours of live traffic, then inspect <strong>Event Deduplication</strong> for high key overlap across <code>event_id</code>. Investigate low overlap immediately.</li>
+        <li><strong>Query Dataset Quality API:</strong> Confirm zero active warnings for <code>empty IP</code>, <code>relay IP</code>, <code>placeholder email</code>, or <code>placeholder phone</code>, and check <code>event_time</code> latency stays well under 20 minutes.</li>
+        <li><strong>Reconcile backend orders:</strong> Compare unique Shopify paid orders against deduplicated Meta <code>Purchase</code> volume (accounting for attribution windows). High EMQ without order reconciliation hides dropped or doubled revenue.</li>
+      </ol>
+      <p>
+        Want this audited and built end-to-end without annual app fees? Explore our fixed-scope <a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI and server-side tracking setup</a> or pair clean conversion signals with our <a class="inline-link" href="/services/meta-ads-management/">Meta Ads management</a> service.
+      </p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="sec-kicker">08 / Direct Answers</div>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item card-glow" open>
+          <summary><h3>What is a realistic Meta CAPI Event Match Quality score for Shopify Purchase events?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Meta recommends 6.0 or higher across eligible web events and defines 8 to 10 as high in its Omni optimal technical setup guide. On a healthy Shopify checkout with email, phone, click ID, browser ID, real client IP, and user agent, Purchase should clear 8.5 to 9.3, while anonymous PageView events naturally sit between 4.0 and 7.2 depending on your paid Meta traffic share.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Should I SHA-256 hash fbp, fbc, client_ip_address, or client_user_agent?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">No. Meta requires fbp, fbc, client_ip_address, and client_user_agent in plaintext without hashing. Hash only personal identifiers such as em, ph, fn, ln, ct, st, zp, country, db, ge, and (recommended) external_id after normalizing whitespace, casing, and phone digits.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>How does Shopify Custom Web Pixel event_id deduplication stop duplicate Purchase counts?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Inside Shopify Customer Events, subscribe to checkout_completed and derive a deterministic event_id from checkout.order.id, then attach that exact string as eventID in fbq() and event_id in your server CAPI payload. When both events share the same event_name and event_id inside a 48-hour window, Meta merges them into one conversion and keeps the browser event if it arrives within 5 minutes of the server copy.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>What changed in Shopify's Facebook and Instagram channel on November 11, 2026?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Starting November 11, 2026, Shopify removed the selectable Standard, Enhanced, and Maximum data-sharing tiers inside the Facebook and Instagram sales channel. New installations automatically enable both the Meta Pixel and Conversions API when a dataset is connected, while older stores saved on Standard or off stay stuck until you remove and reinstall the channel.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>How do I fix relay IP and empty IP warnings in the Dataset Quality API?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Read the real shopper IP address from your edge proxy header such as CF-Connecting-IP or the leftmost public address inside X-Forwarded-For, and never send your server container's own IP address. Pass IPv6 whenever the client connects over IPv6, because Meta's September 2026 diagnostics flag empty IP, relay IP, and IPv4-downgraded traffic separately.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Does a higher EMQ score guarantee lower CPA or higher ROAS?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">No. Event Match Quality measures how reliably Meta can tie server events to real accounts, and Meta states only matched events count toward attribution and delivery optimization. A higher score improves signal visibility and fixes reporting gaps, but proving lower CPA or incremental revenue lift requires a controlled holdout or Conversion Lift test alongside strong creative and offers.</div>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="cta-heading">
+      <div class="cta-box card-glow">
+        <div>
+          <h2 id="cta-heading" style="margin-bottom:4px;">Want EMQ 8.5+ With Zero Duplicate Purchases?</h2>
+          <p style="color:var(--text-2);font-size:14px;">Book a fixed-scope Shopify Customer Events, Stape sGTM, SHA-256 normalization, and Dataset Quality API audit with zero annual app lock-in.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4 Service →</a>
+          <a class="btn-secondary" href="/services/meta-ads-management/">Meta Ads Management →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kamran Ali Khan - Meta CAPI EMQ &amp; Deduplication</span>
+      <span><a href="/">Home</a> <a href="/sitemap.xml">sitemap.xml</a> <a href="/feed.xml">feed.xml</a> <a href="/llms.txt">llms.txt</a> <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> <a href="mailto:kamrank247@gmail.com">kamrank247@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('scrollBar');
+      window.addEventListener('scroll', function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

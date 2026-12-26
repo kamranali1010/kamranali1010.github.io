@@ -637,7 +637,7 @@ analytics.subscribe("checkout_completed", (event) =&gt; {
 });</code></pre>
 
       <p>
-        On your Stape sGTM server container, configure CORS to allow your store origin and <code>null</code> sandbox iframe origin (or use Stape's Data Client), hash <code>customer_data</code> fields with SHA-256 for Meta CAPI, strip <code>customer_data</code> before forwarding to GA4, and verify that the exact same <code>event_id</code> fires from your browser pixel tag. For the full DNS CNAME and Stape container walkthrough, follow our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify CAPI and Consent Mode v2 blueprint</a> or book a done-for-you sprint via our <a class="inline-link" href="/services/meta-capi-google-ads/">Meta Pixel, Server-Side CAPI and GA4 Tracking service</a>.
+        On your Stape sGTM server container, configure CORS to allow your store origin and <code>null</code> sandbox iframe origin (or use Stape's Data Client), hash <code>customer_data</code> fields with SHA-256 for Meta CAPI, strip <code>customer_data</code> before forwarding to GA4, and verify that the exact same <code>event_id</code> fires from your browser pixel tag. For the full DNS CNAME and Stape container walkthrough, follow our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify CAPI and Consent Mode v2 blueprint</a>, read our <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI Event Match Quality and deduplication guide</a>, or book a done-for-you sprint via our <a class="inline-link" href="/services/meta-capi-google-ads/">Meta Pixel, Server-Side CAPI and GA4 Tracking service</a>.
       </p>
 
       <h3>Preserving Consent Mode v2 Signals Across the Checkout Sandbox Hop</h3>
@@ -724,7 +724,7 @@ customerPrivacy.subscribe("visitorConsentCollected", (event) =&gt; {
 
     <footer>
       <span>© 2026 Kamran Ali Khan · Shopify Web Pixels &amp; Server-Side Tracking</span>
-      <span><a href="/">Home</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/feed.xml">feed.xml</a> · <a href="/llms.txt">llms.txt</a> · <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> · <a href="mailto:kamrank247@gmail.com">kamrank247@gmail.com</a></span>
+      <span><a href="/">Home</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/feed.xml">feed.xml</a> · <a href="/llms.txt">llms.txt</a> · <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> · <a href="/guides/meta-capi-event-match-quality-deduplication/">EMQ 8.5+ &amp; Dedup</a> · <a href="mailto:kamrank247@gmail.com">kamrank247@gmail.com</a></span>
     </footer>
   </main>
 

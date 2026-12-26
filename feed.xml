@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2026-12-26T14:00:00+05:30</updated>
+  <updated>2026-12-26T15:50:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -105,6 +105,14 @@
     <published>2026-12-26T12:30:00+05:30</published>
     <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.</summary>
+  </entry>
+  <entry>
+    <title>Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication</title>
+    <link href="https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/" rel="alternate" type="text/html"/>
+    <id>https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/</id>
+    <published>2026-12-26T15:50:00+05:30</published>
+    <updated>2026-12-26T15:50:00+05:30</updated>
+    <summary>Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.</summary>
   </entry>
   <entry>
     <title>React Native 60 FPS &amp; TypeScript Debugging Guide (2026)</title>
