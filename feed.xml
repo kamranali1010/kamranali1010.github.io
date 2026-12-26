@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2026-12-26T12:30:00+05:30</updated>
+  <updated>2026-12-26T14:00:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -15,7 +15,7 @@
     <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/</id>
     <published>2026-12-03T15:30:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Independent React Native &amp; TypeScript Engineer, UK Local SEO Strategist (27K+ organic clicks), and Meta Server-Side CAPI (EMQ 8.5+) Specialist.</summary>
   </entry>
   <entry>
@@ -23,7 +23,7 @@
     <link href="https://kamranali1010.github.io/services/local-seo-uk/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/local-seo-uk/</id>
     <published>2026-12-06T11:35:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>UK Local SEO, Google Business Profile Top-3 Maps ranking, LocalBusiness JSON-LD &amp; raw-HTML Technical SEO backed by 27,000+ clicks in 90 days.</summary>
   </entry>
   <entry>
@@ -31,7 +31,7 @@
     <link href="https://kamranali1010.github.io/services/local-seo-gbp/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/local-seo-gbp/</id>
     <published>2026-12-05T13:26:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Rank #1-#3 on Google Maps and AI Overviews with suspension-safe GBP optimization, LocalBusiness JSON-LD schema &amp; Core Web Vitals speed tuning.</summary>
   </entry>
   <entry>
@@ -39,7 +39,7 @@
     <link href="https://kamranali1010.github.io/services/react-native-typescript/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/react-native-typescript/</id>
     <published>2026-12-05T13:26:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Upstream React Native &amp; TypeScript bug fixes, 60 FPS FlashList/Reanimated optimization, Fabric/Hermes debugging &amp; Jest regression-tested PRs.</summary>
   </entry>
   <entry>
@@ -47,7 +47,7 @@
     <link href="https://kamranali1010.github.io/services/meta-ads-management/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/meta-ads-management/</id>
     <published>2026-12-05T13:55:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>US &amp; UK Meta Ads management scaling Shopify MER, NC-ROAS &amp; B2B SQLs with Server-Side CAPI (EMQ 8.5+), weekly creative testing &amp; Consent Mode v2.</summary>
   </entry>
   <entry>
@@ -55,7 +55,7 @@
     <link href="https://kamranali1010.github.io/services/meta-capi-google-ads/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/meta-capi-google-ads/</id>
     <published>2026-12-05T13:26:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Fix lost Meta Pixel, GA4 &amp; Google Ads conversions with Stape sGTM Server-Side CAPI (EMQ 8.5+), UUID event_id deduplication &amp; UK Consent Mode v2.</summary>
   </entry>
   <entry>
@@ -63,7 +63,7 @@
     <link href="https://kamranali1010.github.io/guides/decorum-birmingham-local-seo-case-study/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/decorum-birmingham-local-seo-case-study/</id>
     <published>2026-12-06T12:00:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>How Technical HTML SEO and Google Business Profile alignment drove 27,000+ clicks and 400,000+ UK impressions in 90 days for Decorum Birmingham.</summary>
   </entry>
   <entry>
@@ -71,7 +71,7 @@
     <link href="https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/</id>
     <published>2026-12-16T16:15:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>How TfL-licensed Croydon operator Minicab.com hit Google Maps #1, grew direct bookings by 40%, and launched 5 airport hubs alongside Cordic.</summary>
   </entry>
   <entry>
@@ -79,15 +79,23 @@
     <link href="https://kamranali1010.github.io/guides/uk-gbp-compliance-checklist/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/uk-gbp-compliance-checklist/</id>
     <published>2026-12-06T12:00:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Protect your UK Google Business Profile from suspensions and rank higher on Google Maps with categories, NAP citations, and LocalBusiness schema.</summary>
+  </entry>
+  <entry>
+    <title>Google Business Profile Suspended UK: 2026 Appeal Guide</title>
+    <link href="https://kamranali1010.github.io/guides/google-business-profile-suspended-uk/" rel="alternate" type="text/html"/>
+    <id>https://kamranali1010.github.io/guides/google-business-profile-suspended-uk/</id>
+    <published>2026-12-26T14:00:00+05:30</published>
+    <updated>2026-12-26T14:00:00+05:30</updated>
+    <summary>Fix a Google Business Profile suspended UK listing fast. Align Companies House, HMRC and site schema, upload the right UK proof, and pass your 2026 appeal.</summary>
   </entry>
   <entry>
     <title>Shopify CAPI, Web Pixels &amp; Consent Mode v2 | Kamran Ali Khan</title>
     <link href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/</id>
     <published>2026-12-09T15:00:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Fix Shopify Purchase tracking with Customer Events Web Pixels, Stape sGTM Server-Side CAPI (EMQ 8.5+), UUID event_id dedup &amp; UK Consent Mode v2.</summary>
   </entry>
   <entry>
@@ -95,7 +103,7 @@
     <link href="https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/</id>
     <published>2026-12-26T12:30:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.</summary>
   </entry>
   <entry>
@@ -103,7 +111,7 @@
     <link href="https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/</id>
     <published>2026-12-15T11:05:00+05:30</published>
-    <updated>2026-12-26T12:30:00+05:30</updated>
+    <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>2026 React Native 60 FPS &amp; TypeScript debugging guide: New Architecture (Fabric, JSI, Hermes), FlashList, Reanimated worklets &amp; Jest tests.</summary>
   </entry>
 </feed>
