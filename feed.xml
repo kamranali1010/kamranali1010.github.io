@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2026-12-26T15:50:00+05:30</updated>
+  <updated>2026-12-26T16:30:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -57,6 +57,14 @@
     <published>2026-12-05T13:26:00+05:30</published>
     <updated>2026-12-26T14:00:00+05:30</updated>
     <summary>Fix lost Meta Pixel, GA4 &amp; Google Ads conversions with Stape sGTM Server-Side CAPI (EMQ 8.5+), UUID event_id deduplication &amp; UK Consent Mode v2.</summary>
+  </entry>
+  <entry>
+    <title>Shopify Developer: OS 2.0 Speed, SEO &amp; Server-Side CAPI</title>
+    <link href="https://kamranali1010.github.io/services/shopify-developer/" rel="alternate" type="text/html"/>
+    <id>https://kamranali1010.github.io/services/shopify-developer/</id>
+    <published>2026-12-26T16:30:00+05:30</published>
+    <updated>2026-12-26T16:30:00+05:30</updated>
+    <summary>Hire Kamran Ali Khan, Shopify developer for OS 2.0 themes, Checkout Extensibility, Google Merchant Center feeds, Core Web Vitals, and EMQ 8.5+ CAPI builds.</summary>
   </entry>
   <entry>
     <title>Decorum Birmingham SEO Case Study: 400K+ Impressions</title>

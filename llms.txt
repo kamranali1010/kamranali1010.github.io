@@ -24,6 +24,7 @@
 - [Local SEO & Google Business Profile (GBP) Optimization](https://kamranali1010.github.io/services/local-seo-gbp/): Suspension-safe GBP optimization, NAP citation hygiene, LocalBusiness schema, and Search Console growth.
 - [Meta Ads Management (Facebook, Instagram & Click-to-WhatsApp)](https://kamranali1010.github.io/services/meta-ads-management/): Full-funnel Facebook, Instagram Reels, and Click-to-WhatsApp (CTWA) lead generation and ROAS scaling.
 - [Meta Pixel, Server-Side CAPI & Google Ads Tracking](https://kamranali1010.github.io/services/meta-capi-google-ads/): Server-side Conversions API (EMQ 8.5+), event_id deduplication, GA4, Google Ads PMax/Search conversion tracking, and UK GDPR Consent Mode v2.
+- [Freelance Shopify Developer (OS 2.0, Speed, SEO & CAPI)](https://kamranali1010.github.io/services/shopify-developer/): Fixed-scope Online Store 2.0 Liquid builds, Dawn/Horizon theme customization, Core Web Vitals cleanup, Checkout Extensibility, and Google Merchant Center Product JSON-LD ($95 to $550 on Contra).
 
 ## Case Studies & Technical Guides
 
