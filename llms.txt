@@ -17,6 +17,12 @@
 - **Open-Source TypeScript & React Native Engineering:** Active upstream PRs in `tscircuit/core` and `tscircuit/format-si-unit` with strict `tsc --noEmit` (0 type errors), regression test suites (`14/14` passing), and 60 FPS (`16.6ms` frame budget) mobile engineering.
 - **Paid Acquisition & Server-Side Attribution:** Meta Pixel + Server-Side Conversions API (CAPI) via Stape sGTM / Shopify Customer Events achieving EMQ 8.5+, UUID `event_id` deduplication, GA4 e-commerce tracking, and UK GDPR Consent Mode v2 compliance.
 
+## Core Architecture Hubs
+
+- [All Engineering & Growth Services (/services/)](https://kamranali1010.github.io/services/): Filterable catalog of 6 fixed-scope offerings ($95+ diagnostic audits, $350 to $550 implementation sprints) across React Native, Shopify, Local SEO and Meta CAPI.
+- [Audited Case Studies & Benchmarks (/case-studies/)](https://kamranali1010.github.io/case-studies/): Google Search Console proofs (27,000+ UK clicks, #1 Google Maps and +40% direct bookings), tscircuit open-source CI PRs, and EMQ 8.5+ CAPI telemetry.
+- [Technical Guides Library (/guides/)](https://kamranali1010.github.io/guides/): Searchable archive of all UK GBP checklists, reinstatement appeals, Shopify Web Pixels sandbox guides, Meta CAPI deduplication and React Native 60 FPS docs.
+
 ## Flagship Services
 
 - [React Native & TypeScript Bug Fix and Performance Engineering](https://kamranali1010.github.io/services/react-native-typescript/): 60 FPS UI thread optimization, upstream bug fixes, Jest regression testing, and strict TypeScript architecture.
