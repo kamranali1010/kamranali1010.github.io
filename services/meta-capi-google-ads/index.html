@@ -856,11 +856,11 @@ fbq('track', 'Purchase', { value: order.total, currency: 'GBP' }, { eventID: eve
         </details>
         <details class="faq-item card-glow">
           <summary><span>How do you prevent duplicate conversions between Browser Pixel and Server CAPI?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">I generate a unique, synchronized <code>event_id</code> parameter on every conversion event and pass it identically through both the browser Meta Pixel and the server-side CAPI payload. Meta Events Manager then deduplicates each Lead, AddToCart, and Purchase cleanly.</div>
+          <div class="faq-answer">I generate a unique, <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">synchronized <code>event_id</code> parameter</a> on every conversion event and pass it identically through both the browser Meta Pixel and the server-side CAPI payload. Meta Events Manager then deduplicates each Lead, AddToCart, and Purchase cleanly.</div>
         </details>
         <details class="faq-item card-glow">
           <summary><span>How do you achieve an Event Match Quality (EMQ) score of 8.5 or higher?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">I capture and SHA-256 hash high-priority customer match keys including email, phone, external_id, first and last name, fbp, fbc, client_ip_address, and client_user_agent before sending server events to Meta while staying privacy compliant.</div>
+          <div class="faq-answer">I capture and <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">SHA-256 hash high-priority customer match keys</a> including email, phone, external_id, first and last name, fbp, fbc, client_ip_address, and client_user_agent before sending server events to Meta while staying privacy compliant.</div>
         </details>
         <details class="faq-item card-glow">
           <summary><span>Do you also configure Google Ads Enhanced Conversions and GA4?</span><span class="faq-plus">+</span></summary>
@@ -880,7 +880,7 @@ fbq('track', 'Purchase', { value: order.total, currency: 'GBP' }, { eventID: eve
         </details>
         <details class="faq-item card-glow">
           <summary><span>Can you fix Shopify Purchase tracking after the Additional Scripts shutdown?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Yes. Since Shopify retired legacy checkout scripts, I migrate your Meta Pixel and GA4 tracking to Shopify Customer Events using sandboxed Custom Web Pixels, paired with server-side CAPI so every <code>checkout_completed</code> order tracks accurately.</div>
+          <div class="faq-answer">Yes. Since Shopify retired legacy checkout scripts, I migrate your Meta Pixel and GA4 tracking to Shopify Customer Events using <a class="inline-link" href="/guides/shopify-web-pixels-manager-sandbox/">sandboxed Custom Web Pixels</a>, paired with server-side CAPI so every <code>checkout_completed</code> order tracks accurately.</div>
         </details>
         <details class="faq-item card-glow">
           <summary><span>Can you debug custom React, Next.js, or GoHighLevel funnels?</span><span class="faq-plus">+</span></summary>
@@ -910,13 +910,21 @@ fbq('track', 'Purchase', { value: order.total, currency: 'GBP' }, { eventID: eve
       </div>
     </section>
 
-    <!-- Related Services -->
+    <!-- Related Services & Technical Guides -->
     <section aria-labelledby="related-heading">
       <div class="sec-head">
         <div class="sec-kicker">Related Blueprints</div>
-        <h2 id="related-heading">Explore Related <em class="serif-cyan">Services</em></h2>
+        <h2 id="related-heading">Explore Related <em class="serif-cyan">Guides &amp; Services</em></h2>
       </div>
       <div class="grid-2">
+        <a class="card card-glow" href="/guides/shopify-web-pixels-manager-sandbox/">
+          <h3>Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL →</h3>
+          <p>Resolve /wpm@ Search Console warnings, stop GA4 sandbox URL leaks, and deploy Custom Web Pixel CAPI code.</p>
+        </a>
+        <a class="card card-glow" href="/guides/meta-capi-event-match-quality-deduplication/">
+          <h3>Meta CAPI Event Match Quality, event_id &amp; Deduplication →</h3>
+          <p>Hit EMQ 8.5+ with idempotent SHA-256 guards, Shopify event_id parity, and 2026 Dataset Quality API fixes.</p>
+        </a>
         <a class="card card-glow" href="/services/meta-ads-management/">
           <h3>Meta Ads (FB, IG &amp; WhatsApp) →</h3>
           <p>Pair EMQ 8.5+ CAPI tracking with full-funnel Facebook, Instagram Reels &amp; Click-to-WhatsApp campaign management.</p>

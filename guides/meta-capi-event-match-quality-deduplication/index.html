@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030712">
-  <title>Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication</title>
-  <meta name="description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <title>Meta CAPI Event Match Quality, event_id &amp; Deduplication</title>
+  <meta name="description" content="Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.">
   <meta name="author" content="Kamran Ali Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -20,8 +20,8 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kamran Ali Khan">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication">
-  <meta property="og:description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <meta property="og:title" content="Meta CAPI Event Match Quality, event_id &amp; Deduplication">
+  <meta property="og:description" content="Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.">
   <meta property="og:url" content="https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/">
   <meta property="og:image" content="https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,8 +31,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication">
-  <meta name="twitter:description" content="Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.">
+  <meta name="twitter:title" content="Meta CAPI Event Match Quality, event_id &amp; Deduplication">
+  <meta name="twitter:description" content="Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.">
   <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg">
   <meta name="twitter:image:alt" content="Meta CAPI Event Match Quality 8.5+ and Shopify event_id deduplication pipeline showing browser pixel, Customer Events, SHA-256 guard, and Meta 48-hour dedup engine">
 
@@ -65,8 +65,8 @@
       {
         "@type": "Article",
         "@id": "https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/#article",
-        "headline": "Meta CAPI Event Match Quality: Reach EMQ 8.5+ With Clean event_id Deduplication",
-        "description": "Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.",
+        "headline": "Meta CAPI Event Match Quality, event_id & Deduplication",
+        "description": "Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.",
         "image": [
           "https://kamranali1010.github.io/assets/og-meta-capi-emq-dedup-1200x630.jpg"
         ],
@@ -75,7 +75,7 @@
         "author": { "@id": "https://kamranali1010.github.io/#person" },
         "publisher": { "@id": "https://kamranali1010.github.io/#person" },
         "datePublished": "2026-12-26T15:50:00+05:30",
-        "dateModified": "2026-12-26T15:50:00+05:30",
+        "dateModified": "2026-12-31T11:45:00+05:30",
         "inLanguage": "en"
       },
       {
@@ -345,14 +345,14 @@
       <span class="badge">Meta Conversions API &amp; Shopify Attribution</span>
       <h1>Meta CAPI <em class="serif-cyan">Event Match Quality</em>: Reach EMQ 8.5+ With Clean event_id Deduplication</h1>
       <p class="lead">
-        Meta CAPI Event Match Quality scores how reliably your server events match real Facebook and Instagram accounts. Meta states that only matched events feed ads attribution and delivery optimization, so unmatched purchases leave your campaigns blind.
+        <strong>Meta Conversions API (CAPI) Event Match Quality</strong> scores how reliably your server events match real Facebook and Instagram accounts, while <strong><code>event_id</code> deduplication</strong> prevents double-counted purchases between your browser Meta Pixel and server endpoint. Meta states that only matched events feed ads attribution and delivery optimization.
       </p>
       <div class="direct-answer">
         <strong>Direct Answer:</strong> Aim for <strong>EMQ 8.5 to 9.3 on Shopify Purchase</strong> events while keeping your browser Meta Pixel and server Conversions API deduplicated on the exact same <code>event_name</code> and deterministic <code>event_id</code> inside a 48-hour window. Normalize emails and global phone numbers (country code, digits only, no leading trunk zero) before SHA-256 hashing, run a double-hash guard, and keep <code>fbp</code>, <code>fbc</code>, <code>client_ip_address</code>, and <code>client_user_agent</code> unhashed. Audit all six September 2026 Dataset Quality API diagnostic flags after any Shopify or consent banner change.
       </div>
       <div class="meta-row">
         <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
-        <span>Updated Dec 26, 2026</span>
+        <span>Updated Dec 31, 2026</span>
         <span><a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI, Stape sGTM &amp; GA4 Service →</a></span>
         <span><a class="inline-link" href="/guides/shopify-web-pixels-manager-sandbox/">Web Pixels Sandbox Guide →</a></span>
       </div>
@@ -788,6 +788,41 @@ analytics.subscribe("checkout_completed", async (event) =&gt; {
       <p>
         Using the order ID keeps duplicate sales out if a buyer refreshes the Thank You page. It also blocks retries from backend webhooks inside 48 hours. Never generate separate <code>Math.random()</code> IDs on browser and server.
       </p>
+
+      <h3>Events Manager Deduplication &amp; EMQ Diagnostic Matrix</h3>
+      <div class="table-wrap card-glow">
+        <table aria-label="Meta Events Manager deduplication and Event Match Quality diagnostic fixes">
+          <thead>
+            <tr>
+              <th>Events Manager Alert / Symptom</th>
+              <th>Exact Root Cause</th>
+              <th>Production Code Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Duplicate Purchase Counted</strong></td>
+              <td>Browser <code>eventID</code> and server <code>event_id</code> generate different UUIDs or mismatched <code>event_name</code> casing</td>
+              <td>Derive one deterministic key (<code>purchase_${orderId}</code>) and pass exact <code>"Purchase"</code> on both channels</td>
+            </tr>
+            <tr>
+              <td><strong>Same Event ID Across Many Events</strong></td>
+              <td>Hardcoded string, empty string, or <code>undefined</code> stringified as <code>"purchase_undefined"</code></td>
+              <td>Fall back to <code>checkout.token</code> or <code>crypto.randomUUID()</code> when <code>checkout.order.id</code> is absent</td>
+            </tr>
+            <tr>
+              <td><strong>Server Event Missing Dedup Key</strong></td>
+              <td>GTM Server Container maps <code>event_id</code> inside <code>custom_data</code> instead of top-level event object</td>
+              <td>Map <code>event_id</code> at the root of the CAPI event payload alongside <code>event_name</code> and <code>event_time</code></td>
+            </tr>
+            <tr>
+              <td><strong>Purchase EMQ Stuck Below 6.0</strong></td>
+              <td>Hashed <code>fbp</code>/<code>fbc</code>, double-hashed <code>em</code>, trunk <code>0</code> left in <code>ph</code>, or proxy IP sent</td>
+              <td>Keep <code>fbp</code>/<code>fbc</code>/IP/UA plaintext, run the 64-hex SHA-256 guard, and extract real client IPv6/IPv4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="dataset-quality-api" class="prose" aria-labelledby="dqa-heading">

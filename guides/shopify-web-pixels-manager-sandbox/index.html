@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030712">
-  <title>Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix</title>
-  <meta name="description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <title>Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL</title>
+  <meta name="description" content="Fix Shopify Web Pixels Manager Sandbox /wpm@ alerts in Search Console, stop GA4 sandbox URL leaks, and ship Custom Web Pixel Meta CAPI code via Stape sGTM.">
   <meta name="author" content="Kamran Ali Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -20,8 +20,8 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kamran Ali Khan">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix">
-  <meta property="og:description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <meta property="og:title" content="Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL">
+  <meta property="og:description" content="Fix Shopify Web Pixels Manager Sandbox /wpm@ alerts in Search Console, stop GA4 sandbox URL leaks, and ship Custom Web Pixel Meta CAPI code via Stape sGTM.">
   <meta property="og:url" content="https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/">
   <meta property="og:image" content="https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,8 +31,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix">
-  <meta name="twitter:description" content="Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.">
+  <meta name="twitter:title" content="Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL">
+  <meta name="twitter:description" content="Fix Shopify Web Pixels Manager Sandbox /wpm@ alerts in Search Console, stop GA4 sandbox URL leaks, and ship Custom Web Pixel Meta CAPI code via Stape sGTM.">
   <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg">
   <meta name="twitter:image:alt" content="Shopify Web Pixels Manager Sandbox architecture diagram showing Search Console, GA4, and Meta CAPI with Stape sGTM">
 
@@ -65,8 +65,8 @@
       {
         "@type": "Article",
         "@id": "https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/#article",
-        "headline": "Shopify Web Pixels Manager Sandbox: Fix Search Console, GA4 and Meta CAPI Issues",
-        "description": "Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.",
+        "headline": "Shopify Web Pixels Manager Sandbox: Fix /wpm@ & GA4 URL",
+        "description": "Fix Shopify Web Pixels Manager Sandbox /wpm@ alerts in Search Console, stop GA4 sandbox URL leaks, and ship Custom Web Pixel Meta CAPI code via Stape sGTM.",
         "image": [
           "https://kamranali1010.github.io/assets/og-shopify-web-pixels-sandbox-1200x630.jpg"
         ],
@@ -75,7 +75,7 @@
         "author": { "@id": "https://kamranali1010.github.io/#person" },
         "publisher": { "@id": "https://kamranali1010.github.io/#person" },
         "datePublished": "2026-12-26T12:30:00+05:30",
-        "dateModified": "2026-12-26T12:30:00+05:30",
+        "dateModified": "2026-12-31T11:45:00+05:30",
         "inLanguage": "en"
       },
       {
@@ -126,6 +126,11 @@
             "@type": "Question",
             "name": "Are Shopify Custom Web Pixels affected by January 2026 App Pixel throttling?",
             "acceptedAnswer": { "@type": "Answer", "text": "No. Shopify's January 2026 switch to Optimized data sharing throttles official App Pixels when platform attribution signals drop over days or weeks. Custom Web Pixels running in Settings > Customer events and forwarding consented payloads to a first-party Server-Side GTM endpoint are not throttled." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does web-pixel-shopify-custom-pixel@0220/sandbox/ appear in GA4 or DevTools logs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Paths containing web-pixel-shopify-custom-pixel@0220/sandbox/modern/ (or your custom pixel ID and version number) identify the isolated lax iframe generated by Shopify Customer Events. Any GTM or fbq() tag reading window.location.href inside that iframe records the sandbox path instead of the real storefront URL until you pass event.context.document.location.href explicitly." }
           }
         ]
       }
@@ -348,7 +353,7 @@
       <div class="meta-row">
         <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
         <span>•</span>
-        <span>Updated Dec 26, 2026</span>
+        <span>Updated Dec 31, 2026</span>
         <span>•</span>
         <span><a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI, Stape sGTM &amp; GA4 Service →</a></span>
         <span>•</span>
@@ -367,8 +372,8 @@
       </p>
       <p>Older builds used paths shaped like:</p>
       <pre class="code-block"><code>https://yourstore.com/web-pixels-manager@0.0.186/sandbox/products/product-slug</code></pre>
-      <p>Newer builds switched to versioned hash paths shaped like:</p>
-      <pre class="code-block"><code>https://yourstore.com/wpm@f69b9fb6w3396cff1pe45e79a7m2cbe3366/sandbox/modern/checkouts/cn/...</code></pre>
+      <p>Newer builds switched to versioned hash and custom-pixel runtime paths shaped like:</p>
+      <pre class="code-block"><code>https://yourstore.com/wpm@f69b9fb6w3396cff1pe45e79a7m2cbe3366/custom/web-pixel-shopify-custom-pixel@0220/sandbox/modern/checkouts/cn/...</code></pre>
       <p>
         Because early versions allowed Googlebot to execute the script that mounted those iframes, crawlers discovered and indexed thin HTML frames across thousands of Shopify stores. Every pixel version bump created a new hash, multiplying the number of discovered URLs inside Google Search Console.
       </p>
@@ -512,7 +517,7 @@
       <div class="sec-kicker">03 / Clean Attribution URLs</div>
       <h2 id="ga4-heading">Fix /wpm@ Sandbox URLs Polluting GA4 Landing Pages and Meta Events</h2>
       <p>
-        If your GA4 <code>Landing page</code> report or Meta Events Manager shows paths like <code>/wpm@.../custom/web-pixel-41812133@131/sandbox/modern/checkouts/cn/...</code>, your tracking tag is reading the iframe's own <code>window.location.href</code>.
+        If your GA4 <code>Landing page</code> report, Chrome DevTools console, or Meta Events Manager shows paths like <code>/wpm@.../custom/web-pixel-shopify-custom-pixel@0220/sandbox/modern/...</code> or <code>/wpm@.../custom/web-pixel-41812133@131/sandbox/modern/checkouts/cn/...</code>, your tracking tag is reading the iframe's own <code>window.location.href</code>.
       </p>
       <p>This breaks two systems at once:</p>
       <ul>
@@ -676,7 +681,7 @@ customerPrivacy.subscribe("visitorConsentCollected", (event) =&gt; {
         Standard Web GTM Preview Mode lies on Shopify. Because GTM preview injects your container outside the Custom Pixel iframe on storefront pages, tags often fire cleanly in preview and fail silently on live checkout. Run all three checks before calling any setup finished:
       </p>
       <ol>
-        <li><strong>Verify Shopify's native event bus first:</strong> Open <code>Shopify Admin &gt; Settings &gt; Customer events</code>, click your Custom Pixel, confirm status is <strong>Connected</strong>, and launch the built-in <strong>Test</strong> helper on your storefront. Trigger <code>page_viewed</code>, <code>product_added_to_cart</code>, and <code>checkout_started</code>, and verify every event shows a green <strong>Subscribed</strong> badge.</li>
+        <li><strong>Verify Shopify's native event bus first:</strong> Open <code>Shopify Admin &gt; Settings &gt; Customer events</code>, click your Custom Pixel, confirm status is <strong>Connected</strong>, and launch the built-in <strong>Test</strong> helper (Shopify Pixel Helper) on your storefront. Enable <strong>Preserve log</strong> in Chrome DevTools Console so checkout redirects do not wipe your event trace, then trigger <code>page_viewed</code>, <code>product_added_to_cart</code>, and <code>checkout_started</code> and verify every event shows a green <strong>Subscribed</strong> badge.</li>
         <li><strong>Inspect sandboxed Data Layer URLs and items:</strong> Run a checkout flow with the <strong>Stape GTM Helper</strong> Chrome extension (enable the <strong>Shopify Sandbox dataLayer</strong> toggle, which defaults to off) or inspect network calls in Chrome DevTools filtered by your sGTM subdomain. Confirm <code>page_location</code> and <code>event_source_url</code> contain zero <code>/wpm@</code> paths and that the <code>items</code> array is populated on <code>purchase</code>.</li>
         <li><strong>Audit production Server GTM and Meta deduplication:</strong> Complete one real test order in a clean Incognito window (outside Web GTM preview) with <strong>sGTM Preview Header</strong> active. Verify that <code>x-ga-gcs</code> changes dynamically from <code>G100</code> to <code>G111</code> when cookies are accepted, <code>x-ga-cid</code> (GA4 Client ID) stays identical between storefront and checkout, and Meta Events Manager <strong>Test Events</strong> shows <code>Browser</code> + <code>Server</code> paired as <strong>Deduplicated</strong> on the exact same <code>event_id</code> with Event Match Quality at <strong>8.5+</strong>.</li>
       </ol>
@@ -705,6 +710,10 @@ customerPrivacy.subscribe("visitorConsentCollected", (event) =&gt; {
         <details class="faq-item card-glow">
           <summary><h3>Are Shopify Custom Web Pixels affected by January 2026 App Pixel throttling?</h3><span class="faq-plus">+</span></summary>
           <div class="faq-answer">No. Shopify's January 2026 switch to <code>Optimized</code> data sharing throttles official App Pixels when platform attribution signals drop over days or weeks. Custom Web Pixels running in <code>Settings &gt; Customer events</code> and forwarding consented payloads to a first-party Server-Side GTM endpoint are not throttled.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Why does web-pixel-shopify-custom-pixel@0220/sandbox/ appear in GA4 or DevTools logs?</h3><span class="faq-plus">+</span></summary>
+          <div class="faq-answer">Paths containing <code>web-pixel-shopify-custom-pixel@0220/sandbox/modern/</code> (or your custom pixel ID and version number) identify the isolated lax iframe generated by Shopify Customer Events. Any GTM or <code>fbq()</code> tag reading <code>window.location.href</code> inside that iframe records the sandbox path instead of the real storefront URL until you pass <code>event.context.document.location.href</code> explicitly.</div>
         </details>
       </div>
     </section>

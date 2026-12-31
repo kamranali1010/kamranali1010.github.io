@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2026-12-26T16:30:00+05:30</updated>
+  <updated>2026-12-31T11:45:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -63,7 +63,7 @@
     <link href="https://kamranali1010.github.io/services/shopify-developer/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/shopify-developer/</id>
     <published>2026-12-26T16:30:00+05:30</published>
-    <updated>2026-12-26T16:30:00+05:30</updated>
+    <updated>2026-12-31T11:45:00+05:30</updated>
     <summary>Hire Kamran Ali Khan, Shopify developer for OS 2.0 themes, Checkout Extensibility, Google Merchant Center feeds, Core Web Vitals, and EMQ 8.5+ CAPI builds.</summary>
   </entry>
   <entry>
@@ -99,28 +99,28 @@
     <summary>Fix a Google Business Profile suspended UK listing fast. Align Companies House, HMRC and site schema, upload the right UK proof, and pass your 2026 appeal.</summary>
   </entry>
   <entry>
-    <title>Shopify CAPI, Web Pixels &amp; Consent Mode v2 | Kamran Ali Khan</title>
+    <title>Shopify CAPI, Customer Events &amp; UK Consent Mode v2</title>
     <link href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/</id>
     <published>2026-12-09T15:00:00+05:30</published>
-    <updated>2026-12-26T14:00:00+05:30</updated>
-    <summary>Fix Shopify Purchase tracking with Customer Events Web Pixels, Stape sGTM Server-Side CAPI (EMQ 8.5+), UUID event_id dedup &amp; UK Consent Mode v2.</summary>
+    <updated>2026-12-31T11:45:00+05:30</updated>
+    <summary>Fix Shopify Purchase tracking after Additional Scripts with Customer Events, Stape sGTM Meta CAPI (EMQ 8.5+), event_id dedup, and UK Consent Mode v2.</summary>
   </entry>
   <entry>
-    <title>Shopify Web Pixels Manager Sandbox: SEO, GA4 &amp; CAPI Fix</title>
+    <title>Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL</title>
     <link href="https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-web-pixels-manager-sandbox/</id>
     <published>2026-12-26T12:30:00+05:30</published>
-    <updated>2026-12-26T14:00:00+05:30</updated>
-    <summary>Fix Shopify Web Pixels Manager Sandbox errors in Search Console, stop GA4 sandbox URL tracking, and debug Custom Web Pixels using Meta CAPI and Stape sGTM.</summary>
+    <updated>2026-12-31T11:45:00+05:30</updated>
+    <summary>Fix Shopify Web Pixels Manager Sandbox /wpm@ alerts in Search Console, stop GA4 sandbox URL leaks, and ship Custom Web Pixel Meta CAPI code via Stape sGTM.</summary>
   </entry>
   <entry>
-    <title>Meta CAPI Event Match Quality: EMQ 8.5+ &amp; Deduplication</title>
+    <title>Meta CAPI Event Match Quality, event_id &amp; Deduplication</title>
     <link href="https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/meta-capi-event-match-quality-deduplication/</id>
     <published>2026-12-26T15:50:00+05:30</published>
-    <updated>2026-12-26T15:50:00+05:30</updated>
-    <summary>Hit Meta CAPI Event Match Quality 8.5+ with zero duplicate sales. Exact SHA-256 rules, Shopify event_id deduplication code, and 2026 Meta diagnostic fixes.</summary>
+    <updated>2026-12-31T11:45:00+05:30</updated>
+    <summary>Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.</summary>
   </entry>
   <entry>
     <title>React Native 60 FPS &amp; TypeScript Debugging Guide (2026)</title>

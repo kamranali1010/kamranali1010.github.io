@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0f17">
-  <title>Shopify CAPI, Web Pixels &amp; Consent Mode v2 — Kamran Ali Khan</title>
-  <meta name="description" content="Fix Shopify Purchase tracking after Additional Scripts with Customer Events Web Pixels, Stape sGTM CAPI (EMQ 8.5+), event_id dedup &amp; UK Consent Mode v2.">
+  <title>Shopify CAPI, Customer Events &amp; UK Consent Mode v2</title>
+  <meta name="description" content="Fix Shopify Purchase tracking after Additional Scripts with Customer Events, Stape sGTM Meta CAPI (EMQ 8.5+), event_id dedup, and UK Consent Mode v2.">
   <meta name="author" content="Kamran Ali Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -13,26 +13,26 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan — Engineering &amp; SEO Feed" href="https://kamranali1010.github.io/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan Engineering &amp; SEO Feed" href="https://kamranali1010.github.io/feed.xml">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kamran Ali Khan">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="Shopify CAPI, Web Pixels &amp; Consent Mode v2 Guide | Kamran Ali">
-  <meta property="og:description" content="Migrate Shopify Purchase tracking to Customer Events Web Pixels, Stape sGTM first-party CNAME, event_id deduplication, and UK GDPR Consent Mode v2.">
+  <meta property="og:title" content="Shopify CAPI, Customer Events &amp; UK Consent Mode v2">
+  <meta property="og:description" content="Migrate Shopify Purchase tracking to Customer Events, Stape sGTM first-party CNAME, event_id deduplication, and UK GDPR Consent Mode v2.">
   <meta property="og:url" content="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/">
   <meta property="og:image" content="https://kamranali1010.github.io/assets/og-meta-capi-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Shopify CAPI, Web Pixels and Consent Mode v2 Guide">
+  <meta property="og:image:alt" content="Shopify CAPI, Customer Events and UK Consent Mode v2 Guide">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shopify CAPI, Web Pixels &amp; Consent Mode v2 Guide | Kamran Ali">
-  <meta name="twitter:description" content="Step-by-step technical guide to Shopify Customer Events Web Pixels, Stape sGTM Meta CAPI (EMQ 8.5+), and UK Consent Mode v2.">
+  <meta name="twitter:title" content="Shopify CAPI, Customer Events &amp; UK Consent Mode v2">
+  <meta name="twitter:description" content="Step-by-step technical guide to Shopify Customer Events, Stape sGTM Meta CAPI (EMQ 8.5+), and UK Consent Mode v2.">
   <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-meta-capi-1200x630.jpg">
   <meta name="twitter:image:alt" content="Shopify CAPI, Web Pixels and Consent Mode v2 Guide">
 
@@ -59,7 +59,7 @@
         "author": { "@id": "https://kamranali1010.github.io/#person" },
         "publisher": { "@id": "https://kamranali1010.github.io/#person" },
         "datePublished": "2026-12-09T15:00:00+05:30",
-        "dateModified": "2026-12-25T15:00:00+05:30",
+        "dateModified": "2026-12-31T11:45:00+05:30",
         "inLanguage": "en-GB"
       },
       {
@@ -279,9 +279,9 @@
     <section class="block">
       <h2 class="section-title">1. Why Legacy Shopify Checkout Tracking Breaks</h2>
       <div class="card">
-        <h3>Additional Scripts Shutdown &amp; Sandboxed Web Pixels</h3>
+        <h3>Additional Scripts Shutdown &amp; Customer Events Migration</h3>
         <p>Shopify Checkout Extensibility blocks inline scripts on order status pages. Any Meta Pixel or GA4 tag left inside legacy Additional Scripts stops firing <code>Purchase</code> and <code>purchase</code> events silently.</p>
-        <p>The clean fix is subscribing to <code>checkout_completed</code>, <code>checkout_started</code>, and <code>product_added_to_cart</code> inside a sandboxed <strong>Shopify Customer Events Custom Web Pixel</strong> and forwarding structured payloads to your GTM container.</p>
+        <p>The clean fix is subscribing to <code>checkout_completed</code>, <code>checkout_started</code>, and <code>product_added_to_cart</code> inside the <a class="inline-link" href="/guides/shopify-web-pixels-manager-sandbox/">Shopify Web Pixels Manager Sandbox</a> via Customer Events and forwarding structured payloads to your GTM container.</p>
       </div>
     </section>
 
@@ -293,7 +293,7 @@
       </div>
       <div class="card">
         <h3>Deterministic <code>event_id</code> Deduplication &amp; EMQ 8.5+</h3>
-        <p>Every <code>checkout_completed</code> event generates a shared <code>event_id</code> (such as <code>order_id</code> + event suffix) passed identically through both the browser Pixel and server CAPI tag. Sending SHA-256 hashed <code>email</code>, <code>phone</code>, <code>external_id</code>, <code>fbp</code>, and <code>fbc</code> lifts Event Match Quality to <strong>8.5+</strong> without duplicate conversions.</p>
+        <p>Every <code>checkout_completed</code> event generates a shared <code>event_id</code> (such as <code>order_id</code> + event suffix) passed identically through both the browser Pixel and server CAPI tag. Following clean <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI Event Match Quality and event_id deduplication</a> rules with SHA-256 hashed <code>email</code>, <code>phone</code>, <code>external_id</code>, and plaintext <code>fbp</code> / <code>fbc</code> lifts EMQ to <strong>8.5+</strong> without duplicate conversions.</p>
       </div>
     </section>
 
@@ -327,11 +327,11 @@
       <h2 class="section-title">Need Hands-On Implementation?</h2>
       <div class="grid-2">
         <a class="card" href="/guides/shopify-web-pixels-manager-sandbox/">
-          <h3>Shopify Web Pixels Manager Sandbox Fix &rarr;</h3>
-          <p>Resolve /wpm@ Search Console warnings, stop GA4 sandbox URL pollution, and debug Custom Web Pixels.</p>
+          <h3>Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL &rarr;</h3>
+          <p>Resolve /wpm@ Search Console warnings, stop GA4 sandbox URL leaks, and debug Custom Web Pixels.</p>
         </a>
         <a class="card" href="/guides/meta-capi-event-match-quality-deduplication/">
-          <h3>Meta CAPI Event Match Quality &amp; Deduplication &rarr;</h3>
+          <h3>Meta CAPI Event Match Quality, event_id &amp; Deduplication &rarr;</h3>
           <p>Hit EMQ 8.5+ with SHA-256 double-hash guards, Shopify event_id parity, and 2026 Dataset Quality API fixes.</p>
         </a>
         <a class="card" href="/services/meta-capi-google-ads/">
