@@ -28,6 +28,7 @@
     if (!el || typeof el.closest !== 'function') return 'content_body';
     if (el.closest('.navbar, .site-header, nav[aria-label="Primary navigation"]')) return 'navbar';
     if (el.closest('.price-card')) return 'pricing_card';
+    if (el.closest('.mid-cta')) return 'mid_cta';
     if (el.closest('.cta-banner, .cta-box')) return 'cta_banner';
     if (el.closest('header.hero, section.hero, .hero')) return 'hero';
     if (el.closest('#flagshipGrid')) return 'flagship_grid';

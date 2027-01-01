@@ -685,7 +685,7 @@ it('cancels stale async state updates on rapid screen transitions', async () =&g
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-      document.getElementById('scrollBar').style.width = pct.toFixed(1) + '%';
+      const sb = document.getElementById('scrollBar'); if (sb) sb.style.width = pct.toFixed(1) + '%';
     }, { passive: true });
   </script>
 </body>

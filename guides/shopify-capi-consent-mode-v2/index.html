@@ -434,7 +434,7 @@
         You must map Shopify's four boolean privacy flags to Google's four Consent Mode v2 storage signals and Meta's browser and server gates. Use the exact mapping table below across both your storefront GTM container and your sandboxed Customer Events pixel.
       </p>
       <div class="table-wrap card-glow">
-        <table>
+        <table aria-label="Google Consent Mode v2 parameters mapped to Shopify Customer Privacy API">
           <thead>
             <tr>
               <th>Shopify Customer Privacy Flag</th>
@@ -633,7 +633,7 @@ analytics.subscribe('checkout_completed', (event) => {
       </p>
       <h3>Common Consent Mode v2 Debugging Errors</h3>
       <div class="table-wrap card-glow">
-        <table>
+        <table aria-label="End-to-end verification checklist for Shopify Consent Mode v2 and Stape sGTM">
           <thead>
             <tr>
               <th>Observed Symptom</th>
@@ -738,7 +738,7 @@ analytics.subscribe('checkout_completed', (event) => {
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-      document.getElementById('scrollBar').style.width = pct.toFixed(1) + '%';
+      const sb = document.getElementById('scrollBar'); if (sb) sb.style.width = pct.toFixed(1) + '%';
     }, { passive: true });
   </script>
 </body>
