@@ -5,13 +5,13 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2026-12-31T14:05:00+05:30</updated>
+  <updated>2027-01-01T10:45:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
   </author>
   <entry>
-    <title>Kamran Ali Khan | React Native, Local SEO &amp; Meta CAPI</title>
+    <title>Kamran Ali Khan: React Native, Local SEO &amp; Meta CAPI</title>
     <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/</id>
     <published>2026-12-03T15:30:00+05:30</published>
@@ -43,7 +43,7 @@
     <summary>Explore Kamran Ali Khan engineering &amp; SEO guides covering UK GBP optimisation, GBP suspension appeals, Shopify Web Pixels sandbox, Meta CAPI &amp; 60 FPS apps.</summary>
   </entry>
   <entry>
-    <title>UK Local SEO, Website SEO &amp; GBP Specialist | Kamran Ali Khan</title>
+    <title>UK Local SEO, Website SEO &amp; GBP Top-3 Maps Specialist</title>
     <link href="https://kamranali1010.github.io/services/local-seo-uk/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/services/local-seo-uk/</id>
     <published>2026-12-06T11:35:00+05:30</published>
@@ -99,7 +99,7 @@
     <summary>How Technical HTML SEO and Google Business Profile alignment drove 27,000+ clicks and 400,000+ UK impressions in 90 days for Decorum Birmingham.</summary>
   </entry>
   <entry>
-    <title>Minicab.com Croydon SEO Case Study: #1 Maps | Kamran Ali Khan</title>
+    <title>Minicab.com Croydon SEO Case Study: #1 Maps &amp; +40%</title>
     <link href="https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/</id>
     <published>2026-12-16T16:15:00+05:30</published>
@@ -123,12 +123,12 @@
     <summary>Fix a Google Business Profile suspended UK listing via the Appeals Tool. Align Companies House, HMRC, Rates and site schema, upload proof, and pass review.</summary>
   </entry>
   <entry>
-    <title>Shopify CAPI, Customer Events &amp; UK Consent Mode v2</title>
+    <title>Shopify Consent Mode v2, Meta CAPI &amp; UK GDPR Setup 2027</title>
     <link href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/</id>
     <published>2026-12-09T15:00:00+05:30</published>
-    <updated>2026-12-31T12:35:00+05:30</updated>
-    <summary>Fix Shopify Purchase tracking after Additional Scripts with Customer Events, Stape sGTM Meta CAPI (EMQ 8.5+), event_id dedup, and UK Consent Mode v2.</summary>
+    <updated>2027-01-01T10:45:00+05:30</updated>
+    <summary>Configure Shopify Consent Mode v2 using Customer Privacy API, visitorConsentCollected Web Pixels, Stape sGTM gcs=G111 checks, and UK GDPR Meta CAPI gating.</summary>
   </entry>
   <entry>
     <title>Shopify Web Pixels Manager Sandbox: Fix /wpm@ &amp; GA4 URL</title>
