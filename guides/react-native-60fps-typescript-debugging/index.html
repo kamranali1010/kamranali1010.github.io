@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030712">
-  <title>React Native 60 FPS &amp; TypeScript Guide — Kamran Ali Khan</title>
-  <meta name="description" content="2026 React Native 60 FPS &amp; strict TypeScript debugging checklist: New Architecture (Fabric, JSI, Hermes), FlashList, Reanimated worklets &amp; Jest tests.">
+  <title>React Native 60 FPS &amp; Strict TypeScript Debugging Guide</title>
+  <meta name="description" content="Hit locked 60 FPS in React Native for 2027 with Fabric, Hermes V1, FlashList, Reanimated worklets, Strict TypeScript API &amp; AbortController Jest unit tests.">
   <meta name="author" content="Kamran Ali Khan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -13,26 +13,28 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan — Engineering &amp; SEO Feed" href="https://kamranali1010.github.io/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan Engineering and SEO Feed" href="https://kamranali1010.github.io/feed.xml">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kamran Ali Khan">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="React Native 60 FPS Performance &amp; TypeScript Debugging Guide (2026)">
-  <meta property="og:description" content="Skip outdated bridge hacks. Fix dropped frames, Fabric/Hermes regressions, and TypeScript race conditions with 16.6ms frame-budget diagnostics and Jest regression tests.">
+  <meta property="og:title" content="React Native 60 FPS &amp; Strict TypeScript Debugging Guide">
+  <meta property="og:description" content="Hit locked 60 FPS in React Native for 2027 with Fabric, Hermes V1, FlashList, Reanimated worklets, Strict TypeScript API &amp; AbortController Jest unit tests.">
   <meta property="og:url" content="https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/">
-  <meta property="og:image" content="https://kamranali1010.github.io/assets/og-home-1200x630.jpg">
+  <meta property="og:image" content="https://kamranali1010.github.io/assets/og-react-native-60fps-ts-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="React Native 60 FPS Performance and TypeScript Debugging Guide by Kamran Ali Khan">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="React Native 60 FPS and Strict TypeScript Debugging 2027 pipeline diagram showing 16.6ms budget, Fabric JSI, FlashList worklets, and Jest CI">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="React Native 60 FPS Performance &amp; TypeScript Debugging Guide (2026)">
-  <meta name="twitter:description" content="Modern React Native 60 FPS optimization (New Architecture, FlashList, Reanimated, Hermes) &amp; strict TypeScript upstream debugging checklist.">
-  <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-home-1200x630.jpg">
+  <meta name="twitter:title" content="React Native 60 FPS &amp; Strict TypeScript Debugging Guide">
+  <meta name="twitter:description" content="Hit locked 60 FPS in React Native for 2027 with Fabric, Hermes V1, FlashList, Reanimated worklets, Strict TypeScript API &amp; AbortController Jest unit tests.">
+  <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-react-native-60fps-ts-1200x630.jpg">
+  <meta name="twitter:image:alt" content="React Native 60 FPS and Strict TypeScript Debugging 2027 pipeline diagram showing 16.6ms budget, Fabric JSI, FlashList worklets, and Jest CI">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,15 +66,17 @@
       {
         "@type": "Article",
         "@id": "https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/#article",
-        "headline": "React Native 60 FPS Performance & Strict TypeScript Debugging Checklist (2026)",
-        "description": "Modern 2026 React Native 60 FPS performance and strict TypeScript debugging checklist covering New Architecture (Fabric, JSI, Hermes), FlashList cell recycling, Reanimated worklets, MMKV, and fails-on-main Jest regression tests.",
-        "image": ["https://kamranali1010.github.io/assets/og-home-1200x630.jpg"],
+        "headline": "React Native 60 FPS & Strict TypeScript Debugging Guide",
+        "description": "Hit locked 60 FPS in React Native for 2027 with Fabric, Hermes V1, FlashList, Reanimated worklets, Strict TypeScript API & AbortController Jest unit tests.",
+        "image": [
+          "https://kamranali1010.github.io/assets/og-react-native-60fps-ts-1200x630.jpg"
+        ],
         "isPartOf": { "@id": "https://kamranali1010.github.io/#website" },
         "mainEntityOfPage": "https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/",
         "author": { "@id": "https://kamranali1010.github.io/#person" },
         "publisher": { "@id": "https://kamranali1010.github.io/#person" },
         "datePublished": "2026-12-15T11:05:00+05:30",
-        "dateModified": "2026-12-25T15:00:00+05:30",
+        "dateModified": "2027-01-01T11:00:00+05:30",
         "inLanguage": "en"
       },
       {
@@ -81,7 +85,7 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kamranali1010.github.io/" },
           { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kamranali1010.github.io/guides/" },
-          { "@type": "ListItem", "position": 3, "name": "60 FPS & TypeScript Debugging Guide", "item": "https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/" }
+          { "@type": "ListItem", "position": 3, "name": "React Native 60 FPS & TypeScript Guide", "item": "https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/" }
         ]
       },
       {
@@ -102,32 +106,32 @@
           {
             "@type": "Question",
             "name": "Why does a React Native FlatList still drop below 60 FPS on modern phones?",
-            "acceptedAnswer": { "@type": "Answer", "text": "FlatList unmounts and remounts off-screen rows, allocates new objects via inline closures, and blocks the 16.6ms JS frame budget. Switching to FlashList cell recycling, memoizing row components with React.memo, and keeping Reanimated animations on the UI thread eliminates scroll jank." }
+            "acceptedAnswer": { "@type": "Answer", "text": "FlatList unmounts and remounts off-screen rows, creates inline closures on render, and exceeds the 16.6ms JS frame budget. Switching to FlashList cell recycling with React.memo row components and GPU-only Reanimated worklets stops scroll jank." }
           },
           {
             "@type": "Question",
-            "name": "What React Native performance advice is outdated in 2026?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Relying on legacy JSON Bridge tuning, InteractionManager.runAfterInteractions, AsyncStorage on hot render paths, ListView patterns, or setTimeout/key remount workarounds is outdated. Modern React Native apps use New Architecture (Fabric, JSI, TurboModules), Hermes bytecode, MMKV, and Reanimated worklets." }
+            "name": "What React Native performance advice is outdated in 2027?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Legacy JSON Bridge tuning, Flipper proxy setups, InteractionManager delays, AsyncStorage on hot render paths, and setTimeout or key remount hacks are outdated. Modern teams rely on Fabric, JSI, Hermes V1, MMKV, Reanimated worklets, and built-in React Native DevTools." }
+          },
+          {
+            "@type": "Question",
+            "name": "How can JSI synchronous calls cause frame drops on New Architecture?",
+            "acceptedAnswer": { "@type": "Answer", "text": "JSI allows direct synchronous memory calls between JavaScript and C++ without async bridge serialization. Any heavy parsing, crypto loop, or synchronous native read running on the main JS thread immediately blocks UI commits until you move it to a background worker or worklet." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does React Native's Strict TypeScript API change in tsconfig.json?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Strict TypeScript API generates types directly from source and blocks deep internal imports from react-native subpaths. Import only from the root react-native index and enable strict, noUncheckedIndexedAccess, and bundler moduleResolution in tsconfig.json." }
           },
           {
             "@type": "Question",
             "name": "How do you fix React Native race conditions without setTimeout or key remounts?",
-            "acceptedAnswer": { "@type": "Answer", "text": "setTimeout and forced key remounts destroy keyboard focus and hide async bugs. Instead, pass AbortController signals into async effects, guard navigation state transitions deterministically, and prove the fix with a Jest or Bun test that fails on main and passes on the patch." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Pass AbortController signals into async effects and guard route transitions deterministically instead of using setTimeout or forced key remounts. Prove every upstream patch with a Jest or Bun test that fails on main and passes after the fix." }
           },
           {
             "@type": "Question",
-            "name": "Does Hermes and New Architecture (Fabric) automatically make an app 60 FPS?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Hermes pre-compiles bytecode for faster startup and Fabric removes async bridge serialization, but unmemoized React renders, heavy JSON transforms, or JS-thread animations will still exceed the 16.6ms frame budget until fixed in TypeScript and React." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which TypeScript compiler flags catch React Native runtime crashes early?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Enabling strict: true alongside noUncheckedIndexedAccess, exactOptionalPropertyTypes, and running tsc --noEmit in CI catches undefined array lookups, unsafe navigation params, and stale prop shapes before they crash Hermes in production." }
-          },
-          {
-            "@type": "Question",
-            "name": "When should a team hire an external React Native performance engineer?",
-            "acceptedAnswer": { "@type": "Answer", "text": "When scrolling drops frames on mid-tier Android devices, Expo or New Architecture upgrades break native builds, or recurring UI bugs keep returning after quick patches. Fixed-scope audits ($95) and bug-fix sprints ($350) resolve root causes with Jest proof." }
+            "name": "How should you profile React Native 60 FPS performance without Flipper?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Press j inside Metro CLI to launch built-in React Native DevTools over Chrome DevTools Protocol, inspect JS and UI FPS separately in the Perf Monitor, and run Android Studio CPU Profiler or Flashlight CI benchmarks on mid-tier physical hardware." }
           }
         ]
       }
@@ -139,7 +143,6 @@
     :root {
       --bg: #030712;
       --bg-card: rgba(10, 18, 36, 0.74);
-      --bg-card-hi: rgba(15, 28, 54, 0.90);
       --border: rgba(148, 163, 184, 0.14);
       --border-hi: rgba(148, 163, 184, 0.30);
       --text: #f8fafc;
@@ -160,7 +163,7 @@
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
     body {
       font-family: var(--f-sans); background: var(--bg); color: var(--text);
-      line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     #scrollBar {
       position: fixed; top: 0; left: 0; width: 0%; height: 2px; z-index: 100;
@@ -185,7 +188,7 @@
     .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 20px; margin-top: 14px; }
     .navbar {
       max-width: var(--max); margin: 0 auto; padding: 9px 12px 9px 18px; border-radius: 999px;
-      background: rgba(6, 12, 26, 0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(6, 12, 26, 0.80); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(148, 163, 184, 0.17);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
@@ -214,60 +217,108 @@
       border: 1px solid var(--border); border-radius: 18px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -26px rgba(0, 0, 0, 0.85);
     }
-    .hero { padding: 32px; margin-bottom: 36px; }
+    .hero { padding: 32px; margin-bottom: 28px; }
     .badge {
       display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
       font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.06em;
     }
-    h1 { font-family: var(--f-disp); font-size: clamp(28px, 3.8vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 14px; }
-    .serif-cyan { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 1.1em; color: var(--cyan); }
-    .lead { font-size: 15.5px; color: var(--text-2); max-width: 74ch; margin-bottom: 18px; }
+    h1 { font-family: var(--f-disp); font-size: clamp(27px, 3.6vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .serif-cyan { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--cyan); }
+    .lead { font-size: 15.5px; color: var(--text-2); max-width: 78ch; margin-bottom: 16px; }
+    .direct-answer {
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 3px solid var(--cyan); font-size: 14.5px; color: var(--text-2);
+    }
+    .direct-answer strong { color: var(--text); }
+    .warning-box {
+      padding: 15px 18px; border-radius: 14px; margin: 16px 0 20px;
+      background: rgba(250, 204, 21, 0.07); border: 1px solid rgba(250, 204, 21, 0.28);
+      border-left: 3px solid var(--gold); font-size: 14px; color: var(--text-2);
+    }
+    .warning-box strong { color: #fde047; }
     .meta-row { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
-    section { margin-top: 48px; scroll-margin-top: 86px; }
+    .hero-img-wrap {
+      margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi);
+      background: #030712;
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    section { margin-top: 46px; scroll-margin-top: 86px; }
     .sec-kicker { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
-    h2 { font-family: var(--f-disp); font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .answer-lead { font-size: 14.5px; color: var(--text-2); margin-bottom: 18px; max-width: 76ch; }
-    code { font-family: var(--f-mono); font-size: 12px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px; }
+    h2 { font-family: var(--f-disp); font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h3 { font-family: var(--f-disp); font-size: 18px; font-weight: 700; color: var(--text); margin: 24px 0 10px; }
+    .prose p { font-size: 15px; color: var(--text-2); margin-bottom: 14px; max-width: 78ch; }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 8px; max-width: 76ch; }
+    .prose li strong { color: var(--text); }
+    code { font-family: var(--f-mono); font-size: 12.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px; }
     .inline-link { color: var(--cyan); text-decoration: none; font-weight: 600; }
     .inline-link:hover { text-decoration: underline; }
 
-    .table-wrap { padding: 18px 20px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; text-align: left; }
+    .table-wrap { padding: 18px 20px; overflow-x: auto; margin: 16px 0 22px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; text-align: left; }
     th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
     td { padding: 12px; color: var(--text-2); border-bottom: 1px solid rgba(148, 163, 184, 0.1); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     td strong { color: var(--text); }
 
     .code-block {
-      border-radius: 16px; background: rgba(3, 7, 18, 0.92); border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 16px 18px; overflow-x: auto; margin-top: 14px;
-      font-family: var(--f-mono); font-size: 12px; line-height: 1.6; color: #bae6fd;
+      border-radius: 16px; background: rgba(3, 7, 18, 0.94); border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 16px 18px; overflow-x: auto; margin: 14px 0 20px;
+      font-family: var(--f-mono); font-size: 12px; line-height: 1.62; color: #bae6fd;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .card { padding: 20px; }
-    .card h3 { font-family: var(--f-disp); font-size: 16.5px; margin-bottom: 8px; }
-    .card p { font-size: 13.5px; color: var(--text-2); }
+    .code-block code { background: none; color: inherit; padding: 0; font-size: inherit; }
 
-    .faq-list { display: grid; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .step-card { padding: 20px; }
+    .step-num { font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .step-card h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .step-card p { font-size: 13.8px; color: var(--text-2); margin: 0; }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 14px; }
     .faq-item summary {
       cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
       padding: 18px 20px; font-family: var(--f-disp); font-size: 15.5px; font-weight: 700; color: var(--text);
     }
     .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
     .faq-plus { font-family: var(--f-mono); font-size: 18px; color: var(--cyan); transition: transform 0.2s; flex-shrink: 0; }
     .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--emerald); }
     .faq-answer { padding: 14px 20px 18px; font-size: 14px; color: var(--text-2); border-top: 1px solid rgba(148, 163, 184, 0.1); }
+
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
+    a.rel-card { display: block; text-decoration: none; color: inherit; padding: 20px; transition: border-color 0.2s; }
+    a.rel-card:hover { border-color: var(--cyan); }
+    a.rel-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--cyan); }
+    a.rel-card p { font-size: 13.5px; color: var(--text-2); margin: 0; }
 
     .cta-box {
       padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
       border-left: 3px solid var(--cyan);
     }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
       font-family: var(--f-disp); font-size: 13.5px; font-weight: 700; color: #030712;
       background: linear-gradient(135deg, #7dd3fc, #38bdf8 60%, #0284c7);
       padding: 12px 20px; border-radius: 12px;
+    }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 700; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 11px 18px; border-radius: 12px; transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-whatsapp:hover {
+      background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.72); color: #f8fafc;
+    }
+    .btn-whatsapp svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 600; color: var(--text);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-hi);
+      padding: 11px 18px; border-radius: 12px;
     }
     footer {
       margin-top: 48px; padding: 20px 24px; border-radius: 16px;
@@ -277,7 +328,6 @@
     }
     footer a { color: var(--cyan); text-decoration: none; }
     @media (max-width: 760px) {
-      .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero { padding: 22px 18px; }
     }
@@ -293,10 +343,9 @@
       <a href="/" class="nav-brand"><span class="live-dot" aria-hidden="true"></span><span>Kamran Ali Khan</span></a>
       <div class="nav-links">
         <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/services/react-native-typescript/">React Native Service</a>
-        <a class="nav-link" href="#outdated">2026 vs Outdated</a>
-        <a class="nav-link" href="#budget">16.6ms Checklist</a>
-        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="/services/">Services</a>
+        <a class="nav-link" href="/case-studies/">Case Studies</a>
+        <a class="nav-link" href="/guides/">Guides</a>
       </div>
       <a class="nav-cta" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Hire on Contra ↗</a>
     </nav>
@@ -307,77 +356,88 @@
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/guides/">Guides</a></li>
-        <li aria-current="page">60 FPS &amp; TypeScript Debugging Guide</li>
+        <li aria-current="page">React Native 60 FPS &amp; TypeScript Guide</li>
       </ol>
     </nav>
 
     <header class="hero card-glow">
-      <span class="badge">2026 Engineering Field Guide</span>
-      <h1>React Native <em class="serif-cyan">60 FPS</em> Performance &amp; Strict TypeScript Debugging</h1>
+      <span class="badge">2027 Engineering Field Guide</span>
+      <h1>React Native <em class="serif-cyan">60 FPS</em> &amp; Strict TypeScript Debugging Guide</h1>
       <p class="lead">
-        Most React Native performance guides still recycle legacy JSON Bridge tips. In 2026, hitting a locked <strong>16.6ms frame budget (60 FPS)</strong> requires New Architecture (Fabric, JSI, Hermes), FlashList cell recycling, UI-thread Reanimated worklets, and upstream TypeScript fixes verified with <code>Fails on main → Passes on fix</code> Jest/Bun regression tests.
+        Most mobile performance articles still recycle legacy JSON Bridge tips. With Fabric, JSI, and Hermes V1 as the production default, keeping both threads inside the <strong>16.6ms frame budget</strong> demands clean React discipline, FlashList cell recycling, GPU worklets, and strict TypeScript safety.
       </p>
+      <div class="direct-answer">
+        <strong>Direct Answer:</strong> Lock React Native at 60 FPS by profiling JS and UI frame rates separately on mid-tier Android hardware. Replace <code>FlatList</code> with memoized <code>FlashList</code>, animate only <code>transform</code> and <code>opacity</code> on Reanimated UI worklets, avoid heavy synchronous JSI loops, enforce the Strict TypeScript API in <code>tsconfig.json</code>, and prove async fixes with <code>AbortController</code> Jest tests.
+      </div>
       <div class="meta-row">
         <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
-        <span>•</span>
-        <span>Updated Dec 15, 2026</span>
-        <span>•</span>
-        <span><a class="inline-link" href="/services/react-native-typescript/">View React Native Service Blueprint →</a></span>
+        <span>Updated Jan 1, 2027</span>
+        <span><a class="inline-link" href="/services/react-native-typescript/">React Native Service Blueprint →</a></span>
+        <span><a class="inline-link" href="/case-studies/">Open-Source Benchmarks →</a></span>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="/assets/og-react-native-60fps-ts-1200x630.jpg" width="1200" height="630" loading="eager" alt="React Native 60 FPS and Strict TypeScript Debugging 2027 pipeline diagram showing 16.6ms budget, Fabric JSI, FlashList worklets, and Jest CI">
       </div>
     </header>
 
-    <section id="outdated" aria-labelledby="outdated-heading">
-      <div class="sec-kicker">01 / Outdated Advice Removed</div>
-      <h2 id="outdated-heading">Outdated React Native Performance Advice vs. 2026 Reality</h2>
-      <p class="answer-lead">
-        Legacy React Native workarounds—such as <code>InteractionManager</code> delays, <code>setTimeout</code> focus hacks, and forced <code>key</code> remounts—hide root causes and break modern Fabric/Hermes apps. Replace them with synchronous JSI primitives and deterministic upstream patches.
+    <section id="outdated" class="prose" aria-labelledby="outdated-heading">
+      <div class="sec-kicker">01 / Legacy Myths Removed</div>
+      <h2 id="outdated-heading">Outdated Bridge Hacks vs. 2027 React Native Reality</h2>
+      <p>
+        Old React Native workarounds break modern New Architecture builds. Teams still add <code>InteractionManager</code> delays, <code>setTimeout</code> focus hacks, or forced <code>key</code> remounts when a screen glitches. Those patches destroy keyboard focus and hide real async race conditions.
+      </p>
+      <p>
+        Replace legacy bridge workarounds with synchronous JSI primitives, built-in CDP DevTools, and deterministic state cleanup.
       </p>
       <div class="table-wrap card-glow">
-        <table aria-label="Outdated React Native advice versus modern 2026 engineering patterns">
+        <table aria-label="Outdated React Native advice versus modern 2027 engineering patterns">
           <thead>
             <tr>
               <th>Outdated Pattern (Skip This)</th>
-              <th>Why It Fails in Production</th>
-              <th>Modern 2026 Engineering Fix</th>
+              <th>Why It Fails on New Architecture</th>
+              <th>Modern 2027 Engineering Fix</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong><code>FlatList</code> + <code>windowSize</code> Tweaks</strong></td>
-              <td>Unmounts/remounts off-screen rows, spiking JS GC and scroll frame drops</td>
+              <td>Unmounts and remounts off-screen rows, triggering garbage collection spikes</td>
               <td><strong>FlashList</strong> cell recycling + <code>React.memo</code> row components</td>
             </tr>
             <tr>
               <td><strong><code>InteractionManager</code> / <code>setTimeout</code></strong></td>
-              <td>Masks async race conditions and breaks keyboard/input focus state</td>
+              <td>Masks async race conditions and drops active text input focus</td>
               <td><strong><code>AbortController</code></strong> cleanup + deterministic navigation guards</td>
             </tr>
             <tr>
               <td><strong><code>AsyncStorage</code> on Hot Paths</strong></td>
-              <td>Async bridge serialization stalls cold-start hydration and auth routing</td>
-              <td>Synchronous JSI storage (<strong>MMKV</strong>) + pre-compiled <strong>Hermes</strong> bytecode</td>
+              <td>Stalls cold-start hydration and delays initial auth routing</td>
+              <td>Synchronous JSI storage (<strong>MMKV</strong>) + pre-compiled <strong>Hermes V1</strong></td>
             </tr>
             <tr>
-              <td><strong>JS-Thread <code>Animated</code> Loops</strong></td>
-              <td>Drops frames whenever network payloads or state reconciliation run</td>
-              <td><strong>Reanimated</strong> UI-thread worklets (locked 60 / 120 FPS)</td>
+              <td><strong>Flipper Proxy Debugging</strong></td>
+              <td>Adds brittle native plugin conflicts and stale connection errors</td>
+              <td>Built-in <strong>React Native DevTools</strong> (press <code>j</code> in Metro CLI)</td>
             </tr>
             <tr>
-              <td><strong><code>as any</code> / <code>@ts-ignore</code> Casts</strong></td>
-              <td>Hides undefined params until Hermes throws a runtime crash</td>
-              <td><code>strict: true</code> + <code>noUncheckedIndexedAccess</code> + <code>tsc --noEmit</code></td>
+              <td><strong><code>as any</code> / Deep Internal Imports</strong></td>
+              <td>Breaks Strict TypeScript API upgrades and throws Hermes runtime crashes</td>
+              <td>Root <code>react-native</code> imports + <code>strict: true</code> + <code>tsc --noEmit</code></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="budget" aria-labelledby="budget-heading">
-      <div class="sec-kicker">02 / 16.6ms Frame Budget</div>
-      <h2 id="budget-heading">How to Keep React Native Locked at 60 FPS (16.6ms Budget)</h2>
-      <p class="answer-lead">
-        At 60 FPS, both the JavaScript thread and the Native UI thread have exactly <strong>16.6 milliseconds</strong> to compute and commit each frame. Use the Hermes Sampling Profiler in React Native DevTools on a mid-tier physical Android device—never rely solely on iOS Simulator numbers.
+    <section id="budget" class="prose" aria-labelledby="budget-heading">
+      <div class="sec-kicker">02 / 16.6ms Frame Budget &amp; JSI</div>
+      <h2 id="budget-heading">The 16.6ms Frame Budget &amp; The JSI Synchronous Blocking Trap</h2>
+      <p>
+        At 60 FPS, both the JavaScript thread and the Native UI thread get exactly <strong>16.6 milliseconds</strong> per frame. Fabric removes asynchronous JSON bridge serialization, and Hermes V1 trims startup memory. However, neither upgrade saves you from unmemoized React trees or heavy synchronous loops.
       </p>
+      <div class="warning-box">
+        <strong>The JSI Synchronous Trap:</strong> Because JSI calls native C++ memory synchronously, any heavy JSON transform, crypto hash, or synchronous native loop on the JS thread freezes gestures instantly. Move CPU-heavy work off the main thread into background workers or Reanimated worklets.
+      </div>
       <div class="table-wrap card-glow">
         <table aria-label="60 FPS frame-budget bottleneck diagnostic matrix">
           <thead>
@@ -390,110 +450,220 @@
           <tbody>
             <tr>
               <td><strong>Feed Scroll Jank</strong></td>
-              <td>JS thread spikes &gt;16.6ms during fast scroll</td>
-              <td>FlashList + memoized rows + zero inline style/function allocations</td>
+              <td>JS thread exceeds 16.6ms during fast fling gestures</td>
+              <td>FlashList with <code>estimatedItemSize</code> + memoized rows + zero inline lambdas</td>
+            </tr>
+            <tr>
+              <td><strong>Layout Thrashing</strong></td>
+              <td>UI thread drops frames during accordion or header expansion</td>
+              <td>Animate GPU-only <code>transform</code> and <code>opacity</code> on Reanimated worklets</td>
             </tr>
             <tr>
               <td><strong>Cold-Start TTI Lag</strong></td>
-              <td>Slow first screen paint on Android</td>
-              <td>Enable Hermes bytecode + TurboModules lazy loading + MMKV</td>
+              <td>Slow first meaningful paint on mid-tier Android phones</td>
+              <td>Hermes V1 bytecode + lazy TurboModules + MMKV sync boot reads</td>
             </tr>
             <tr>
               <td><strong>Modal / Keyboard Flicker</strong></td>
-              <td>1-frame layout jump on focus or route change</td>
-              <td>Fabric synchronous layout + deterministic focus/safe-area guards</td>
+              <td>One-frame layout jump on focus or screen transition</td>
+              <td>Fabric synchronous layout + deterministic safe-area and focus guards</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <pre class="code-block" aria-label="High-performance FlashList and memoized row example"><code>import React, { useCallback } from 'react';
+      <h3>Production FlashList &amp; GPU-Only Reanimated Pattern</h3>
+      <p>
+        Keep list rows pure with <code>React.memo</code> and stabilize callbacks with <code>useCallback</code>. Drive scroll-linked animations strictly through <code>useSharedValue</code> so React never re-renders while a finger moves across the glass.
+      </p>
+      <pre class="code-block" aria-label="High-performance FlashList and Reanimated GPU worklet example"><code>import React, { useCallback } from 'react';
 import { Text } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 type FeedItem = { id: string; title: string };
 
-const FeedRow = React.memo(({ item }: { item: FeedItem }) =&gt; &lt;Text&gt;{item.title}&lt;/Text&gt;);
+const FeedRow = React.memo(({ item }: { item: FeedItem }) =&gt; (
+  &lt;Text numberOfLines={1}&gt;{item.title}&lt;/Text&gt;
+));
 FeedRow.displayName = 'FeedRow';
 
 export function FastFeed({ data }: { data: FeedItem[] }) {
-  const renderItem = useCallback(({ item }: { item: FeedItem }) =&gt; &lt;FeedRow item={item} /&gt;, []);
-  return &lt;FlashList data={data} renderItem={renderItem} keyExtractor={(i) =&gt; i.id} /&gt;;
+  const headerOpacity = useSharedValue(1);
+
+  // Runs directly on the native UI thread without touching JS renders
+  const headerStyle = useAnimatedStyle(() =&gt; ({
+    opacity: withTiming(headerOpacity.value, { duration: 150 }),
+    transform: [{ translateY: headerOpacity.value === 1 ? 0 : -12 }],
+  }));
+
+  const renderItem = useCallback(
+    ({ item }: { item: FeedItem }) =&gt; &lt;FeedRow item={item} /&gt;,
+    []
+  );
+
+  return (
+    &lt;&gt;
+      &lt;Animated.View style={headerStyle} /&gt;
+      &lt;FlashList
+        data={data}
+        renderItem={renderItem}
+        keyExtractor={(item) =&gt; item.id}
+        estimatedItemSize={64}
+      /&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
     </section>
 
-    <section id="ts-gate" aria-labelledby="ts-heading">
-      <div class="sec-kicker">03 / Zero-Defect PR Standard</div>
-      <h2 id="ts-heading">Strict TypeScript &amp; Fails-on-Main Jest Regression Protocol</h2>
-      <p class="answer-lead">
-        Fixing a bug without a regression test guarantees it will return in a future sprint. Every upstream patch should follow a strict four-gate checklist: reproduce locally, write a failing Jest/Bun test on <code>main</code>, patch the root cause cleanly, and verify <code>0</code> <code>tsc --noEmit</code> errors.
+    <section id="strict-ts" class="prose" aria-labelledby="ts-config-heading">
+      <div class="sec-kicker">03 / Strict TypeScript API</div>
+      <h2 id="ts-config-heading">React Native Strict TypeScript API &amp; <code>tsconfig.json</code> Baseline</h2>
+      <p>
+        Modern React Native ships source-generated types under the <strong>Strict TypeScript API</strong>. Deep imports into internal paths like <code>react-native/Libraries/...</code> no longer resolve cleanly. Import public primitives exclusively from the root <code>react-native</code> entry point.
       </p>
+      <p>
+        Add these compiler flags so CI catches undefined array lookups and mismatched navigation params before they reach Hermes in production:
+      </p>
+      <pre class="code-block" aria-label="Recommended React Native Strict TypeScript tsconfig.json"><code>{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  }
+}</code></pre>
+      <p>
+        Run <code>npx tsc --noEmit</code> as a blocking check in every pull request. Never silence type mismatches with <code>as any</code> or <code>@ts-ignore</code>. Fix the upstream prop or API contract instead so every consumer inherits accurate types.
+      </p>
+    </section>
 
+    <section id="profiling" class="prose" aria-labelledby="profiling-heading">
+      <div class="sec-kicker">04 / Modern Profiling Workflow</div>
+      <h2 id="profiling-heading">Profiling 60 FPS Without Flipper: DevTools, Hermes V1 &amp; Flashlight</h2>
+      <p>
+        Stop guessing which screen causes frame drops. Always measure on a physical mid-tier Android device in release or profile mode. Simulator frame rates hide real garbage collection pauses and GPU overdraw.
+      </p>
+      <div class="grid-3">
+        <div class="step-card card-glow">
+          <div class="step-num">Step 01 · Live Split</div>
+          <h3>JS vs UI Perf Monitor</h3>
+          <p>Toggle the native Perf Monitor via the dev menu. If JS drops, audit React renders and JSI loops. If UI drops, inspect native views and images.</p>
+        </div>
+        <div class="step-card card-glow">
+          <div class="step-num">Step 02 · Flamegraph</div>
+          <h3>Press <code>j</code> in Metro CLI</h3>
+          <p>Open built-in React Native DevTools over Chrome DevTools Protocol. Record a 5-second scroll trace in the Performance panel to pinpoint slow commits.</p>
+        </div>
+        <div class="step-card card-glow">
+          <div class="step-num">Step 03 · CI Guard</div>
+          <h3>Native Profilers &amp; Flashlight</h3>
+          <p>Check physical RSS memory in Android Studio or Xcode Instruments. Track release FPS regressions automatically with Flashlight benchmarks and Sentry source maps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jest-gate" class="prose" aria-labelledby="jest-heading">
+      <div class="sec-kicker">05 / Zero-Defect PR Standard</div>
+      <h2 id="jest-heading">Fails-on-Main Jest &amp; <code>AbortController</code> Regression Protocol</h2>
+      <p>
+        Shipping a bug fix without an automated test invites the exact same regression next sprint. Every upstream patch should follow four strict gates: reproduce locally, write a failing Jest or Bun test on <code>main</code>, fix the root cause, and confirm zero <code>tsc --noEmit</code> errors.
+      </p>
       <pre class="code-block" aria-label="Fails-on-main passes-on-fix AbortController Jest regression test"><code>// 1. Fails on main (stale async response overwrites newer screen state)
-// 2. Passes on fix (AbortController cancels superseded fetch cleanly)
+// 2. Passes on fix (AbortController cancels superseded request cleanly)
 it('cancels stale async state updates on rapid screen transitions', async () =&gt; {
   const controller = new AbortController();
   const pending = fetchSafeUser('u_123', { signal: controller.signal });
   controller.abort();
   await expect(pending).rejects.toThrow('AbortError');
 });</code></pre>
+      <p>
+        You can review live open-source examples of this exact zero-defect TypeScript workflow inside our <a class="inline-link" href="/case-studies/">Audited Case Studies and CI Benchmarks</a>.
+      </p>
     </section>
 
     <section id="faq" aria-labelledby="faq-heading">
-      <div class="sec-kicker">04 / Direct Answers</div>
-      <h2 id="faq-heading">React Native 60 FPS &amp; TypeScript FAQs</h2>
+      <div class="sec-kicker">06 / Frequently Asked Questions</div>
+      <h2 id="faq-heading">React Native 60 FPS &amp; TypeScript FAQ</h2>
       <div class="faq-list">
         <details class="faq-item card-glow" open>
-          <summary><span>Why does a React Native FlatList still drop below 60 FPS on modern phones?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">FlatList unmounts and remounts off-screen rows, allocates new objects via inline closures, and blocks the 16.6ms JS frame budget. Switching to FlashList cell recycling, memoizing row components with React.memo, and keeping Reanimated animations on the UI thread eliminates scroll jank.</div>
+          <summary><h3>Why does a React Native FlatList still drop below 60 FPS on modern phones?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">FlatList unmounts and remounts off-screen rows, creates inline closures on render, and exceeds the 16.6ms JS frame budget. Switching to FlashList cell recycling with React.memo row components and GPU-only Reanimated worklets stops scroll jank.</div>
         </details>
         <details class="faq-item card-glow">
-          <summary><span>What React Native performance advice is outdated in 2026?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Relying on legacy JSON Bridge tuning, InteractionManager.runAfterInteractions, AsyncStorage on hot render paths, ListView patterns, or setTimeout/key remount workarounds is outdated. Modern React Native apps use New Architecture (Fabric, JSI, TurboModules), Hermes bytecode, MMKV, and Reanimated worklets.</div>
+          <summary><h3>What React Native performance advice is outdated in 2027?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Legacy JSON Bridge tuning, Flipper proxy setups, InteractionManager delays, AsyncStorage on hot render paths, and setTimeout or key remount hacks are outdated. Modern teams rely on Fabric, JSI, Hermes V1, MMKV, Reanimated worklets, and built-in React Native DevTools.</div>
         </details>
         <details class="faq-item card-glow">
-          <summary><span>How do you fix React Native race conditions without setTimeout or key remounts?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">setTimeout and forced key remounts destroy keyboard focus and hide async bugs. Instead, pass AbortController signals into async effects, guard navigation state transitions deterministically, and prove the fix with a Jest or Bun test that fails on main and passes on the patch.</div>
+          <summary><h3>How can JSI synchronous calls cause frame drops on New Architecture?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">JSI allows direct synchronous memory calls between JavaScript and C++ without async bridge serialization. Any heavy parsing, crypto loop, or synchronous native read running on the main JS thread immediately blocks UI commits until you move it to a background worker or worklet.</div>
         </details>
         <details class="faq-item card-glow">
-          <summary><span>Does Hermes and New Architecture (Fabric) automatically make an app 60 FPS?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">No. Hermes pre-compiles bytecode for faster startup and Fabric removes async bridge serialization, but unmemoized React renders, heavy JSON transforms, or JS-thread animations will still exceed the 16.6ms frame budget until fixed in TypeScript and React.</div>
+          <summary><h3>What does React Native's Strict TypeScript API change in tsconfig.json?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">The Strict TypeScript API generates types directly from source and blocks deep internal imports from react-native subpaths. Import only from the root react-native index and enable strict, noUncheckedIndexedAccess, and bundler moduleResolution in tsconfig.json.</div>
         </details>
         <details class="faq-item card-glow">
-          <summary><span>Which TypeScript compiler flags catch React Native runtime crashes early?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">Enabling strict: true alongside noUncheckedIndexedAccess, exactOptionalPropertyTypes, and running tsc --noEmit in CI catches undefined array lookups, unsafe navigation params, and stale prop shapes before they crash Hermes in production.</div>
+          <summary><h3>How do you fix React Native race conditions without setTimeout or key remounts?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Pass AbortController signals into async effects and guard route transitions deterministically instead of using setTimeout or forced key remounts. Prove every upstream patch with a Jest or Bun test that fails on main and passes after the fix.</div>
         </details>
         <details class="faq-item card-glow">
-          <summary><span>When should a team hire an external React Native performance engineer?</span><span class="faq-plus">+</span></summary>
-          <div class="faq-answer">When scrolling drops frames on mid-tier Android devices, Expo or New Architecture upgrades break native builds, or recurring UI bugs keep returning after quick patches. Fixed-scope audits ($95) and bug-fix sprints ($350) resolve root causes with Jest proof.</div>
+          <summary><h3>How should you profile React Native 60 FPS performance without Flipper?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Press j inside Metro CLI to launch built-in React Native DevTools over Chrome DevTools Protocol, inspect JS and UI FPS separately in the Perf Monitor, and run Android Studio CPU Profiler or Flashlight CI benchmarks on mid-tier physical hardware.</div>
         </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="related-heading">
+      <div class="sec-kicker">07 / Related Engineering &amp; Tracking Guides</div>
+      <h2 id="related-heading">Explore More Production Playbooks</h2>
+      <div class="related-grid">
+        <a class="rel-card card-glow" href="/services/react-native-typescript/">
+          <h3>React Native &amp; TypeScript Service →</h3>
+          <p>Fixed-scope 60 FPS optimization, New Architecture debugging, and Jest-verified PR sprints ($95 to $550).</p>
+        </a>
+        <a class="rel-card card-glow" href="/case-studies/">
+          <h3>Audited Case Studies &amp; CI Proof →</h3>
+          <p>Inspect live tscircuit TypeScript PRs, zero-error CI runs, and audited UK Local SEO benchmarks.</p>
+        </a>
+        <a class="rel-card card-glow" href="/guides/shopify-capi-consent-mode-v2/">
+          <h3>Shopify Consent Mode v2 &amp; Meta CAPI →</h3>
+          <p>Sync Shopify Customer Privacy API, visitorConsentCollected Web Pixels, and Stape sGTM gcs=G111 gating.</p>
+        </a>
       </div>
     </section>
 
     <section aria-labelledby="cta-heading">
       <div class="cta-box card-glow">
         <div>
-          <h2 id="cta-heading" style="margin-bottom:4px;">Need 60 FPS React Native &amp; TypeScript Fixes?</h2>
-          <p style="color:var(--text-2);font-size:14px;">Book a fixed-scope Diagnostic Audit ($95) or Bug Fix Sprint ($350) with zero retainer lock-in.</p>
+          <div class="sec-kicker" style="color: var(--emerald);">Fixed-Scope Engineering Sprints</div>
+          <h2 id="cta-heading" style="margin-bottom: 6px;">Need 60 FPS React Native &amp; TypeScript Fixes?</h2>
+          <p style="color: var(--text-2); font-size: 14px; max-width: 54ch;">Book a Diagnostic Audit ($95) or Bug Fix Sprint ($350) with fails-on-main Jest proof and zero retainer lock-in.</p>
         </div>
-        <a class="btn-primary" href="/services/react-native-typescript/">View React Native Blueprint →</a>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/services/react-native-typescript/">View React Native Blueprint →</a>
+          <a class="btn-whatsapp" href="https://wa.me/917425019924?text=Hi%20Kamran%2C%20I%20read%20your%20React%20Native%2060%20FPS%20%26%20TypeScript%20guide%20and%20want%20to%20discuss%20an%20audit%20or%20sprint." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Kamran Ali Khan about React Native 60 FPS">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            <span>Chat on WhatsApp ↗</span>
+          </a>
+          <a class="btn-secondary" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Book on Contra (0% Fee) ↗</a>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Kamran Ali Khan · React Native &amp; TypeScript Engineering</span>
-      <span><a href="/">Home</a> · <a href="/services/">Services</a> · <a href="/case-studies/">Case Studies</a> · <a href="/guides/">Guides</a> · <a href="/llms.txt">llms.txt</a> · <a href="/services/react-native-typescript/">React Native Service</a> · <a href="/services/shopify-developer/">Shopify Developer</a> · <a href="/guides/shopify-web-pixels-manager-sandbox/">Web Pixels Sandbox</a> · <a href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI EMQ &amp; Dedup</a> · <a href="mailto:kamrank247@gmail.com">kamrank247@gmail.com</a></span>
+      <span>&copy; 2027 Kamran Ali Khan · React Native 60 FPS &amp; Strict TypeScript</span>
+      <span><a href="/">Home</a> · <a href="/services/">Services</a> · <a href="/case-studies/">Case Studies</a> · <a href="/guides/">Guides</a> · <a href="/services/react-native-typescript/">React Native Service</a> · <a href="/guides/shopify-capi-consent-mode-v2/">Consent Mode v2</a></span>
     </footer>
   </main>
 
   <script>
-    (function () {
-      var bar = document.getElementById('scrollBar');
-      window.addEventListener('scroll', function () {
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        if (bar) bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
-      }, { passive: true });
-    })();
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('scrollBar').style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
   </script>
 </body>
 </html>

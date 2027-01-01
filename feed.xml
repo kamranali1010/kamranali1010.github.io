@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2027-01-01T10:45:00+05:30</updated>
+  <updated>2027-01-01T11:00:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -127,7 +127,7 @@
     <link href="https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/</id>
     <published>2026-12-09T15:00:00+05:30</published>
-    <updated>2027-01-01T10:45:00+05:30</updated>
+    <updated>2027-01-01T11:00:00+05:30</updated>
     <summary>Configure Shopify Consent Mode v2 using Customer Privacy API, visitorConsentCollected Web Pixels, Stape sGTM gcs=G111 checks, and UK GDPR Meta CAPI gating.</summary>
   </entry>
   <entry>
@@ -147,11 +147,11 @@
     <summary>Boost Meta CAPI Event Match Quality to 8.5+ with Shopify event_id deduplication, SHA-256 phone/email rules, and Meta Conversions API diagnostic code fixes.</summary>
   </entry>
   <entry>
-    <title>React Native 60 FPS &amp; TypeScript Guide — Kamran Ali Khan</title>
+    <title>React Native 60 FPS &amp; Strict TypeScript Debugging Guide</title>
     <link href="https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/" rel="alternate" type="text/html"/>
     <id>https://kamranali1010.github.io/guides/react-native-60fps-typescript-debugging/</id>
     <published>2026-12-15T11:05:00+05:30</published>
-    <updated>2026-12-26T14:00:00+05:30</updated>
-    <summary>2026 React Native 60 FPS &amp; TypeScript debugging guide: New Architecture (Fabric, JSI, Hermes), FlashList, Reanimated worklets &amp; Jest tests.</summary>
+    <updated>2027-01-01T11:00:00+05:30</updated>
+    <summary>Hit locked 60 FPS in React Native for 2027 with Fabric, Hermes V1, FlashList, Reanimated worklets, Strict TypeScript API &amp; AbortController Jest unit tests.</summary>
   </entry>
 </feed>

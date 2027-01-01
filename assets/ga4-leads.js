@@ -151,7 +151,25 @@
     var host = (parsed.hostname || '').toLowerCase().replace(/^www\./, '');
     var fullLower = parsed.href.toLowerCase();
 
-    // 2B. Commercial Hiring Platforms (Contra, Fiverr, Upwork) -> High-intent Key Event
+    // 2B. Direct WhatsApp Business CTA -> High-intent Key Event (zero phone PII sent)
+    if (host === 'wa.me' || host === 'api.whatsapp.com') {
+      if (shouldDebounce('whatsapp_click:' + ctaLoc)) return;
+      var waParams = {
+        lead_method: 'whatsapp_click',
+        lead_source: 'kamranali1010.github.io',
+        cta_location: ctaLoc,
+        cta_text: sanitizeLabel(link, 'Chat on WhatsApp'),
+        offer_tier: 'direct_whatsapp',
+        currency: 'USD',
+        value: 0,
+        page_path: pagePath
+      };
+      sendEvent('generate_lead', waParams);
+      sendEvent('contact_whatsapp_click', waParams);
+      return;
+    }
+
+    // 2C. Commercial Hiring Platforms (Contra, Fiverr, Upwork) -> High-intent Key Event
     var leadMethod = null;
     if (host === 'contra.com' && fullLower.indexOf('kamranalikhan') !== -1) {
       leadMethod = 'contra_hire';
