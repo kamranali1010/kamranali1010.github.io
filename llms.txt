@@ -13,7 +13,7 @@
 
 ## Audited Proof & Benchmarks
 
-- **UK Local SEO & Google Business Profile:** 27,000+ organic clicks and 400,000+ Google Search impressions in 90 days with $0 ad spend for Decorum Birmingham; plus Google Maps #1 placement (`minicab croydon`) and +40% organic calls & direct bookings for TfL-licensed operator Minicab.com (Croydon) alongside Cordic dispatch.
+- **UK Local SEO & Google Business Profile:** 27,000+ organic clicks and 400,000+ Google Search impressions in 90 days with $0 ad spend for Decorum Birmingham; Google Maps #1 placement (`minicab croydon`) and +40% organic calls & direct bookings for TfL-licensed operator Minicab.com (Croydon) alongside Cordic dispatch; and +30% patient bookings, 120,000 impressions, and 8,000 organic clicks (6.67% CTR) in 5 months for The Modern Dentist in Shoreditch (EC2A, London).
 - **Open-Source TypeScript & React Native Engineering:** Active upstream PRs in `tscircuit/core` and `tscircuit/format-si-unit` with strict `tsc --noEmit` (0 type errors), regression test suites (`14/14` passing), and 60 FPS (`16.6ms` frame budget) mobile engineering.
 - **Paid Acquisition & Server-Side Attribution:** Meta Pixel + Server-Side Conversions API (CAPI) via Stape sGTM / Shopify Customer Events achieving EMQ 8.5+, UUID `event_id` deduplication, GA4 e-commerce tracking, and UK GDPR Consent Mode v2 compliance.
 
@@ -36,6 +36,7 @@
 
 - [Decorum Birmingham Local SEO Case Study](https://kamranali1010.github.io/guides/decorum-birmingham-local-seo-case-study/): Full 90-day breakdown of 27,000+ organic clicks and 400,000+ Google Search views with $0 ad spend.
 - [Minicab.com Croydon Local SEO Case Study](https://kamranali1010.github.io/guides/minicab-croydon-local-seo-case-study/): How TfL Licence #115 operator Minicab.com achieved Google Maps #1 visibility, +40% organic calls & direct bookings, and a 5-airport landing architecture alongside Cordic.
+- [Modern Dentist Shoreditch SEO Case Study: +30% Bookings](https://kamranali1010.github.io/case-studies/modern-dentist-shoreditch-seo/): How The Modern Dentist in Shoreditch (EC2A, London) grew patient bookings by +30%, reached 120,000 organic impressions, 8,000 clicks, and 6.67% CTR in 5 months via EC2A GBP signals, 4 treatment verticals, 0% Tabeo finance CRO, Dentist JSON-LD, and Vercel speed.
 - [UK GBP Optimisation Checklist: 2027 Maps & Schema Guide](https://kamranali1010.github.io/guides/uk-gbp-compliance-checklist/): Companies House NAP alignment, DMCCA 2025 review rules, 30s video verification, UK citation matrix, and LocalBusiness JSON-LD checklist.
 - [Google Business Profile Suspended UK: 2027 Appeal Guide](https://kamranali1010.github.io/guides/google-business-profile-suspended-uk/): Step-by-step UK GBP reinstatement playbook covering Companies House, HMRC, Council Business Rates, website LocalBusiness JSON-LD alignment, Appeals Tool limits, and 1,000-character appeal templates.
 - [Shopify Consent Mode v2, Meta CAPI & UK GDPR Setup 2027](https://kamranali1010.github.io/guides/shopify-capi-consent-mode-v2/): Syncing Shopify Customer Privacy API (_tracking_consent), init.customerPrivacy and visitorConsentCollected Custom Web Pixels, Stape sGTM gcs=G100 to G111 verification, and UK PECR Meta CAPI PII gating.
