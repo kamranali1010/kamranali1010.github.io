@@ -601,7 +601,7 @@ analytics.subscribe('checkout_completed', (event) => {
         <li><strong>Read server consent signals:</strong> Inspect <code>gcs</code> (<code>G111</code> or <code>G110</code>) or your custom <code>consent_marketing</code> boolean.</li>
         <li><strong>Block Meta CAPI on opt-out:</strong> Attach an exception trigger whenever <code>consent_marketing</code> is not <code>true</code> or <code>ad_storage</code> reads denied.</li>
         <li><strong>Verify browser and server deduplication:</strong> For opted-in buyers, pass matching <code>event_id</code> (<code>purchase_${orderId}</code>) and SHA-256 user fields. Follow our <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI Event Match Quality guide</a> to reach Purchase EMQ 8.5 to 9.3.</li>
-        <li><strong>Check Shopify's native Meta channel:</strong> After Shopify's November 11, 2026 update, the native Facebook and Instagram app enables Pixel plus CAPI automatically. Never fire duplicate server events from both the native channel and Stape sGTM.</li>
+        <li><strong>Check Shopify's native Meta channel:</strong> After Shopify's November 11, 2026 update, the native Facebook and Instagram app enables Pixel plus CAPI automatically. Never fire duplicate server events from both the native channel and Stape sGTM if you run <a class="inline-link" href="/services/meta-ads-management/">Meta Ads campaigns</a> targeting UK buyers.</li>
       </ol>
     </section>
 
