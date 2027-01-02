@@ -5,7 +5,7 @@
   <link href="https://kamranali1010.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kamranali1010.github.io/" rel="alternate" type="text/html"/>
   <id>https://kamranali1010.github.io/</id>
-  <updated>2027-01-01T11:30:00+05:30</updated>
+  <updated>2027-01-02T15:00:00+05:30</updated>
   <author>
     <name>Kamran Ali Khan</name>
     <uri>https://kamranali1010.github.io/</uri>
@@ -33,6 +33,14 @@
     <published>2026-12-31T14:00:00+05:30</published>
     <updated>2027-01-01T11:30:00+05:30</updated>
     <summary>Audited client case studies and open-source benchmarks: 27,000+ UK clicks, #1 Google Maps (+40% bookings), Shoreditch dental +30% bookings, and 60 FPS TypeScript.</summary>
+  </entry>
+  <entry>
+    <title>Meta Core Setup &amp; Health Restrictions: Shopify CAPI Fix</title>
+    <link href="https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/" rel="alternate" type="text/html"/>
+    <id>https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/</id>
+    <published>2027-01-02T15:00:00+05:30</published>
+    <updated>2027-01-02T15:00:00+05:30</updated>
+    <summary>Fix Meta Core Setup and Health &amp; Wellness restrictions on Shopify CAPI. Audit Manage Data Source Categories, sanitize Stape sGTM payloads, and pass review.</summary>
   </entry>
   <entry>
     <title>Modern Dentist Shoreditch SEO Case Study: +30% Bookings</title>

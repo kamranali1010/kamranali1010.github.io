@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <title>Meta Core Setup &amp; Health Restrictions: Shopify CAPI Fix</title>
+  <meta name="description" content="Fix Meta Core Setup and Health &amp; Wellness restrictions on Shopify CAPI. Audit Manage Data Source Categories, sanitize Stape sGTM payloads, and pass review.">
+  <meta name="author" content="Kamran Ali Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Kamran Ali Khan Engineering and SEO Feed" href="https://kamranali1010.github.io/feed.xml">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kamran Ali Khan">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Meta Core Setup &amp; Health Restrictions: Shopify CAPI Fix">
+  <meta property="og:description" content="Fix Meta Core Setup and Health &amp; Wellness restrictions on Shopify CAPI. Audit Manage Data Source Categories, sanitize Stape sGTM payloads, and pass review.">
+  <meta property="og:url" content="https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/">
+  <meta property="og:image" content="https://kamranali1010.github.io/assets/og-meta-core-setup-health-capi-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Meta Core Setup and Health Restrictions Shopify CAPI and Stape sGTM three-stage remediation diagram">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meta Core Setup &amp; Health Restrictions: Shopify CAPI Fix">
+  <meta name="twitter:description" content="Fix Meta Core Setup and Health &amp; Wellness restrictions on Shopify CAPI. Audit Manage Data Source Categories, sanitize Stape sGTM payloads, and pass review.">
+  <meta name="twitter:image" content="https://kamranali1010.github.io/assets/og-meta-core-setup-health-capi-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Meta Core Setup and Health Restrictions Shopify CAPI and Stape sGTM three-stage remediation diagram">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6JHFXY58P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z6JHFXY58P');
+  </script>
+  <script defer src="/assets/ga4-leads.js"></script>
+
+  <!-- Connected @graph JSON-LD: WebSite, Article, BreadcrumbList, Person & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kamranali1010.github.io/#website",
+        "url": "https://kamranali1010.github.io/",
+        "name": "Kamran Ali Khan",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/#article",
+        "headline": "Meta Core Setup & Health Restrictions: Shopify CAPI Fix",
+        "description": "Fix Meta Core Setup and Health & Wellness restrictions on Shopify CAPI. Audit Manage Data Source Categories, sanitize Stape sGTM payloads, and pass review.",
+        "image": [
+          "https://kamranali1010.github.io/assets/og-meta-core-setup-health-capi-1200x630.jpg"
+        ],
+        "isPartOf": { "@id": "https://kamranali1010.github.io/#website" },
+        "mainEntityOfPage": "https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/",
+        "author": { "@id": "https://kamranali1010.github.io/#person" },
+        "publisher": { "@id": "https://kamranali1010.github.io/#person" },
+        "datePublished": "2027-01-02T15:00:00+05:30",
+        "dateModified": "2027-01-02T15:00:00+05:30",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kamranali1010.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kamranali1010.github.io/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Meta Core Setup & Health Restrictions", "item": "https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/" }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kamranali1010.github.io/#person",
+        "name": "Kamran Ali Khan",
+        "alternateName": ["Kamran A.", "kamranali1010", "kamranalikhan", "kamrank247"],
+        "url": "https://kamranali1010.github.io/",
+        "email": "mailto:kamrank247@gmail.com",
+        "image": "https://avatars.githubusercontent.com/kamranali1010",
+        "jobTitle": "Independent Server-Side Tracking, Technical SEO & React Native Engineer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rajasthan Technical University (RTU)" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kamranali1010.github.io/guides/meta-core-setup-health-wellness-shopify-capi/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does switching to Shopify Conversions API (CAPI) bypass Meta's Health and Wellness restriction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Meta enforces Health and Wellness data restrictions at the Dataset and Domain level across both the browser Pixel and server-side Conversions API. Even when your Stape sGTM container receives an HTTP 200 response from Meta, Meta's ingestion pipeline drops or filters restricted lower-funnel events after receipt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Meta Core Setup and a Lower-Funnel event block?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Core Setup is Tier 1 enforcement where Meta strips URL paths, query strings, and custom parameters beyond your root domain while allowing basic top-level signals. A Lower-Funnel block is Tier 2 enforcement where Meta stops Purchase, InitiateCheckout, AddToCart, and Lead events from powering ad delivery optimization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I rename Purchase to a custom event to restore Meta ad optimization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Disguising restricted health purchases under renamed custom events violates Meta's Business Tools Terms and risks escalating your dataset to a full domain block or ad account suspension. Meta's classifier also inspects page context, catalog feeds, and payload fields rather than just the event name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I appeal a false-positive Health and Wellness classification in Events Manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Meta Events Manager, select your Dataset, go to Settings, and open Manage Data Source Categories. Clean all three layers first: storefront HTML and URL handles, your Commerce Manager product catalog, and live Pixel plus CAPI payloads. Only after verifying clean payloads in Test Events should you click Request Review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do I have to wait if Meta rejects my Manage Data Source Categories review?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meta enforces a 30-day cooldown window after a rejected category review. Submitting Request Review before scrubbing medical claims from product titles, collection slugs, and native Shopify Meta channel payloads wastes a full month of paid acquisition scaling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I strip sensitive product names and URLs in Stape sGTM before sending to Meta CAPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Inside Shopify Customer Events, strip query strings from event_source_url and send numeric SKU IDs in content_ids instead of condition-heavy product titles. Inside Stape sGTM, attach a Transformation rule that allowlists only safe parameters (value, currency, content_ids, event_id) and drops raw query strings before the Meta CAPI tag fires."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #030712;
+      --bg-card: rgba(10, 18, 36, 0.74);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8ea3c0;
+      --subtle: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --gold: #facc15;
+      --f-serif: "Instrument Serif", Georgia, serif;
+      --f-disp: "Space Grotesk", system-ui, sans-serif;
+      --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --max: 1020px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+    body {
+      font-family: var(--f-sans); background: var(--bg); color: var(--text);
+      line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    #scrollBar {
+      position: fixed; top: 0; left: 0; width: 0%; height: 2px; z-index: 100;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold)); pointer-events: none;
+    }
+    .canvas-bg {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(58% 42% at 86% 0%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(48% 36% at 8% 14%, rgba(16, 185, 129, 0.12), transparent 60%),
+        #030712;
+    }
+    .canvas-grid {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 18%, #000 35%, transparent 100%);
+    }
+    .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 20px; margin-top: 14px; }
+    .navbar {
+      max-width: var(--max); margin: 0 auto; padding: 9px 12px 9px 18px; border-radius: 999px;
+      background: rgba(6, 12, 26, 0.80); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+      font-family: var(--f-disp); font-weight: 700; font-size: 14.5px; white-space: nowrap;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
+    .nav-link:hover { color: var(--text); background: rgba(148, 163, 184, 0.12); }
+    .nav-cta {
+      text-decoration: none; font-family: var(--f-disp); font-size: 12.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #fde047, #facc15 65%, #eab308);
+      padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .container { max-width: var(--max); margin: 0 auto; padding: 26px 20px 64px; }
+    .breadcrumb { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .breadcrumb li + li::before { content: "/"; color: var(--subtle); margin-right: 8px; }
+    .breadcrumb a { color: var(--cyan); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .card-glow {
+      background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+    }
+    .hero { padding: 32px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.34);
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: #fde047; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    h1 { font-family: var(--f-disp); font-size: clamp(27px, 3.6vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .serif-cyan { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--cyan); }
+    .lead { font-size: 15.5px; color: var(--text-2); max-width: 78ch; margin-bottom: 16px; }
+    .direct-answer {
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
+      background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.25);
+      border-left: 3px solid var(--emerald); font-size: 14.5px; color: var(--text-2);
+    }
+    .direct-answer strong { color: var(--text); }
+    .warning-box {
+      padding: 15px 18px; border-radius: 14px; margin: 16px 0 20px;
+      background: rgba(250, 204, 21, 0.07); border: 1px solid rgba(250, 204, 21, 0.28);
+      border-left: 3px solid var(--gold); font-size: 14px; color: var(--text-2);
+    }
+    .warning-box strong { color: #fde047; }
+    .meta-row { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img-wrap {
+      margin-top: 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi);
+      background: #030712;
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    section { margin-top: 46px; scroll-margin-top: 86px; }
+    .sec-kicker { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+    h2 { font-family: var(--f-disp); font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    h3 { font-family: var(--f-disp); font-size: 18px; font-weight: 700; color: var(--text); margin: 24px 0 10px; }
+    .prose p { font-size: 15px; color: var(--text-2); margin-bottom: 14px; max-width: 78ch; }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 8px; max-width: 76ch; }
+    .prose li strong { color: var(--text); }
+    code { font-family: var(--f-mono); font-size: 12.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 2px 6px; border-radius: 5px; }
+    .inline-link { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .inline-link:hover { text-decoration: underline; }
+
+    .diagram-card { padding: 18px; margin: 18px 0 22px; overflow-x: auto; }
+    .diagram-card svg { display: block; width: 100%; min-width: 680px; height: auto; }
+
+    .table-wrap { padding: 18px 20px; overflow-x: auto; margin: 16px 0 22px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; text-align: left; }
+    th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
+    td { padding: 12px; color: var(--text-2); border-bottom: 1px solid rgba(148, 163, 184, 0.1); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    .code-block {
+      border-radius: 16px; background: rgba(3, 7, 18, 0.94); border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 16px 18px; overflow-x: auto; margin: 14px 0 20px;
+      font-family: var(--f-mono); font-size: 12px; line-height: 1.62; color: #bae6fd;
+    }
+    .code-block code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .step-card { padding: 20px; }
+    .step-num { font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .step-card h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .step-card p { font-size: 13.8px; color: var(--text-2); margin: 0; }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 14px; }
+    .faq-item summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 20px; font-family: var(--f-disp); font-size: 15.5px; font-weight: 700; color: var(--text);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+    .faq-plus { font-family: var(--f-mono); font-size: 18px; color: var(--cyan); transition: transform 0.2s; flex-shrink: 0; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--emerald); }
+    .faq-answer { padding: 14px 20px 18px; font-size: 14px; color: var(--text-2); border-top: 1px solid rgba(148, 163, 184, 0.1); }
+
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
+    a.rel-card { display: block; text-decoration: none; color: inherit; padding: 20px; transition: border-color 0.2s; }
+    a.rel-card:hover { border-color: var(--emerald); }
+    a.rel-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--cyan); }
+    a.rel-card p { font-size: 13.5px; color: var(--text-2); margin: 0; }
+
+    .cta-box {
+      padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      border-left: 3px solid var(--emerald);
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 700; color: #030712;
+      background: linear-gradient(135deg, #34d399, #10b981 60%, #059669);
+      padding: 12px 20px; border-radius: 12px;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp); font-size: 13.5px; font-weight: 600; color: var(--text);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-hi);
+      padding: 12px 18px; border-radius: 12px;
+    }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--f-disp, inherit); font-size: 13.5px; font-weight: 700; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 11px 18px; border-radius: 12px; transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-whatsapp:hover {
+      background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.72); color: #f8fafc;
+    }
+    .btn-whatsapp svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+    .mid-cta {
+      margin-top: 22px; padding: 16px 20px; border-radius: 14px;
+      background: rgba(10, 18, 36, 0.86); border: 1px solid rgba(16, 185, 129, 0.28);
+      border-left: 3px solid #10b981;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .mid-cta-copy { font-size: 14px; color: #cbd5e1; }
+    .mid-cta-copy strong { color: #f8fafc; }
+    .mid-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+    footer {
+      margin-top: 48px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(6, 12, 26, 0.78); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollBar" aria-hidden="true"></div>
+  <div class="canvas-bg" aria-hidden="true"></div>
+  <div class="canvas-grid" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="/" class="nav-brand"><span class="live-dot" aria-hidden="true"></span><span>Kamran Ali Khan</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/services/">Services</a>
+        <a class="nav-link" href="/case-studies/">Case Studies</a>
+        <a class="nav-link" href="/guides/">Guides</a>
+      </div>
+      <a class="nav-cta" href="https://contra.com/kamranalikhan" target="_blank" rel="noopener noreferrer">Hire on Contra ↗</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li aria-current="page">Meta Core Setup &amp; Health Restrictions</li>
+      </ol>
+    </nav>
+
+    <header class="hero card-glow">
+      <span class="badge">Meta Events Manager · Core Setup &amp; Shopify CAPI</span>
+      <h1>Meta Core Setup &amp; <em class="serif-cyan">Health and Wellness</em> Restrictions: Shopify CAPI Fix</h1>
+      <p class="lead">
+        Meta Events Manager places US and UK Shopify brands selling skincare, supplements, fitness gear, or clinic treatments into Core Setup or Lower-Funnel restrictions overnight. This guide shows you how to diagnose your exact tier, scrub all three data layers, sanitize Shopify Custom Web Pixel and Stape sGTM payloads, and pass Meta's Request Review without risking an ad account ban.
+      </p>
+      <div class="direct-answer">
+        <strong>Direct Answer:</strong> Switching to Shopify Conversions API (CAPI) does <strong>not</strong> bypass a Meta Health and Wellness restriction. Meta applies data-sharing limits at the Dataset and Domain level across browser and server endpoints. Open <code>Events Manager &gt; Settings &gt; Manage Data Source Categories</code> to check your tier. Before clicking <code>Request Review</code> (which locks re-appeals for 30 days on rejection), scrub sensitive condition terms across your storefront HTML, Commerce Manager product catalog, and live Shopify CAPI payloads.
+      </div>
+      <div class="meta-row">
+        <span>By <a class="inline-link" href="/">Kamran Ali Khan</a> (kamranali1010)</span>
+        <span>Published Jan 2, 2027</span>
+        <span><a class="inline-link" href="/services/meta-capi-google-ads/">Meta CAPI &amp; sGTM Service →</a></span>
+        <span><a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI EMQ 8.5+ Guide →</a></span>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="/assets/og-meta-core-setup-health-capi-1200x630.jpg" width="1200" height="630" loading="eager" alt="Meta Core Setup and Health Restrictions Shopify CAPI and Stape sGTM three-stage remediation diagram">
+      </div>
+    </header>
+
+    <section id="diagnose-tier" class="prose" aria-labelledby="diagnose-heading">
+      <div class="sec-kicker">01 / Diagnosis in Events Manager</div>
+      <h2 id="diagnose-heading">How to Check Your Exact Tier in Manage Data Source Categories</h2>
+      <p>
+        Do not guess why your Meta Ads ROAS dropped overnight. Open <code>Meta Events Manager &gt; Data Sources &gt; Settings</code> and scroll down to <strong>Manage Data Source Categories</strong>. Click <strong>Manage</strong> beside your Shopify domain to read the exact enforcement tier applied to your dataset.
+      </p>
+      <p>
+        Many store owners assume their tracking broke because Stape sGTM shows <code>200 OK</code> responses while Ads Manager displays zero purchases. That happens because Meta accepts the HTTP request at the edge, then filters or drops restricted events inside its post-ingestion compliance pipeline.
+      </p>
+
+      <div class="table-wrap card-glow">
+        <table aria-label="Meta Events Manager Health and Wellness restriction tiers and Shopify CAPI impact">
+          <thead>
+            <tr>
+              <th>Enforcement Tier</th>
+              <th>Events Manager Status</th>
+              <th>What Meta Strips or Blocks</th>
+              <th>Immediate Shopify Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tier 1: Core Setup</strong></td>
+              <td>Yellow warning triangle on domain</td>
+              <td>Strips URL paths after root domain, drops UTM query strings, and removes custom parameters such as <code>content_name</code></td>
+              <td>Sanitize storefront URLs, catalog titles, and Stape sGTM parameters before appealing</td>
+            </tr>
+            <tr>
+              <td><strong>Tier 2: Lower-Funnel Blocked</strong></td>
+              <td>Red restriction notice on standard events</td>
+              <td>Blocks <code>Purchase</code>, <code>InitiateCheckout</code>, <code>AddToCart</code>, and <code>Lead</code> from ad optimization across Pixel and CAPI</td>
+              <td>Audit all 3 layers for false-positive triggers or shift to compliant upper-funnel optimization</td>
+            </tr>
+            <tr>
+              <td><strong>Tier 3: Full Domain Block</strong></td>
+              <td>Severe regional or dataset lock</td>
+              <td>Halts all browser and server event ingestion for that dataset in regulated territories</td>
+              <td>Stop deceptive event workarounds immediately, clean domain signals, and escalate via Business Support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-card card-glow" aria-label="Three-layer Meta classifier scan versus Shopify CAPI and Stape sGTM sanitization flow">
+        <svg viewBox="0 0 920 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="core-diag-title">
+          <title id="core-diag-title">Three-layer Meta Health classifier audit and Stape sGTM payload sanitization architecture</title>
+          <rect x="8" y="22" width="256" height="136" rx="14" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+          <text x="24" y="48" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 / THREE SCAN LAYERS</text>
+          <text x="24" y="74" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700">HTML, Catalog &amp; Pixel</text>
+          <text x="24" y="98" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Product titles &amp; URL slugs</text>
+          <text x="24" y="118" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Commerce Manager feed</text>
+          <text x="24" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Native Meta channel payloads</text>
+
+          <line x1="264" y1="90" x2="322" y2="90" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="322,84 334,90 322,96" fill="#94a3b8"/>
+
+          <rect x="334" y="22" width="256" height="136" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="350" y="48" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">02 / STAPE sGTM SCRUB</text>
+          <text x="350" y="74" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700">Sanitize Before CAPI</text>
+          <text x="350" y="98" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Strip URL query strings</text>
+          <text x="350" y="118" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Send SKU-only content_ids</text>
+          <text x="350" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Keep event_id &amp; consent gate</text>
+
+          <line x1="590" y1="90" x2="648" y2="90" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="648,84 660,90 648,96" fill="#94a3b8"/>
+
+          <rect x="660" y="22" width="252" height="136" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+          <text x="676" y="48" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 / COMPLIANT RECOVERY</text>
+          <text x="676" y="74" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700">Review or First-Party</text>
+          <text x="676" y="98" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Pass 30-day Request Review</text>
+          <text x="676" y="118" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Or run permitted upper-funnel</text>
+          <text x="676" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Reconcile ROAS in GA4/Shopify</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="root-causes" class="prose" aria-labelledby="causes-heading">
+      <div class="sec-kicker">02 / Classifier Triggers &amp; Policy Boundaries</div>
+      <h2 id="causes-heading">Why Shopify's Native Meta Channel Triggers False-Positive Health Flags</h2>
+      <p>
+        Meta's automated compliance scanner evaluates far more than your event name. It links user identifiers (<code>em</code>, <code>ph</code>, <code>fbp</code>, <code>client_ip_address</code>) against every text string arriving from your domain. When those strings imply a medical condition, diagnosis, biological state, or clinical treatment, Meta flags the entire dataset.
+      </p>
+
+      <h3>Three Storefront Signals Meta's Classifier Scans</h3>
+      <ol>
+        <li><strong>Storefront HTML and URL handles:</strong> Collection slugs like <code>/collections/acne-treatment</code>, <code>/collections/prenatal-care</code>, or <code>/products/anxiety-relief-drops</code> trigger automated crawlers even if you sell general cosmetics or lifestyle tea.</li>
+        <li><strong>Shopify Commerce Manager product catalog:</strong> Your synced product feed pushes raw Shopify titles and long descriptions directly into Meta's catalog system. One symptom-heavy product title can classify your entire domain as Health and Wellness.</li>
+        <li><strong>Native Shopify Meta channel payloads:</strong> After Shopify's November 11, 2026 channel update, the native Facebook and Instagram app automatically dispatches both Pixel and CAPI hits with full <code>content_name</code>, <code>content_category</code>, and raw query parameters. Leaving this native app active alongside Stape sGTM leaks unsanitized medical strings on every page view.</li>
+      </ol>
+
+      <h3>Why Renaming Purchase to a Custom Event Fails (and Risks Ad Account Bans)</h3>
+      <p>
+        Reddit threads frequently tell founders to rename <code>Purchase</code> to a browser custom event like <code>Order_Done</code> or <code>TMR_Buy</code>. That shortcut fails for two reasons. First, Meta's Advantage+ bidding engine has no global buyer graph for invented event names, so delivery degrades toward cheap clicks instead of buyers.
+      </p>
+      <div class="warning-box">
+        <strong>Policy Compliance Warning:</strong> Meta's Business Tools Terms explicitly prohibit technical workarounds designed to disguise restricted health data. Masking regulated medical conversions behind obfuscated custom events risks escalating your dataset from Core Setup to a full domain block or permanent ad account ban.
+      </div>
+      <p>
+        If your store sells general skincare, cosmetics, apparel, or fitness accessories caught in a false positive, fix the three layers cleanly and pass review. If you operate a regulated clinic or prescription pharmacy, follow the compliant measurement strategy in Section 05 instead of chasing ban-risk hacks.
+      </p>
+    </section>
+
+    <section id="shopify-pixel-code" class="prose" aria-labelledby="pixel-heading">
+      <div class="sec-kicker">03 / Shopify Customer Events Implementation</div>
+      <h2 id="pixel-heading">Sanitizing Shopify Custom Web Pixel Payloads Before They Hit Meta</h2>
+      <p>
+        Before writing any Custom Web Pixel code, open <code>Shopify Admin &gt; Settings &gt; Customer events</code> and check your active App Pixels. If your native Facebook and Instagram app still broadcasts unsanitized <code>content_name</code> strings and raw query parameters, disconnect duplicate server sharing before routing clean events through Stape sGTM. Never run two overlapping CAPI senders on the same dataset.
+      </p>
+      <p>
+        Inside your Custom Web Pixel, strip every query string (<code>?q=</code>, <code>?utm_campaign=</code>, filter parameters) from <code>event_source_url</code> and replace descriptive product titles with neutral SKU identifiers inside <code>content_ids</code>. At the same time, keep your deterministic <code>event_id</code> intact so browser and server deduplication stay healthy. If you also need SHA-256 normalization and double-hash guards, follow our <a class="inline-link" href="/guides/meta-capi-event-match-quality-deduplication/">Meta CAPI Event Match Quality and deduplication guide</a>.
+      </p>
+
+      <pre class="code-block" aria-label="Shopify Custom Web Pixel payload sanitizer for Meta Core Setup and Stape sGTM"><code>// Shopify Customer Events: Sanitized Payload Bridge for Stape sGTM + Meta CAPI
+const STAPE_ENDPOINT = 'https://metrics.yourdomain.com/meta-capi';
+
+function sanitizeUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    // Drop query strings (?q=, ?utm_campaign=, symptom filters) and hash fragments
+    return `${parsed.origin}${parsed.pathname.replace(/\/+$/, '') || '/'}`;
+  } catch {
+    return 'https://yourdomain.com/';
+  }
+}
+
+function extractNeutralSkus(lineItems) {
+  return (lineItems || [])
+    .map((item) => item?.variant?.sku || String(item?.variant?.id || ''))
+    .filter(Boolean);
+}
+
+analytics.subscribe('checkout_completed', (event) => {
+  const checkout = event.data.checkout;
+  const orderId = checkout.order?.id || checkout.token;
+  const privacy = init.customerPrivacy || {};
+
+  // Respect explicit marketing opt-out before building any Meta payload
+  if (!privacy.marketingAllowed) return;
+
+  const cleanPayload = {
+    event_name: 'Purchase',
+    event_id: `purchase_${orderId}`,
+    event_time: Math.floor(Date.now() / 1000),
+    event_source_url: sanitizeUrl(event.context.document.location.href),
+    action_source: 'website',
+    custom_data: {
+      currency: checkout.currencyCode,
+      value: Number(checkout.totalPrice?.amount || 0),
+      content_type: 'product',
+      content_ids: extractNeutralSkus(checkout.lineItems),
+      // Omit raw content_name and condition-heavy content_category strings
+    },
+    consent_marketing: true,
+    sale_of_data_allowed: Boolean(privacy.saleOfDataAllowed),
+  };
+
+  fetch(STAPE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cleanPayload),
+    keepalive: true,
+  }).catch(() => {});
+});</code></pre>
+
+      <p>
+        Notice what this snippet protects. You pass clean revenue (<code>value</code>, <code>currency</code>), neutral SKU identifiers (<code>content_ids</code>), a query-free <code>event_source_url</code>, and a deterministic <code>event_id</code> without leaking search queries or medical product titles.
+      </p>
+
+      <div class="mid-cta">
+        <div class="mid-cta-copy">
+          <strong>Meta Core Setup or Health restriction blocking your Shopify Purchase events?</strong> Get a fixed-scope 3-layer audit, Stape sGTM sanitizer, and pre-appeal cleanup.
+        </div>
+        <div class="mid-cta-actions">
+          <a class="btn-whatsapp btn-sm" href="https://wa.me/917425019924?text=Hi%20Kamran%2C%20Meta%20flagged%20our%20Shopify%20store%20under%20Core%20Setup%20%2F%20Health%20restrictions.%20I%20read%20your%20CAPI%20guide%20and%20need%20a%203-layer%20audit." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp about Meta Core Setup Shopify CAPI Fix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg><span>Chat on WhatsApp ↗</span></a>
+          <a class="btn-secondary btn-sm" href="/services/meta-capi-google-ads/">View Meta CAPI Service →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stape-sgtm" class="prose" aria-labelledby="sgtm-heading">
+      <div class="sec-kicker">04 / Server-Side Governance in Stape sGTM</div>
+      <h2 id="sgtm-heading">Filtering Restricted Parameters Inside Stape sGTM Without Breaking Deduplication</h2>
+      <p>
+        Browser code alone is easy to override when a marketing app injects an extra script into your theme. Put a strict allowlist inside your Stape server-side Google Tag Manager (sGTM) container so every outgoing Meta CAPI request passes through one controlled gate.
+      </p>
+
+      <h3>Stape sGTM Transformation Rules for Clean CAPI Payloads</h3>
+      <p>
+        Inside your sGTM workspace, open <strong>Transformations &gt; New &gt; Allow Parameters</strong> and attach it exclusively to your Meta Conversions API tag. Configure the transformation using this exact field matrix:
+      </p>
+
+      <div class="table-wrap card-glow">
+        <table aria-label="Stape sGTM Meta CAPI parameter allowlist and drop rules for Core Setup hygiene">
+          <thead>
+            <tr>
+              <th>Payload Field</th>
+              <th>sGTM Action</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>event_name</code>, <code>event_id</code>, <code>event_time</code></td>
+              <td><strong>Allow verbatim</strong></td>
+              <td>Preserves 48-hour browser-to-server deduplication parity</td>
+            </tr>
+            <tr>
+              <td><code>value</code>, <code>currency</code>, <code>content_ids</code></td>
+              <td><strong>Allow verbatim</strong></td>
+              <td>Keeps revenue attribution and neutral SKU matching intact</td>
+            </tr>
+            <tr>
+              <td><code>page_location</code> / <code>event_source_url</code></td>
+              <td><strong>Augment (strip query)</strong></td>
+              <td>Removes <code>?q=</code>, <code>?utm_campaign=</code>, and filter terms that leak conditions</td>
+            </tr>
+            <tr>
+              <td><code>content_name</code>, <code>content_category</code>, <code>search_string</code></td>
+              <td><strong>Exclude / Drop</strong></td>
+              <td>Prevents descriptive health or symptom titles from reaching Meta ingestion</td>
+            </tr>
+            <tr>
+              <td><code>em</code>, <code>ph</code>, <code>fbp</code>, <code>fbc</code>, <code>client_ip_address</code></td>
+              <td><strong>Allow only on consent</strong></td>
+              <td>Maintains match precision for opted-in users while honoring UK and US privacy rules</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Respecting UK GDPR and US Limited Data Use (LDU) Boundaries</h3>
+      <p>
+        Data-source restrictions stack on top of regional privacy laws. For UK and EEA visitors, block all Meta CAPI personal identifiers whenever Shopify's <code>marketingAllowed</code> flag reads <code>false</code>. Follow our <a class="inline-link" href="/guides/shopify-capi-consent-mode-v2/">Shopify Consent Mode v2 and UK GDPR guide</a> for the full <code>gcs=G100</code> to <code>G111</code> verification workflow.
+      </p>
+      <p>
+        For US shoppers in California, Colorado, Connecticut, and other opt-out states, read Shopify's <code>saleOfDataAllowed</code> flag. When it returns <code>false</code>, pass Meta's <code>data_processing_options: ['LDU']</code> with state and country set to <code>0</code> so Meta applies geolocation automatically. Pairing clean server hygiene with disciplined <a class="inline-link" href="/services/meta-ads-management/">Meta Ads account management</a> keeps both compliance and delivery stable.
+      </p>
+    </section>
+
+    <section id="appeal-recovery" class="prose" aria-labelledby="appeal-heading">
+      <div class="sec-kicker">05 / False-Positive Appeal &amp; Compliant Recovery</div>
+      <h2 id="appeal-heading">Pre-Appeal Scrub Checklist &amp; Passing Meta's 30-Day Request Review</h2>
+      <p>
+        Never click <strong>Request Review</strong> inside <code>Manage Data Source Categories</code> on impulse. If Meta's automated or human reviewer spots even one medical claim on your storefront or catalog, your appeal is rejected and Meta locks re-appeals for <strong>30 full days</strong>.
+      </p>
+      <p>Complete all seven checks below before opening your review request:</p>
+      <ol>
+        <li><strong>Audit collection and product URL slugs:</strong> Replace condition-based slugs (<code>/collections/eczema-relief</code>) with neutral cosmetic or lifestyle handles (<code>/collections/daily-skincare</code>) and set clean 301 redirects in Shopify Navigation.</li>
+        <li><strong>Scrub storefront titles and meta tags:</strong> Remove clinical words such as <em>treat</em>, <em>cure</em>, <em>diagnose</em>, <em>symptom</em>, or <em>clinical therapy</em> from homepage copy, product titles, and <code>&lt;meta name="description"&gt;</code> tags.</li>
+        <li><strong>Clean your Commerce Manager catalog feed:</strong> Re-sync your Shopify product feed after editing titles and verify zero flagged items remain inside Meta Commerce Manager diagnostics.</li>
+        <li><strong>Disable unsanitized duplicate senders:</strong> Confirm your native Shopify Meta channel is not firing raw <code>content_name</code> strings in parallel with your sanitized Stape sGTM container.</li>
+        <li><strong>Inspect live Test Events payloads:</strong> Place one test order in Incognito and verify inside Events Manager Test Events that <code>event_source_url</code> contains zero query parameters and <code>content_name</code> is absent.</li>
+        <li><strong>Wait 48 to 72 hours for crawler refresh:</strong> Give Meta's crawler time to re-fetch your cleaned pages and catalog before submitting the review.</li>
+        <li><strong>Submit a factual Request Review:</strong> Open <code>Events Manager &gt; Settings &gt; Manage Data Source Categories &gt; View Details &gt; Request Review</code>. State clearly that you sell general retail or cosmetic goods, not regulated medical treatments, and confirm your catalog and payloads are clean.</li>
+      </ol>
+
+      <h3>Compliant Optimization Strategy If Your Store Genuinely Stays Restricted</h3>
+      <p>
+        If your business legitimately sells regulated supplements, telehealth consultations, or clinical dental treatments, Meta will maintain the Health and Wellness classification even after review. Do not fight the policy with deceptive event names. Run this three-part compliant stack instead:
+      </p>
+      <div class="grid-3">
+        <div class="step-card card-glow">
+          <div class="step-num">Pillar 01 · Permitted Signals</div>
+          <h3>Upper-Funnel Optimization</h3>
+          <p>Optimize Meta ad sets on permitted signals such as <code>LandingPageView</code> or compliant engagement objectives while testing strong creative hooks and pre-lander education.</p>
+        </div>
+        <div class="step-card card-glow">
+          <div class="step-num">Pillar 02 · First-Party Truth</div>
+          <h3>GA4 &amp; Shopify ROAS</h3>
+          <p>Measure true purchase revenue and channel MER inside Shopify Analytics and clean server-side GA4 using UTM discipline rather than relying on restricted Ads Manager reporting.</p>
+        </div>
+        <div class="step-card card-glow">
+          <div class="step-num">Pillar 03 · Channel Mix</div>
+          <h3>Search, SEO &amp; Retention</h3>
+          <p>Pair paid social with high-intent organic search, fast OS 2.0 landing pages via a <a class="inline-link" href="/services/shopify-developer/">Shopify developer</a>, and Klaviyo email/SMS flows unaffected by pixel blocks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="sec-kicker">06 / Direct Answers</div>
+      <h2 id="faq-heading">Meta Core Setup &amp; Health Restrictions FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item card-glow" open>
+          <summary><h3>Does switching to Shopify Conversions API (CAPI) bypass Meta's Health and Wellness restriction?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">No. Meta enforces Health and Wellness data restrictions at the Dataset and Domain level across both the browser Pixel and server-side Conversions API. Even when your Stape sGTM container receives an HTTP 200 response from Meta, Meta's ingestion pipeline drops or filters restricted lower-funnel events after receipt.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>What is the difference between Meta Core Setup and a Lower-Funnel event block?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Core Setup is Tier 1 enforcement where Meta strips URL paths, query strings, and custom parameters beyond your root domain while allowing basic top-level signals. A Lower-Funnel block is Tier 2 enforcement where Meta stops <code>Purchase</code>, <code>InitiateCheckout</code>, <code>AddToCart</code>, and <code>Lead</code> events from powering ad delivery optimization.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>Can I rename Purchase to a custom event to restore Meta ad optimization?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">No. Disguising restricted health purchases under renamed custom events violates Meta's Business Tools Terms and risks escalating your dataset to a full domain block or ad account suspension. Meta's classifier also inspects page context, catalog feeds, and payload fields rather than just the event name.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>How do I appeal a false-positive Health and Wellness classification in Events Manager?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Open Meta Events Manager, select your Dataset, go to Settings, and open <strong>Manage Data Source Categories</strong>. Clean all three layers first: storefront HTML and URL handles, your Commerce Manager product catalog, and live Pixel plus CAPI payloads. Only after verifying clean payloads in Test Events should you click <strong>Request Review</strong>.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>How long do I have to wait if Meta rejects my Manage Data Source Categories review?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Meta enforces a 30-day cooldown window after a rejected category review. Submitting Request Review before scrubbing medical claims from product titles, collection slugs, and native Shopify Meta channel payloads wastes a full month of paid acquisition scaling.</div>
+        </details>
+        <details class="faq-item card-glow">
+          <summary><h3>How do I strip sensitive product names and URLs in Stape sGTM before sending to Meta CAPI?</h3><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-answer">Inside Shopify Customer Events, strip query strings from <code>event_source_url</code> and send numeric SKU IDs in <code>content_ids</code> instead of condition-heavy product titles. Inside Stape sGTM, attach a Transformation rule that allowlists only safe parameters (<code>value</code>, <code>currency</code>, <code>content_ids</code>, <code>event_id</code>) and drops raw query strings before the Meta CAPI tag fires.</div>
+        </details>
+      </div>
+    </section>
+
+    <section aria-label="Book Meta CAPI restriction audit">
+      <div class="cta-box card-glow">
+        <div>
+          <div class="sec-kicker" style="color: var(--emerald);">Fixed-Scope Server-Side Tracking &amp; Audit</div>
+          <h2 style="margin-bottom: 6px;">Need Help Fixing Meta Core Setup &amp; Shopify CAPI?</h2>
+          <p style="font-size: 14px; color: var(--text-2); max-width: 56ch;">I audit your storefront HTML, Commerce Manager catalog, Shopify Custom Web Pixels, and Stape sGTM allowlist rules with zero agency retainer lock-in.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/services/meta-capi-google-ads/">Meta CAPI &amp; sGTM Service →</a>
+          <a class="btn-whatsapp" href="https://wa.me/917425019924?text=Hi%20Kamran%2C%20Meta%20flagged%20our%20Shopify%20store%20under%20Core%20Setup%20%2F%20Health%20restrictions.%20I%20read%20your%20CAPI%20guide%20and%20need%20a%203-layer%20audit." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Kamran Ali Khan about Meta Core Setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg><span>Chat on WhatsApp ↗</span></a>
+          <a class="btn-secondary" href="/services/meta-ads-management/">Meta Ads Management →</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="related-heading">
+      <div class="sec-kicker">07 / Connected Meta CAPI &amp; Shopify Stack</div>
+      <h2 id="related-heading">Complete Your Shopify Server-Side Attribution Stack</h2>
+      <div class="related-grid">
+        <a class="rel-card card-glow" href="/guides/meta-capi-event-match-quality-deduplication/">
+          <h3>Meta CAPI Event Match Quality &amp; Dedup →</h3>
+          <p>Reach Purchase EMQ 8.5+ with idempotent SHA-256 guards, event_id parity, and Dataset Quality API fixes.</p>
+        </a>
+        <a class="rel-card card-glow" href="/guides/shopify-capi-consent-mode-v2/">
+          <h3>Shopify Consent Mode v2 &amp; UK GDPR →</h3>
+          <p>Sync Shopify Customer Privacy API, visitorConsentCollected Web Pixels, and Stape sGTM gcs=G111 checks.</p>
+        </a>
+        <a class="rel-card card-glow" href="/guides/shopify-web-pixels-manager-sandbox/">
+          <h3>Shopify Web Pixels Manager Sandbox →</h3>
+          <p>Fix /wpm@ Search Console warnings, stop GA4 sandbox URL leaks, and debug Strict vs Lax pixel runtimes.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 Kamran Ali Khan · Meta Core Setup &amp; Shopify CAPI</span>
+      <span><a href="/">Home</a> · <a href="/services/">Services</a> · <a href="/case-studies/">Case Studies</a> · <a href="/guides/">Guides</a> · <a href="/services/meta-capi-google-ads/">Meta CAPI &amp; GA4</a> · <a href="/services/meta-ads-management/">Meta Ads</a></span>
+    </footer>
+  </main>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      const sb = document.getElementById('scrollBar'); if (sb) sb.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
